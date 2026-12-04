@@ -1,0 +1,253 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">The World in One Page — Saturday 5 December 2026</title>
+  <desc id="desc">SCAFFOLD (Fase 1): placeholder layout for the 5 December 2026 world-news image. All story text, numbers and illustrations are PLACEHOLDER — Fase 2 fills them with real, sourced 5 Dec news. Structure mirrors the v3 layout: masthead, 6 KPI, 3 heroes, 10 cards, world map with 13 pins, 22 briefs, DATE CHECK footer.</desc>
+  <!--
+    SCAFFOLD NOTES (Fase 2 — read before editing):
+    - Story slots: hero-1..3 (leads), card-4..13 (picture cards), brief-14..35 (brief index). 35 stories total.
+    - KPI slots: kpi-1..6. DATE CHECK box + proof-tag tally + region split in the footer.
+    - Map pins: 13 circles class="pin" r=3.5, numbers 1..13, one per picture story. EVERY pin centre must sit
+      inside a land polygon — run `node tools/verify-pins.mjs` after ANY map edit. A GLOBAL story (no land
+      location) gets NO pin: delete its circle and add a "N · GLOBAL" globe legend in the panel corner (v3 lesson).
+    - Illustrations: Fase 2 adds real scene art as assets/illustrations/NN-slug.png and swaps each
+      <rect class="art-slot"> for an <image> href (same x/y/width/height). Keep displayed size ~2x downsampled.
+    - Fonts: Arial -> Liberation Sans (metric-compatible), Georgia -> Liberation Serif (narrower, lighter —
+      see README "Known differences"). No Georgia on this system; do NOT download fonts.
+    - After editing text: re-render (node tools/render.mjs), re-verify pins, check the 300 px downscale
+      for legibility, and confirm entry.png stays under 1 MiB.
+  -->
+  <defs>
+    <style><![CDATA[
+      .sans { font-family: Arial, Helvetica, sans-serif; fill: #1a2739; }
+      .serif { font-family: Georgia, "Times New Roman", serif; fill: #142238; }
+      .brand { font-family: Arial, Helvetica, sans-serif; fill: #e8c86e; font-size: 8px; font-weight: 700; letter-spacing: 1.8px; }
+      .date { font-family: Georgia, "Times New Roman", serif; fill: #fffdf6; font-size: 36px; font-weight: 700; letter-spacing: -.7px; }
+      .mast-sub { font-family: Arial, Helvetica, sans-serif; fill: #f0d984; font-size: 7.4px; font-weight: 700; letter-spacing: .85px; }
+      .kpi-val { font-family: Georgia, "Times New Roman", serif; fill: #15243a; font-size: 15px; font-weight: 700; }
+      .kpi-lab { font-family: Arial, Helvetica, sans-serif; fill: #687386; font-size: 6.5px; font-weight: 700; letter-spacing: .6px; }
+      .hero-meta { font-family: Arial, Helvetica, sans-serif; fill: #9d2f2a; font-size: 7.2px; font-weight: 700; letter-spacing: .5px; }
+      .hero-title { font-family: Georgia, "Times New Roman", serif; fill: #15243a; font-size: 13.1px; font-weight: 700; }
+      .hero-copy { font-family: Arial, Helvetica, sans-serif; fill: #364252; font-size: 8.4px; }
+      .small-meta { font-family: Arial, Helvetica, sans-serif; fill: #a12f2a; font-size: 6.1px; font-weight: 700; letter-spacing: .3px; }
+      .small-title { font-family: Georgia, "Times New Roman", serif; fill: #17263c; font-size: 10.3px; font-weight: 700; }
+      .small-copy { font-family: Arial, Helvetica, sans-serif; fill: #364252; font-size: 7px; }
+      .source { font-family: Arial, Helvetica, sans-serif; fill: #687386; font-size: 6.2px; font-style: italic; }
+      .sect { font-family: Arial, Helvetica, sans-serif; fill: #142238; font-size: 9px; font-weight: 700; letter-spacing: 1.2px; }
+      .brief { font-family: Arial, Helvetica, sans-serif; fill: #1a2739; font-size: 7px; }
+      .brief-num { font-family: Arial, Helvetica, sans-serif; fill: #9d2f2a; font-size: 7px; font-weight: 700; }
+      .foot { font-family: Arial, Helvetica, sans-serif; fill: #364252; font-size: 7.5px; }
+      .art-label { font-family: Arial, Helvetica, sans-serif; fill: #8a94a6; font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+      .pin-num { font-family: Arial, Helvetica, sans-serif; fill: #ffffff; font-size: 5.5px; font-weight: 700; text-anchor: middle; }
+      .land { fill: #d8cdb4; stroke: #b9ab8a; stroke-width: 1; }
+    ]]></style>
+  </defs>
+
+  <rect width="1024" height="1024" fill="#fdfbf7"/>
+
+  <!-- ============ MASTHEAD (0–100) ============ -->
+  <rect x="0" y="0" width="1024" height="100" fill="#142238"/>
+  <text class="brand" x="24" y="28">THE WORLD IN ONE PAGE</text>
+  <text class="date" x="22" y="72">Saturday 5 December 2026</text>
+  <text class="mast-sub" x="24" y="90">35 STORIES · 6 REGIONS · 13 PICTURE STORIES · [PLACEHOLDER — FASE 2]</text>
+  <text class="brand" x="1000" y="28" text-anchor="end">NEWS-IMAGE-20261205</text>
+  <text class="mast-sub" x="1000" y="90" text-anchor="end">ONE DAY · ONE IMAGE</text>
+
+  <!-- ============ KPI STRIP (100–141): 6 boxes ============ -->
+  <g id="kpi-strip">
+    <rect x="16" y="106" width="160" height="30" fill="#f3ecd8" stroke="#d8c98f"/>
+    <text id="kpi-1" class="kpi-val" x="24" y="120">[KPI 1]</text>
+    <text class="kpi-lab" x="24" y="132">[LABEL 1 — FASE 2]</text>
+    <rect x="184" y="106" width="160" height="30" fill="#f3ecd8" stroke="#d8c98f"/>
+    <text id="kpi-2" class="kpi-val" x="192" y="120">[KPI 2]</text>
+    <text class="kpi-lab" x="192" y="132">[LABEL 2 — FASE 2]</text>
+    <rect x="352" y="106" width="160" height="30" fill="#f3ecd8" stroke="#d8c98f"/>
+    <text id="kpi-3" class="kpi-val" x="360" y="120">[KPI 3]</text>
+    <text class="kpi-lab" x="360" y="132">[LABEL 3 — FASE 2]</text>
+    <rect x="520" y="106" width="160" height="30" fill="#f3ecd8" stroke="#d8c98f"/>
+    <text id="kpi-4" class="kpi-val" x="528" y="120">[KPI 4]</text>
+    <text class="kpi-lab" x="528" y="132">[LABEL 4 — FASE 2]</text>
+    <rect x="688" y="106" width="160" height="30" fill="#f3ecd8" stroke="#d8c98f"/>
+    <text id="kpi-5" class="kpi-val" x="696" y="120">[KPI 5]</text>
+    <text class="kpi-lab" x="696" y="132">[LABEL 5 — FASE 2]</text>
+    <rect x="856" y="106" width="152" height="30" fill="#f3ecd8" stroke="#d8c98f"/>
+    <text id="kpi-6" class="kpi-val" x="864" y="120">[KPI 6]</text>
+    <text class="kpi-lab" x="864" y="132">[LABEL 6 — FASE 2]</text>
+  </g>
+
+  <!-- ============ HEROES (148–372): 3 leads ============ -->
+  <g id="hero-1">
+    <rect class="art-slot" x="16" y="148" width="320" height="120" fill="#e4ddcb"/>
+    <text class="art-label" x="176" y="212" text-anchor="middle">ILLUSTRATION SLOT 01</text>
+    <text class="hero-meta" x="16" y="286">[PLACE 1] · [FIELD 1]</text>
+    <text class="hero-title" x="16" y="304">[Lead headline 1 — FASE 2]</text>
+    <text class="hero-copy" x="16" y="320">[Lead body 1 — one or two lines, sourced 5 Dec.]</text>
+    <text class="hero-copy" x="16" y="332">[Second line of lead body 1.]</text>
+    <text class="source" x="16" y="348">[Source 1 — FASE 2]</text>
+  </g>
+  <g id="hero-2">
+    <rect class="art-slot" x="352" y="148" width="320" height="120" fill="#e4ddcb"/>
+    <text class="art-label" x="512" y="212" text-anchor="middle">ILLUSTRATION SLOT 02</text>
+    <text class="hero-meta" x="352" y="286">[PLACE 2] · [FIELD 2]</text>
+    <text class="hero-title" x="352" y="304">[Lead headline 2 — FASE 2]</text>
+    <text class="hero-copy" x="352" y="320">[Lead body 2 — one or two lines, sourced 5 Dec.]</text>
+    <text class="hero-copy" x="352" y="332">[Second line of lead body 2.]</text>
+    <text class="source" x="352" y="348">[Source 2 — FASE 2]</text>
+  </g>
+  <g id="hero-3">
+    <rect class="art-slot" x="688" y="148" width="320" height="120" fill="#e4ddcb"/>
+    <text class="art-label" x="848" y="212" text-anchor="middle">ILLUSTRATION SLOT 03</text>
+    <text class="hero-meta" x="688" y="286">[PLACE 3] · [FIELD 3]</text>
+    <text class="hero-title" x="688" y="304">[Lead headline 3 — FASE 2]</text>
+    <text class="hero-copy" x="688" y="320">[Lead body 3 — one or two lines, sourced 5 Dec.]</text>
+    <text class="hero-copy" x="688" y="332">[Second line of lead body 3.]</text>
+    <text class="source" x="688" y="348">[Source 3 — FASE 2]</text>
+  </g>
+
+  <!-- ============ CARDS row 1 (384–496): stories 4–8 ============ -->
+  <g id="card-4">
+    <rect class="art-slot" x="16" y="384" width="192" height="56" fill="#e4ddcb"/>
+    <text class="art-label" x="112" y="415" text-anchor="middle">SLOT 04</text>
+    <text class="small-meta" x="16" y="454">[PLACE 4] · [FIELD]</text>
+    <text class="small-title" x="16" y="468">[Card headline 4]</text>
+    <text class="small-copy" x="16" y="480">[Card body 4 — FASE 2]</text>
+    <text class="source" x="16" y="492">[Source 4]</text>
+  </g>
+  <g id="card-5">
+    <rect class="art-slot" x="216" y="384" width="192" height="56" fill="#e4ddcb"/>
+    <text class="art-label" x="312" y="415" text-anchor="middle">SLOT 05</text>
+    <text class="small-meta" x="216" y="454">[PLACE 5] · [FIELD]</text>
+    <text class="small-title" x="216" y="468">[Card headline 5]</text>
+    <text class="small-copy" x="216" y="480">[Card body 5 — FASE 2]</text>
+    <text class="source" x="216" y="492">[Source 5]</text>
+  </g>
+  <g id="card-6">
+    <rect class="art-slot" x="416" y="384" width="192" height="56" fill="#e4ddcb"/>
+    <text class="art-label" x="512" y="415" text-anchor="middle">SLOT 06</text>
+    <text class="small-meta" x="416" y="454">[PLACE 6] · [FIELD]</text>
+    <text class="small-title" x="416" y="468">[Card headline 6]</text>
+    <text class="small-copy" x="416" y="480">[Card body 6 — FASE 2]</text>
+    <text class="source" x="416" y="492">[Source 6]</text>
+  </g>
+  <g id="card-7">
+    <rect class="art-slot" x="616" y="384" width="192" height="56" fill="#e4ddcb"/>
+    <text class="art-label" x="712" y="415" text-anchor="middle">SLOT 07</text>
+    <text class="small-meta" x="616" y="454">[PLACE 7] · [FIELD]</text>
+    <text class="small-title" x="616" y="468">[Card headline 7]</text>
+    <text class="small-copy" x="616" y="480">[Card body 7 — FASE 2]</text>
+    <text class="source" x="616" y="492">[Source 7]</text>
+  </g>
+  <g id="card-8">
+    <rect class="art-slot" x="816" y="384" width="192" height="56" fill="#e4ddcb"/>
+    <text class="art-label" x="912" y="415" text-anchor="middle">SLOT 08</text>
+    <text class="small-meta" x="816" y="454">[PLACE 8] · [FIELD]</text>
+    <text class="small-title" x="816" y="468">[Card headline 8]</text>
+    <text class="small-copy" x="816" y="480">[Card body 8 — FASE 2]</text>
+    <text class="source" x="816" y="492">[Source 8]</text>
+  </g>
+
+  <!-- ============ CARDS row 2 (508–620): stories 9–13 ============ -->
+  <g id="card-9">
+    <rect class="art-slot" x="16" y="508" width="192" height="56" fill="#e4ddcb"/>
+    <text class="art-label" x="112" y="539" text-anchor="middle">SLOT 09</text>
+    <text class="small-meta" x="16" y="578">[PLACE 9] · [FIELD]</text>
+    <text class="small-title" x="16" y="592">[Card headline 9]</text>
+    <text class="small-copy" x="16" y="604">[Card body 9 — FASE 2]</text>
+    <text class="source" x="16" y="616">[Source 9]</text>
+  </g>
+  <g id="card-10">
+    <rect class="art-slot" x="216" y="508" width="192" height="56" fill="#e4ddcb"/>
+    <text class="art-label" x="312" y="539" text-anchor="middle">SLOT 10</text>
+    <text class="small-meta" x="216" y="578">[PLACE 10] · [FIELD]</text>
+    <text class="small-title" x="216" y="592">[Card headline 10]</text>
+    <text class="small-copy" x="216" y="604">[Card body 10 — FASE 2]</text>
+    <text class="source" x="216" y="616">[Source 10]</text>
+  </g>
+  <g id="card-11">
+    <rect class="art-slot" x="416" y="508" width="192" height="56" fill="#e4ddcb"/>
+    <text class="art-label" x="512" y="539" text-anchor="middle">SLOT 11</text>
+    <text class="small-meta" x="416" y="578">[PLACE 11] · [FIELD]</text>
+    <text class="small-title" x="416" y="592">[Card headline 11]</text>
+    <text class="small-copy" x="416" y="604">[Card body 11 — FASE 2]</text>
+    <text class="source" x="416" y="616">[Source 11]</text>
+  </g>
+  <g id="card-12">
+    <rect class="art-slot" x="616" y="508" width="192" height="56" fill="#e4ddcb"/>
+    <text class="art-label" x="712" y="539" text-anchor="middle">SLOT 12</text>
+    <text class="small-meta" x="616" y="578">[PLACE 12] · [FIELD]</text>
+    <text class="small-title" x="616" y="592">[Card headline 12]</text>
+    <text class="small-copy" x="616" y="604">[Card body 12 — FASE 2]</text>
+    <text class="source" x="616" y="616">[Source 12]</text>
+  </g>
+  <g id="card-13">
+    <rect class="art-slot" x="816" y="508" width="192" height="56" fill="#e4ddcb"/>
+    <text class="art-label" x="912" y="539" text-anchor="middle">SLOT 13</text>
+    <text class="small-meta" x="816" y="578">[PLACE 13] · [FIELD]</text>
+    <text class="small-title" x="816" y="592">[Card headline 13]</text>
+    <text class="small-copy" x="816" y="604">[Card body 13 — FASE 2]</text>
+    <text class="source" x="816" y="616">[Source 13]</text>
+  </g>
+
+  <!-- ============ MAP (632–800) + BRIEFS (632–800) ============ -->
+  <text class="sect" x="16" y="646">THE DAY ON THE MAP</text>
+  <rect x="16" y="652" width="480" height="148" fill="#f6f1e3" stroke="#d8c98f"/>
+  <!-- Simplified continent silhouettes (PLACEHOLDER geography — Fase 2 refines shapes, keeps pin-on-land rule). -->
+  <polygon class="land" points="60,668 150,656 172,682 140,718 90,714 55,692"/>
+  <polygon class="land" points="150,730 190,724 202,768 172,794 146,762"/>
+  <polygon class="land" points="230,656 330,650 420,658 460,682 430,710 350,714 280,700 235,682"/>
+  <polygon class="land" points="240,722 300,716 320,748 290,790 250,776"/>
+  <polygon class="land" points="400,762 450,756 462,780 412,790"/>
+  <!-- 13 pins, r=3.5, one per picture story. Verified by tools/verify-pins.mjs. -->
+  <g id="map-pins">
+    <circle class="pin" data-n="1" cx="100" cy="682" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="100" y="684">1</text>
+    <circle class="pin" data-n="2" cx="130" cy="666" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="130" y="668">2</text>
+    <circle class="pin" data-n="3" cx="155" cy="700" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="155" y="702">3</text>
+    <circle class="pin" data-n="4" cx="170" cy="750" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="170" y="752">4</text>
+    <circle class="pin" data-n="5" cx="260" cy="666" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="260" y="668">5</text>
+    <circle class="pin" data-n="6" cx="300" cy="672" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="300" y="674">6</text>
+    <circle class="pin" data-n="7" cx="350" cy="662" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="350" y="664">7</text>
+    <circle class="pin" data-n="8" cx="400" cy="676" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="400" y="678">8</text>
+    <circle class="pin" data-n="9" cx="330" cy="700" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="330" y="702">9</text>
+    <circle class="pin" data-n="10" cx="280" cy="690" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="280" y="692">10</text>
+    <circle class="pin" data-n="11" cx="440" cy="690" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="440" y="692">11</text>
+    <circle class="pin" data-n="12" cx="270" cy="742" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="270" y="744">12</text>
+    <circle class="pin" data-n="13" cx="425" cy="770" r="3.5" fill="#9d2f2a"/><text class="pin-num" x="425" y="772">13</text>
+  </g>
+
+  <text class="sect" x="512" y="646">THE REST OF THE DAY — 22 BRIEFS</text>
+  <g id="briefs">
+    <text id="brief-14" class="brief" x="512" y="664"><tspan class="brief-num">14 </tspan>[Brief 14 — FASE 2]</text>
+    <text id="brief-15" class="brief" x="512" y="678"><tspan class="brief-num">15 </tspan>[Brief 15 — FASE 2]</text>
+    <text id="brief-16" class="brief" x="512" y="692"><tspan class="brief-num">16 </tspan>[Brief 16 — FASE 2]</text>
+    <text id="brief-17" class="brief" x="512" y="706"><tspan class="brief-num">17 </tspan>[Brief 17 — FASE 2]</text>
+    <text id="brief-18" class="brief" x="512" y="720"><tspan class="brief-num">18 </tspan>[Brief 18 — FASE 2]</text>
+    <text id="brief-19" class="brief" x="512" y="734"><tspan class="brief-num">19 </tspan>[Brief 19 — FASE 2]</text>
+    <text id="brief-20" class="brief" x="512" y="748"><tspan class="brief-num">20 </tspan>[Brief 20 — FASE 2]</text>
+    <text id="brief-21" class="brief" x="512" y="762"><tspan class="brief-num">21 </tspan>[Brief 21 — FASE 2]</text>
+    <text id="brief-22" class="brief" x="512" y="776"><tspan class="brief-num">22 </tspan>[Brief 22 — FASE 2]</text>
+    <text id="brief-23" class="brief" x="512" y="790"><tspan class="brief-num">23 </tspan>[Brief 23 — FASE 2]</text>
+    <text id="brief-24" class="brief" x="512" y="804"><tspan class="brief-num">24 </tspan>[Brief 24 — FASE 2]</text>
+    <text id="brief-25" class="brief" x="760" y="664"><tspan class="brief-num">25 </tspan>[Brief 25 — FASE 2]</text>
+    <text id="brief-26" class="brief" x="760" y="678"><tspan class="brief-num">26 </tspan>[Brief 26 — FASE 2]</text>
+    <text id="brief-27" class="brief" x="760" y="692"><tspan class="brief-num">27 </tspan>[Brief 27 — FASE 2]</text>
+    <text id="brief-28" class="brief" x="760" y="706"><tspan class="brief-num">28 </tspan>[Brief 28 — FASE 2]</text>
+    <text id="brief-29" class="brief" x="760" y="720"><tspan class="brief-num">29 </tspan>[Brief 29 — FASE 2]</text>
+    <text id="brief-30" class="brief" x="760" y="734"><tspan class="brief-num">30 </tspan>[Brief 30 — FASE 2]</text>
+    <text id="brief-31" class="brief" x="760" y="748"><tspan class="brief-num">31 </tspan>[Brief 31 — FASE 2]</text>
+    <text id="brief-32" class="brief" x="760" y="762"><tspan class="brief-num">32 </tspan>[Brief 32 — FASE 2]</text>
+    <text id="brief-33" class="brief" x="760" y="776"><tspan class="brief-num">33 </tspan>[Brief 33 — FASE 2]</text>
+    <text id="brief-34" class="brief" x="760" y="790"><tspan class="brief-num">34 </tspan>[Brief 34 — FASE 2]</text>
+    <text id="brief-35" class="brief" x="760" y="804"><tspan class="brief-num">35 </tspan>[Brief 35 — FASE 2]</text>
+  </g>
+
+  <!-- ============ FOOTER (812–1024): DATE CHECK + tallies ============ -->
+  <rect x="16" y="820" width="992" height="110" fill="#f3ecd8" stroke="#d8c98f"/>
+  <text class="sect" x="24" y="840">DATE CHECK — WHAT THIS PAGE DELIBERATELY LEAVES OUT</text>
+  <text class="foot" x="24" y="858">[FASE 2: list events that happened BEFORE 5 Dec but were covered 5 Dec, with dates — never claim them as 5 Dec events.]</text>
+  <text class="foot" x="24" y="874">[FASE 2: list stories dropped as unverified / weakly sourced, and events not yet happened on 5 Dec.]</text>
+  <text class="foot" x="24" y="890">[Borderline stories (event 3–4 Dec, covered 5 Dec) are marked UPDATE on the page, never claimed as 5 Dec events.]</text>
+  <text class="foot" x="24" y="906">Proof tags (tier) on every story: O = OFFICIAL, C = CONFIRMED (Reuters/AP/wire), R = REPORTED (single-outlet report), L = CLAIM (unverified).</text>
+  <text class="foot" x="24" y="922">[FASE 2: tier tally — e.g. X CONFIRMED, Y REPORTED — counted from the page, never guessed.]</text>
+  <text class="foot" x="24" y="946">Region split: [Europe N · Asia-Pacific N · Americas N · Middle East N · Africa N · Global N = 35 — counted from the story set.]</text>
+  <text class="foot" x="24" y="966">All stories on this page were published or updated 5 December 2026. Sourcing line per story on the page; full outlet + URL list in SOURCES.md.</text>
+  <text class="foot" x="24" y="990">THE WORLD IN ONE PAGE — Saturday 5 December 2026 · news-image-20261205 · Scaffold Fase 1 (placeholder — no 5 Dec news yet).</text>
+  <text class="foot" x="24" y="1010">Built with the repo's own toolchain only (@resvg/resvg-js 2.6.2, vendored fonts). Deterministic: two renders are byte-identical.</text>
+</svg>
