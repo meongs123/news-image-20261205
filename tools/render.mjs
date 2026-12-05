@@ -67,35 +67,35 @@ const STORIES = [
     body: "Polls open 08:00–17:00 UTC at 1,773 stations; 1,146,474 voters drop marbles into drums.",
     why: "Seven candidates; Barrow seeks a third term. No result until Sunday.",
     src: "CDD-West Africa · Reuters · IEC", scene: "banjul", lon: -16.58, lat: 13.45, badge: "1.1M+ VOTERS" },
-  { n: 3, kind: "lead", region: "Americas", place: "FORT HOOD", field: "JUSTICE", tier: "T",
-    head: "The firing squad waits as the stay is denied",
-    body: "The Supreme Court cleared the firing-squad execution of ex-Maj. Nidal Hasan, 19:00 UTC.",
+  { n: 3, kind: "lead", region: "Americas", place: "FORT HOOD", field: "JUSTICE", tier: "C",
+    head: "Firing squad executes Fort Hood gunman",
+    body: "Nidal Hasan was pronounced dead at 13:17 CST after a 14-trooper firing squad.",
     why: "First US military execution since 1961; first by firing squad since 1945.",
-    src: "Reuters · US Supreme Court", scene: "forthood", lon: -97.8, lat: 31.13, badge: "FIRST SINCE 1961" },
-  { n: 4, kind: "card", region: "Europe", place: "LONDON", field: "FOOTBALL", tier: "T",
-    head: "Old rivals, new dugouts at the Bridge",
-    body: "Chelsea v Liverpool, 12:30 GMT; Alonso returns to the Bridge as Liverpool boss.",
-    src: "chelseafc.com · liverpoolfc.com", scene: "chelsea", lon: -0.13, lat: 51.51, badge: "12:30 GMT" },
-  { n: 5, kind: "card", region: "Middle East", place: "YAS MARINA", field: "FORMULA 1", tier: "T",
-    head: "Under the lights, the last grid of the year",
-    body: "Abu Dhabi qualifying 14:00 UTC; Norris led Friday practice, Verstappen +0.141s.",
-    src: "formula1.com · RacingNews365", scene: "f1", lon: 54.6, lat: 24.47, badge: "14:00 UTC" },
+    src: "US Army · AP · Reuters", scene: "forthood", lon: -97.8, lat: 31.13, badge: "FIRST SINCE 1961" },
+  { n: 4, kind: "card", region: "Europe", place: "LONDON", field: "FOOTBALL", tier: "C",
+    head: "Chelsea crush Liverpool 3–0 at the Bridge",
+    body: "Caicedo 17', Emegha 82', Estêvão 87'; Liverpool finish with 10 men.",
+    src: "liverpoolfc.com · Sports Mole", scene: "chelsea", lon: -0.13, lat: 51.51, badge: "3–0 FULL TIME" },
+  { n: 5, kind: "card", region: "Middle East", place: "YAS MARINA", field: "FORMULA 1", tier: "C",
+    head: "Hadjar storms to a first pole under the lights",
+    body: "Hadjar 1:23.956 leads Antonelli +0.117 and Russell +0.204; race Sunday.",
+    src: "formula1.com · FIA", scene: "f1", lon: 54.6, lat: 24.47, badge: "POLE 1:23.956" },
   { n: 6, kind: "card", region: "Global", place: "GLOBAL", field: "MARKETS", tier: "C",
     head: "Bitcoin's floor gives way before breakfast",
     body: "Bitcoin $44,556 at 04:58 UTC, down ~14% in 24 hours; low $42,000.",
     src: "Finnhub live quote 04:58 UTC · CoinGecko", scene: "bitcoin", lon: -74.01, lat: 40.71, badge: "−14% · $44,556" },
-  { n: 7, kind: "card", region: "Americas", place: "VANDENBERG", field: "SPACE", tier: "T",
-    head: "A spy-satellite train leaves the coast",
-    body: "Falcon 9 launches NROL-132 at 19:48 UTC; status GO after a 23.5-hour delay.",
-    src: "Launch Library 2 · spacelaunchlive.com", scene: "spacex", lon: -120.2, lat: 35.0, badge: "19:48 UTC" },
+  { n: 7, kind: "card", region: "Americas", place: "VANDENBERG", field: "SPACE", tier: "C",
+    head: "Falcon 9 lifts NROL-132; booster lands at sea",
+    body: "Liftoff 21:00 UTC after a delay; booster B1088 lands on its droneship.",
+    src: "SpaceX · Space Launch Now", scene: "spacex", lon: -120.2, lat: 35.0, badge: "21:00 UTC" },
   { n: 8, kind: "card", region: "Americas", place: "DALLAS / DENVER", field: "WEATHER", tier: "F",
     head: "Tornado watch in Texas, blizzard watch in the Rockies",
     body: "Dallas–Fort Worth faces a Level 3 storm risk tonight; Colorado expects 6–12 in of snow.",
     src: "National Weather Service", scene: "weather", lon: -96.8, lat: 32.78, badge: "6–12 IN SNOW" },
   { n: 9, kind: "card", region: "Americas", place: "ATLANTA", field: "FOOTBALL", tier: "T",
-    head: "Number one against number three for the last SEC crown",
-    body: "No. 1 Georgia vs No. 3 Texas, 21:00 UTC in Atlanta; the final SEC title game.",
-    src: "NBC Sports · SEC", scene: "sec", lon: -84.39, lat: 33.75, badge: "21:00 UTC" },
+    head: "Georgia pulls away in the last SEC crown",
+    body: "Georgia leads Texas 24–3 in the 2nd quarter after two more touchdowns.",
+    src: "SI live · theScore", scene: "sec", lon: -84.39, lat: 33.75, badge: "LIVE 24–3" },
   { n: 10, kind: "card", region: "Asia-Pacific", place: "BANGKOK", field: "NATIONAL DAY", tier: "C",
     head: "Thailand marks its king's birthday and fathers' day",
     body: "National Day marks the late King Bhumibol's birthday; also observed as Father's Day.",
@@ -105,13 +105,13 @@ const STORIES = [
     body: "First candle lit at sundown Friday; Saturday is the festival's first full day.",
     src: "My Jewish Learning · count.live", scene: "hanukkah", lon: 35.21, lat: 31.77, badge: "DAY 1 OF 8" },
   { n: 12, kind: "brief", region: "Americas", place: "CHARLOTTE", field: "football",
-    head: "ACC title: No. 6 Miami vs No. 7 Wake Forest, noon ET, Charlotte, ABC.", src: "NBC Sports" },
+    head: "Wake Forest 34–31 Miami — Calvert FG seals first ACC title since 2006.", src: "NBC Sports (AP) · Miami Hurricanes" },
   { n: 13, kind: "brief", region: "Americas", place: "DETROIT", field: "football",
-    head: "MAC title: Toledo vs Buffalo, noon ET, Ford Field, ESPN.", src: "NBC Sports" },
+    head: "Toledo 17–16 Buffalo — late TD in the 4th quarter; 13th MAC title.", src: "AP via TSN · Field Level Media" },
   { n: 14, kind: "brief", region: "Americas", place: "PRAIRIE VIEW", field: "football",
     head: "SWAC title: Alabama A&M at Prairie View A&M, 2 p.m. ET, ESPN2.", src: "NBC Sports" },
   { n: 15, kind: "brief", region: "Europe", place: "ENGLAND", field: "football",
-    head: "PL: four 15:00 games; Forest–Brighton 17:30; Brentford–City 20:00.", src: "Sky Sports · NBC Sports" },
+    head: "MUN 3-1 COV;AVL 3-3 CRY;BOU 0-2 HUL;LEE 2-1 IPS;NFO 0-0 BHA;BRE 1-1 MCI.", src: "Flashscore · OneFootball · TSN (AP) · Sky Sports" },
   { n: 16, kind: "brief", region: "Europe", place: "GENEVA", field: "chess",
     head: "Chess rest day: Sindarov leads Gukesh 5.5–3.5; Game 10 Sunday.", src: "Chess.com · FIDE" },
   { n: 17, kind: "brief", region: "Global", place: "GLOBAL", field: "observance",
@@ -150,9 +150,9 @@ const KPI = [
 const DATE_CHECK = {
   out: "Left out (4 Dec, NOT 5 Dec): Hormuz jet crash · Papua toll 64 · Kyiv strikes · AI summit · Sarov fire · RBI rate · US payrolls · NK submarine · Havana leaflets · Yemen ·",
   out2: "EU €1.79bn · Beirut grenade · Cloudflare · MiniMax M4 · Putin–Modi summit · Trump TSMC $365bn · Wall St slide · Copernicus +2.05°C · Yoon cut · Gaza floods · Brent $91.63 · Chess Game 9 (4 Dec).",
-  notYet: "Not yet: Gambia results (Sun 6 Dec) · Fort Hood outcome (19:00 UTC) · Chelsea–Liverpool, F1 quali, SpaceX, SEC/ACC/MAC/SWAC results (after this cut) · Dallas tornadoes / Denver snow (tonight).",
+  notYet: "Not yet: Gambia results (Sun 6 Dec) · SEC championship (live: Georgia 24–3, 2nd qtr) · SWAC result · Dallas tornadoes / Denver snow (tonight).",
   honest: "27/27 dated Sat 5 Dec 2026 (UTC). Reko Diq straddles overnight 4→5 Dec (local Saturday); Chess rest day is the 5 Dec fact; SpiceJet grounding takes effect today (announced 4 Dec).",
-  proof: "CONFIRMED 2+ outlets · REPORTED single wire · TODAY scheduled today, result pending · FORECAST official outlook for today. Picture tally: 4 CONFIRMED · 1 REPORTED · 5 TODAY · 1 FORECAST.",
+  proof: "CONFIRMED 2+ outlets · REPORTED single wire · TODAY scheduled today, result pending · FORECAST official outlook for today. Picture tally: 8 CONFIRMED · 1 REPORTED · 1 TODAY · 1 FORECAST.",
 };
 
 // --------------------------------------------------------------- measure
@@ -582,7 +582,10 @@ function sceneInner(key, x, y, w, h, disc = null) {
         + R(42, 48, 4, 7, "#ffffff") + C(44, 46, 1.5, "#e8c39e")
         // F4: scoreboard moved left of the "21:00 UTC" badge (was at
         // 72,6, mostly hidden behind it, leaving a black sliver).
-        + R(48, 6, 24, 12, "#111111")
+        // FIXER (late refresh): narrowed 24→20 so the wider "LIVE 24–3"
+        // badge (right edge x+172.7) clears the scoreboard (right edge
+        // x+164.2) by ~8.5 px instead of overlapping ~1 px.
+        + R(48, 6, 20, 12, "#111111")
         + T(50, 16, 4, "#ffffff", "SEC");
       break;
     case "thailand": // Golden temple spires, flag, lotus, small sun
@@ -939,10 +942,10 @@ function buildPage() {
   out.push(text(MX, 22, "THE WORLD IN ONE DAY", S.mastKick, GOLD, "start", `letter-spacing="2"`));
   out.push(text(MX + CW, 22, "27 STORIES · 6 REGIONS · TIMES UTC", S.mastMeta, "#ffffff", "end"));
   out.push(text(MX, 62, "Saturday 5 December 2026", S.mastDate, "#ffffff"));
-  out.push(text(MX, 84, "Gambia votes · Bitcoin below $45,000 · Reko Diq hostages · Fort Hood set — all dated 5 Dec, times UTC", S.mastSub, "#e8e4dc"));
+  out.push(text(MX, 84, "Gambia votes · Fort Hood executed · SpaceX launched · Chelsea 3–0 — all dated 5 Dec, times UTC", S.mastSub, "#e8e4dc"));
   // ---- THE DAY IN UTC strip (92-120): 6 timed 5 Dec events, one line
   out.push(text(MX, 110, "THE DAY IN UTC", S.utcLab, RED));
-  const utcLine = "00:00 Observances  ·  08:00 Gambia polls open  ·  12:30 Chelsea–Liverpool  ·  14:00 F1 qualifying  ·  17:00 Polls close, ACC kickoff  ·  19:00 Fort Hood, 19:48 SpaceX";
+  const utcLine = "00:00 Observances  ·  08:00 Gambia polls open  ·  Chelsea 3–0  ·  Hadjar on pole  ·  ACC Wake 34–31  ·  19:00 Fort Hood executed  ·  21:00 SpaceX launched";
   if (measureStr(utcLine, S.utc) > MX + CW - (MX + 118)) throw new Error(`UTC strip too long: ${measureStr(utcLine, S.utc).toFixed(0)}px`);
   out.push(text(MX + 118, 110, utcLine, S.utc, BODY));
   out.push(hline(MX, MX + CW, 118, CARDB, 0.8));

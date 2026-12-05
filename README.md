@@ -8,25 +8,28 @@
 
 One image that sums up 5 December 2026's world news: Gambia votes with
 marbles, Bitcoin breaks below $45,000, gunmen seize workers at the Reko
-Diq copper camp — while Fort Hood's execution is set, Chelsea host
-Liverpool, and SpaceX counts down — all in UTC, all dated 5 December.
+Diq copper camp — while Fort Hood's gunman is executed, Chelsea crush
+Liverpool 3–0, and SpaceX launches NROL-132 — all in UTC, all dated
+5 December.
 
 ## The picture
 
 - **3 leads** — Gunmen seize workers at desert copper camp (Reuters ·
   Barrick Mining); Gambia votes with marbles for its next president
-  (CDD-West Africa · Reuters); the firing squad waits as the stay is denied
-  (Reuters · US Supreme Court)
-- **8 picture cards** — Chelsea v Liverpool; Abu Dhabi GP qualifying;
-  Bitcoin's floor gives way ($44,556, −14%); SpaceX NROL-132; tornado
-  watch in Texas, blizzard watch in the Rockies; the last SEC crown;
-  Thailand's National Day; Hanukkah's first full day
+  (CDD-West Africa · Reuters); the firing squad executes the Fort Hood
+  gunman (US Army · AP · Reuters)
+- **8 picture cards** — Chelsea 3–0 Liverpool; Hadjar's first F1 pole;
+  Bitcoin's floor gives way ($44,556, −14%); SpaceX NROL-132 launched,
+  booster landed; tornado watch in Texas, blizzard watch in the Rockies;
+  the last SEC crown (Georgia 24–3, 2nd qtr, live); Thailand's National
+  Day; Hanukkah's first full day
 - **16 briefs, 11 px, 2 lines max** — ACC / MAC / SWAC title games,
   the Premier League slate, chess rest day, Volunteer Day, World Soil
   Day, Disney's 125th birthday, SpiceJet grounded, and more
 - **THE DAY IN UTC strip** — 00:00 observances · 08:00 Gambia polls
-  open · 12:30 Chelsea–Liverpool · 14:00 F1 qualifying · 17:00 polls
-  close + ACC kickoff · 19:00 Fort Hood, 19:48 SpaceX
+  open · Chelsea 3–0 · Hadjar on pole · ACC Wake 34–31 · 19:00 Fort
+  Hood executed · 21:00 SpaceX launched (result items carry no time
+  prefix — kickoff times are not result times)
 - **Data badge in every picture (11/11)** — "1.1M+ VOTERS", "−14% ·
   $44,556", "6–12 IN SNOW", "FIRST SINCE 1961", and the rest
 - **Region split:** Europe 3 · Asia-Pacific 9 · Americas 9 ·
@@ -35,8 +38,8 @@ Liverpool, and SpaceX counts down — all in UTC, all dated 5 December.
 - **Key numbers strip:** 1.1M+ Gambia voters · −14% Bitcoin in 24
   hours · 6–12 in Colorado snow · 1,773 Gambia polling stations ·
   73°F Nashville record warmth · 125 yrs since Walt Disney's birth
-- **Proof tags:** 4 CONFIRMED · 1 REPORTED · 5 TODAY · 1 FORECAST on
-  the picture stories (counted from the page)
+- **Proof tags:** 8 CONFIRMED · 1 REPORTED · 1 TODAY · 1 FORECAST on
+  the picture stories (counted from the page; late refresh 5 Dec ~22:15 UTC)
 
 ## Layout
 
@@ -77,8 +80,8 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 ## Entry
 
-- `entry.png`: 334,498 bytes, 1024×1024, RGBA PNG
-- sha256: `9a253859ee3488d3caf56e061698e2d513931ef50812283bb23f07cc54a7cb93`
+- `entry.png`: 335,088 bytes, 1024×1024, RGBA PNG
+- sha256: `2b747f58e692b7196de96f8c8ad8c52ae6175379ca2c0637b864bfd7d093c0a9`
 - Determinism: `tools/render.mjs` run 2× into the same tree →
   byte-identical (same sha256 both runs)
 - Map: all 11 pin dots verified on land (point-in-polygon); numbered
@@ -96,13 +99,16 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 27/27 items are dated Saturday 5 December 2026 (UTC). Nine results
 were still pending at the ~05:00 UTC research cut (Fort Hood outcome,
 Chelsea–Liverpool, F1 qualifying, SpaceX, SEC/ACC/MAC/SWAC, Premier
-League slate) and are framed as "today / scheduled", never as results.
-Reko Diq straddles overnight 4→5 Dec (local Saturday) and is flagged
-on the page; the Chess rest day is the 5 Dec fact (Game 9 was 4 Dec);
-SpiceJet's grounding takes effect today (announced 4 Dec). The footer
-states what was deliberately left out (4 Dec events) and what had not
-happened yet. Every story's source is named on the page; the full list
-is in `SOURCES.md`.
+League slate); seven were refreshed with verified results at the
+~22:05 UTC late refresh (Fort Hood, Chelsea, F1 quali, SpaceX, ACC,
+MAC, Premier League). The SEC is live on the page (Georgia 24–3, 2nd
+quarter, re-frozen ~22:23 UTC — no final claimed) and the SWAC result is still pending with
+no score claimed. Reko Diq straddles overnight 4→5 Dec (local
+Saturday) and is flagged on the page; the Chess rest day is the 5 Dec
+fact (Game 9 was 4 Dec); SpiceJet's grounding takes effect today
+(announced 4 Dec). The footer states what was deliberately left out
+(4 Dec events) and what had not happened yet. Every story's source is
+named on the page; the full list is in `SOURCES.md`.
 
 ## Known differences
 

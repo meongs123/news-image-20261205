@@ -5,7 +5,8 @@ Saturday 5 December 2026 (UTC): observed, scheduled for today, or an
 official outlook for today. Numbers and qualifiers match the page word
 for word. Full research notes:
 `~/workspace/makefun/news-image-20261205/research-v3.md` (research cut
-~05:00–06:15 UTC, 5 Dec 2026).
+~05:00–06:15 UTC, 5 Dec 2026); late refresh verified ~22:05–22:15 UTC,
+5 Dec 2026, in `research-late-refresh.md` (same folder, outside the repo).
 
 ## Proof tags (tiers)
 
@@ -14,8 +15,9 @@ primary source states the fact directly), R = REPORTED (single wire or
 a developing story with disputed numbers), T = TODAY (verified as
 scheduled for 5 Dec; outcome pending at the research cut), F =
 FORECAST (official outlook for 5 Dec, not observed). Tally for this
-page: 4 CONFIRMED · 1 REPORTED · 5 TODAY · 1 FORECAST on the picture
-stories (counted from the page). Briefs are 5 Dec-dated items; briefs
+page: 8 CONFIRMED · 1 REPORTED · 1 TODAY · 1 FORECAST on the picture
+stories (counted from the page; late refresh 5 Dec ~22:15 UTC, SEC
+re-frozen by the fixer ~22:23 UTC). Briefs are 5 Dec-dated items; briefs
 #21–23 and #26 rest on a single Dec-5 morning-headlines digest and are
 the first candidates to swap if a second source fails. Nothing is
 inflated to CONFIRMED.
@@ -36,23 +38,20 @@ inflated to CONFIRMED.
    stations, 1,146,474 registered voters, marble ballots; seven
    candidates, Barrow seeking a third term; results expected from
    Sunday. No winner is claimed. Tier C.
-3. FORT HOOD — Reuters (5 Dec 02:25 IST) / US Supreme Court order /
-   Acting Army Secretary Adam Telle (rescheduling statement). The
-   Supreme Court denied the emergency stay; the firing-squad execution
-   of ex-Maj. Nidal Hasan is scheduled Sat 5 Dec, 1:00 p.m. CST
-   (19:00 UTC). Outcome pending at the research cut — the page does
-   NOT print "executed". First US military execution since 1961,
-   first by firing squad since 1945. Tier T.
-4. LONDON — chelseafc.com (official preview) / liverpoolfc.com /
-   TNT Sports / This Is Anfield. Chelsea v Liverpool, Premier League
-   Matchday 14, Stamford Bridge, kickoff 12:30 GMT, TNT Sports 1;
-   Xabi Alonso returns as Liverpool manager. Result pending at the
-   research cut. Tier T.
-5. YAS MARINA — formula1.com timetable via rnt-motorsports /
-   RacingNews365 / sportnuvia. Abu Dhabi GP qualifying, season finale,
-   Sat 5 Dec 18:00 local (14:00 UTC), Yas Marina; FP3 10:30 UTC;
-   race Sun 6 Dec 13:00 UTC. FP2: Norris fastest 1:25.178, Verstappen
-   +0.141s. Result pending at the research cut. Tier T.
+3. FORT HOOD — U.S. Army (official release, via St. Joseph Post) /
+   AP via Louisiana First News (posted 5 Dec 13:31 CST) / Reuters.
+   Ex-Maj. Nidal Hasan was executed by a 14-trooper firing squad at
+   Fort Hood, 1:00 p.m. CST, and pronounced dead 13:17 CST (19:17
+   UTC), Sat 5 Dec. First US military execution since 1961, first by
+   firing squad since 1945. Tier C.
+4. LONDON — liverpoolfc.com (official match report) / Sports Mole /
+   Opta Analyst. Chelsea 3–0 Liverpool, Premier League Matchday 14,
+   Stamford Bridge, Sat 5 Dec: Caicedo 17', Emegha 82', Estevão 87';
+   Liverpool finished with 10 men. Tier C.
+5. YAS MARINA — formula1.com (official) / FIA / Autosport. Abu Dhabi
+   GP qualifying, season finale, Sat 5 Dec: maiden pole for Isack
+   Hadjar (Red Bull) 1:23.956, ahead of Antonelli +0.117 and Russell
+   +0.204. Race Sun 6 Dec — no race result is claimed. Tier C.
 6. GLOBAL — Finnhub live quote (Binance BTC/USDT, 2026-12-05
    04:58:42 UTC: $44,556, −13.95% vs previous close $51,607.31) /
    CoinGecko via CryptoTimes / AltVerdict (04:10 UTC wrap) / BitKan.
@@ -60,12 +59,13 @@ inflated to CONFIRMED.
    $42,000, lowest since early 2024; ~$3.7bn liquidations in 24h;
    total crypto value below $1 trillion. Re-quoted live at build time
    (research quote was $44,519 at 04:52 UTC). Tier C.
-7. VANDENBERG — Launch Library 2 via spacelaunchlive.com /
-   spacelaunchschedule.com (status GO, time confirmed by provider).
-   SpaceX Falcon 9 Block 5 launches NROL-132 from SLC-4E, Sat 5 Dec
-   19:48 UTC (window to 22:48 UTC), delayed 23.5 hours from 4 Dec;
-   booster B1088 due on droneship Of Course I Still Love You. Launch
-   pending at the research cut. Tier T.
+7. VANDENBERG — SpaceX (official launch page) / Space Launch Now /
+   Spaceflight Now. Falcon 9 Block 5 launched NROL-132 from SLC-4E,
+   Sat 5 Dec, liftoff 21:00 UTC (slipped from 19:48 UTC); booster
+   B1088 (21st flight) landed on droneship Of Course I Still Love
+   You. NOTE: one tracker (Next2Space) records liftoff as 21:01 UTC
+   — a 1-minute rounding difference; SpaceX and Space Launch Now agree
+   on 21:00, which the page keeps. Tier C.
 8. DALLAS / DENVER — National Weather Service / Storm Prediction
    Center via TravelTourister (4 Dec) and Ryan Hall Y'all (5 Dec
    02:16 UTC, NOAA data). Dallas–Fort Worth under a Level 3 of 5
@@ -75,11 +75,15 @@ inflated to CONFIRMED.
    Denver 3–6 in. FORECAST (outlooks issued 3–4 Dec), not observed
    weather — no tornado or snowfall total is presented as having
    happened. Tier F.
-9. ATLANTA — NBC Sports / cfbselect.com / seccountry.com. SEC
-   Championship: No. 1 Georgia (11–1) vs No. 3 Texas (10–2),
-   Mercedes-Benz Stadium, 4:00 p.m. ET (21:00 UTC), ABC; the 35th
-   and final SEC title game (playoff expands to 24 teams in 2027).
-   Result pending at the research cut. Tier T.
+9. ATLANTA — SI / Georgia On SI (live updates) / theScore (live box
+   score) / Sportradar (live). SEC Championship: No. 1 Georgia (11–1)
+   vs No. 3 Texas (10–2), Mercedes-Benz Stadium, 4:00 p.m. ET
+   (21:00 UTC), ABC; the 35th and final SEC title game. LIVE at the
+   fixer re-freeze ~22:23 UTC, 5 Dec: Georgia leads 24–3 in the 2nd
+   quarter — Q1 ended 10–3 (White 56-yd punt-return TD 8:52 Q1;
+   Woodring FG; Spetic FG for Texas), then Stockton 4-yd rush TD
+   (11:37 Q2) and a Stockton-to-Barbour 6-yd TD pass (10:51 Q2).
+   No final score is claimed. Tier T.
 10. BANGKOK — awarenessdays.com (Thailand National Day 2026) / Bank
     of Thailand. Thailand National Day, Sat 5 December: birthday
     anniversary of the late King Bhumibol Adulyadej, also observed as
@@ -93,17 +97,32 @@ inflated to CONFIRMED.
 
 ## Briefs (12–27)
 
-12. CHARLOTTE — NBC Sports. ACC Championship: No. 6 Miami (11–1) vs
-    No. 7 Wake Forest (11–1), noon ET (17:00 UTC), Bank of America
-    Stadium, ABC. Result pending.
-13. DETROIT — NBC Sports. MAC Championship: Toledo vs Buffalo, noon
-    ET (17:00 UTC), Ford Field, ESPN. Result pending.
-14. PRAIRIE VIEW — NBC Sports. SWAC Championship: Alabama A&M at
-    Prairie View A&M, 2 p.m. ET (19:00 UTC), ESPN2. Result pending.
-15. ENGLAND — Sky Sports / NBC Sports. Premier League Matchday 14
-    Saturday slate: four 15:00 games (Man Utd–Coventry, Aston
-    Villa–Crystal Palace, Bournemouth–Hull, Leeds–Ipswich); Nott'm
-    Forest–Brighton 17:30; Brentford–Man City 20:00. Results pending.
+12. CHARLOTTE — NBC Sports (AP) / Miami Hurricanes (official).
+    ACC Championship: Wake Forest 34–31 Miami, Bank of America
+    Stadium, Sat 5 Dec; Connor Calvert's 45-yd FG with 1:49 left;
+    first ACC title since 2006, CFP berth.
+13. DETROIT — AP via TSN / Field Level Media. MAC Championship:
+    Toledo 17–16 Buffalo, Ford Field, Sat 5 Dec; late TD in the 4th
+    quarter; Toledo's 13th MAC title. (Sources differ on the
+    scorer of the deciding TD — no scorer is named. AP reports the TD
+    "with 2:51 remaining" while the Sportradar play-by-play times the
+    scoring play at 3:02 left in Q4 — an 11-second source gap, so the
+    page drops the precise seconds.)
+14. PRAIRIE VIEW — NBC Sports / SI HBCU Legends (preview). SWAC
+    Championship: Alabama A&M at Prairie View A&M, 2 p.m. ET
+    (19:00 UTC), ESPN2. Result pending — re-checked live ~22:15 UTC
+    5 Dec, no live score or final was citable; the 31–10 score from
+    the 7 Nov regular-season meeting is NOT the final and is not
+    used.
+15. ENGLAND — Flashscore / OneFootball / TSN (AP) / Sky Sports.
+    Premier League Matchday 14, Sat 5 Dec, all six games final:
+    Man Utd 3–1 Coventry; Aston Villa 3–3 Crystal Palace; Bournemouth
+    0–2 Hull; Leeds 2–1 Ipswich (all 15:00 GMT); Nottingham Forest
+    0–0 Brighton (17:30 GMT, City Ground); Brentford 1–1 Man City
+    (20:00 GMT; Haaland penalty 45', Igor Thiago 88'). (Page uses
+    standard UK live-score 3-letter codes + hyphen scores with no
+    space after semicolons to fit the 2-line gate: MUN/COV/AVL/CRY/
+    BOU/HUL/LEE/IPS/NFO/BHA/BRE/MCI. Full names are given here.)
 16. GENEVA — Chess.com / FIDE via ferz.co. Chess rest day: Sindarov
     leads Gukesh 5.5–3.5 after the Game 9 draw on 4 Dec; Game 10 is
     Sunday 6 Dec, 15:00 CET, Gukesh with White. The 5 Dec fact is the

@@ -1,5 +1,147 @@
 # PROGRESS.md — news-image-20261205
 
+## FIXER round (6 Dec 2026 ~05:23–05:45 WIB / 5 Dec ~22:23–22:45 UTC) — QC PASS + RED TEAM REVISION REQUIRED addressed, NOT COMMITTED
+
+- QC verdict on the builder refresh: PASS (1 advisory, F1 footer
+  ambiguity). Red Team: REVISION REQUIRED — MED-1 (SEC 7–0 Q1 stale:
+  Q1 actually ended 10–3, score then 17–3 Q2) + MED-2 (two verified
+  PL evening finals missing from the page) + 5 LOWs. All fixed here;
+  nothing committed, no kit-check/bundle/submit.
+- MED-1 SEC re-freeze: re-verified live ~22:23 UTC from TWO sources
+  that agree — theScore live box score (crawled 22:23 UTC: Q1 10–3,
+  Q2 14–0, total Georgia 24–3; Stockton 4-yd rush TD 11:37 Q2,
+  Stockton-to-Barbour 6-yd TD pass 10:51 Q2) and Sportradar live
+  (Georgia 24–3, Q2, 7:37 left). SI Texas live page's box score was
+  STALE at the same moment (still showing 17–3) and was NOT used.
+  Card #9 now: headline "Georgia pulls away in the last SEC crown",
+  body "Georgia leads Texas 24–3 in the 2nd quarter after two more
+  touchdowns.", badge "LIVE 24–3", tier stays T, no final claimed.
+  Footer NOT YET now reads "SEC championship (live: Georgia 24–3,
+  2nd qtr)" (fixes QC-F1 ambiguity too — "final" no longer reads as
+  a final score).
+- MED-2 PL evening finals added to brief #15 (all six PL games now
+  on the page; the four 15:00 games kept). Gate measurement (PIL,
+  DejaVu Sans 11 px, colW 270): full names wrap to 3 lines (706 px
+  ink vs 540 px capacity); even 3-letter codes with en-dash scores
+  overflow by one item ("1–1 MCI.", 47 px). The only 2-line fit:
+  standard UK live-score 3-letter codes + hyphen-minus scores +
+  no space after semicolons — "MUN 3-1 COV;AVL 3-3 CRY;BOU 0-2
+  HUL;LEE 2-1 IPS;NFO 0-0 BHA;BRE 1-1 MCI." PIL lines 266/259 px
+  (gate 270 px); render gate confirms 2 lines. Abbreviations used:
+  MUN Man Utd, COV Coventry, AVL Aston Villa, CRY Crystal Palace,
+  BOU Bournemouth, HUL Hull, LEE Leeds, IPS Ipswich, NFO Nottm
+  Forest, BHA Brighton, BRE Brentford, MCI Man City — full names in
+  SOURCES.md. Trade-off recorded: hyphen-minus (not en-dash) and
+  no-space semicolons are gate-forced; the wrap splits "BOU" from
+  its "0-2 HUL" score across lines; line 1 renders ~274 px wide
+  (bold lead) vs the 270 px column, still 12 px clear of column 2.
+- LOW-1 UTC strip: kickoff times no longer sit on results — strip
+  now "00:00 Observances · 08:00 Gambia polls open · Chelsea 3–0 ·
+  Hadjar on pole · ACC Wake 34–31 · 19:00 Fort Hood executed ·
+  21:00 SpaceX launched" (784 px vs 874 px gate). 19:00/21:00 kept:
+  those are the true event times (Fort Hood 13:00 CST = 19:00 UTC;
+  SpaceX liftoff 21:00 UTC).
+- LOW-3 MAC: brief #13 now "late TD in the 4th quarter" — the
+  precise seconds dropped (AP "2:51 remaining" vs Sportradar
+  play-by-play 3:02, 11-second source gap; noted in SOURCES.md).
+- LOW-2 NROL: page keeps 21:00 UTC (SpaceX + Space Launch Now
+  agree); the 1-minute discrepancy (Next2Space records 21:01) is
+  now noted in SOURCES.md.
+- LOW-4 box 4 badge: LEFT AS IS — the "3–0 FULL TIME" badge still
+  covers part of the top crowd-dot row; same accepted layering
+  pattern as the F1 start-light lamp (v3 fix round), no text
+  covered, scene still reads as a stadium.
+- LOW-5 box 9 badge: SEC scoreboard narrowed 24→20 units so the
+  wider "LIVE 24–3" badge clears it by ~8.5 px (was ~1 px overlap
+  risk); verified visually — badge and "SEC" scoreboard clearly
+  separated in the box-9 crop.
+- Verification: render 3× byte-identical, sha256
+  `2b747f58e692b7196de96f8c8ad8c52ae6175379ca2c0637b864bfd7d093c0a9`
+  (335,088 bytes, 1024×1024 RGBA, ≤1 MiB); `MAKEFUN_OUTPUT_DIR=/tmp/fix-out
+  node main.ts` copies identical bytes (cmp clean). Regions unchanged
+  (EUR 3 · APAC 9 · AMER 9 · ME 2 · AFR 1 · GLOB 3 = 27); tiers R1 ·
+  C8 · F1 · T1; min badge distance 20.0 px; briefs truncated 0;
+  sources truncated none.
+- Box rule 11/11 PASS after the changes: all 11 boxes visually
+  inspected via 3× crops — every scene object inside its box, no
+  clipped text, no new overlap (box 9 badge/scoreboard ~8.5 px clear;
+  box 4 badge/dot layering unchanged, accepted pattern).
+- SOURCES.md updated (#7 NROL note, #9 SEC re-freeze, #13 MAC,
+  #15 PL evening games + code table, tally pointer); README.md
+  updated (UTC strip wording). NOT done: no commit, no kit-check,
+  no bundle, no submit. Working tree holds the fixer round
+  uncommitted on top of 73ef0d1 — ready for re-QC.
+
+## Late refresh (5 Dec 2026 ~22:05–22:25 UTC / 6 Dec ~05:05–05:25 WIB) — BUILDER DONE, NOT COMMITTED
+
+- Scope: refresh the 9 pending TODAY/scheduled stories with verified
+  results (research `../research-late-refresh.md`, verified ~22:05–
+  22:15 UTC 5 Dec; SEC + SWAC re-checked live by the builder
+  ~22:10 UTC). No other story touched; still 27 stories, all dated
+  5 Dec 2026 UTC; no 4 Dec event smuggled in.
+- Picture stories refreshed (7): #3 Fort Hood T→C — "Firing squad
+  executes Fort Hood gunman", pronounced dead 13:17 CST, 14-trooper
+  squad (US Army · AP · Reuters); #4 London T→C — Chelsea 3–0
+  Liverpool, Caicedo 17' / Emegha 82' / Estêvão 87', 10 men
+  (liverpoolfc.com · Sports Mole), badge "3–0 FULL TIME"; #5 Yas
+  Marina T→C — Hadjar maiden pole 1:23.956, Antonelli +0.117,
+  Russell +0.204, race Sunday (formula1.com · FIA), badge "POLE
+  1:23.956"; #7 Vandenberg T→C — liftoff 21:00 UTC (slipped from
+  19:48), B1088 landed on droneship (SpaceX · Space Launch Now),
+  badge "21:00 UTC"; #9 Atlanta stays T — Georgia leads Texas 7–0
+  in the 1st quarter after a punt-return TD (SI live · theScore),
+  badge "LIVE 7–0", tier stays T, no final claimed.
+- Briefs refreshed (3): #12 ACC — Wake Forest 34–31 Miami, Calvert
+  FG seals first ACC title since 2006 (NBC Sports AP · Miami
+  Hurricanes); #13 MAC — Toledo 17–16 Buffalo, late TD 2:51 left,
+  13th MAC title (AP via TSN · Field Level Media; scorer unnamed —
+  sources differ Walendzak vs Richter); #15 PL — Utd 3–1 Coventry;
+  Villa 3–3 Palace; B'mouth 0–2 Hull; Leeds 2–1 Ipswich
+  (Flashscore · OneFootball · TSN AP).
+- SWAC (#14) NOT refreshed: live re-check ~22:10 UTC found no
+  citable live score or final (only previews + the 7 Nov 31–10
+  regular-season meeting, which is NOT the final and was not used).
+  Brief left as scheduled/TODAY; footer still lists "SWAC result"
+  as not yet.
+- SEC re-check ~22:10 UTC: SI live updates + theScore agree Georgia
+  7–0, 1st quarter (White 56-yd punt-return TD, 8:52 Q1). One
+  DawgNation ticker snippet readable as Georgia 10–0 (2:06 Q1) was
+  NOT confirmed by any other source and was NOT used.
+- Masthead sub-line + UTC strip + footer NOT YET + proof tally
+  updated: masthead now "Gambia votes · Fort Hood executed · SpaceX
+  launched · Chelsea 3–0"; UTC strip now carries results
+  (Chelsea 3–0, Hadjar on pole, ACC Wake 34–31, Fort Hood executed,
+  SpaceX launched 21:00); NOT YET keeps only Gambia results (Sun
+  6 Dec), SEC final, SWAC result, Dallas/Denver tonight; picture
+  tally now 8 CONFIRMED · 1 REPORTED · 1 TODAY · 1 FORECAST.
+- Gate-forced deviations: brief #12 first draft ("Calvert's 45-yd
+  FG…") wrapped to 3 lines — "45-yd" dropped from the page (kept in
+  SOURCES.md); brief #15 first draft (full team names) wrapped to 3
+  lines — abbreviated to "Utd" / "B'mouth" (standard UK press
+  short forms; full names in SOURCES.md). PIL-measured 2-line fit
+  (247.3 px max line vs 270 px gate) before re-render.
+- Verification: render 2× byte-identical, sha256
+  `1e8c955d703c923e2028999a486e8ec78641fd79a8c903271af3fc6209582c7e`
+  (334,844 bytes, 1024×1024, ≤1 MiB); `MAKEFUN_OUTPUT_DIR=out node
+  main.ts` copies the identical bytes (cmp clean). Regions unchanged
+  (Europe 3 · Asia-Pacific 9 · Americas 9 · Middle East 2 ·
+  Africa 1 · Global 3 = 27); tiers R1 · C8 · F1 · T1; min badge
+  distance 20.0 px; briefs truncated 0; sources truncated none.
+- Box rule 11/11 PASS: build gate (every scene primitive ≥1 px
+  inside its box; min margins 1–3.4 px) + pixel check (each box's
+  outer rows/cols single-colour) + visual crop inspection of all 11
+  boxes. (Page has 11 picture boxes, not 13 — 3 leads + 8 cards.)
+  Cosmetic note: the wider "3–0 FULL TIME" badge on box 4 now
+  covers more of the top crowd-dot row (the right floodlight lamp
+  was already behind the old badge — same accepted pattern as the
+  F1 lamp noted in the v3 fix round). Box 9 "SEC" scoreboard stays
+  fully readable next to the "LIVE 7–0" badge (1 px clearance).
+- SOURCES.md updated (9 entries + tally + late-refresh pointer);
+  README.md updated (proof tags, entry bytes/sha, honesty note).
+  NOT done in this run, per scope: no commit, no kit-check, no
+  bundle, no submit. Working tree holds the refresh uncommitted on
+  top of 73ef0d1.
+
 ## Fase 1 — SCAFFOLD (4 Dec 2026, ~01:13–01:20 WIB) — DONE
 
 - Kit extracted to `news-image-20261205-kit/`; RULES.txt + competition.yaml
