@@ -62,20 +62,46 @@
       5 Dec ~08:40 WIB — 10/11 fixer groups FIXED, 1 PARTIAL (brief 29:
       177–65 stays in SOURCES only, 251.1 px > 248 px limit); 3 new MINOR
       doc fixes N1–N3 applied by coordinator, no re-render needed)
-- [ ] Kit check on the final commit → bundle → report to parent for submit
+- [x] Kit check on the final commit → bundle → report to parent for submit
+      (kit check 5 Dec ~10:36 WIB on 3e87225: 13 passed / 0 failed / 6 skipped;
+      bundle news-image-20261205-bundle.tar.gz, 1,957,732 B,
+      sha256 dc263c91b9cc520dce55cd5afc116e9cba56145b017e7777c9243e79aa8f0af0;
+      27 sessions, 96 usage rows read, 48 attached. Working tree only — the
+      submitted commit stays 3e87225.)
 - [ ] Submit ONLY on fresh user approval, with pre-submit disclosure
 
 ## Status
 
-FASE 2 BUILD + FIXER + RE-QC DONE (5 Dec 2026 ~08:40 WIB). All 35 stories
-on the page, tally 4O/22C/9R/0L, region split 5/7/11/4/5/3 — recount verified
-from the page badges. entry.png sha256
-0416920e7836fa43ebdfd995a7be5ce166a8cc8eb3852b11abb7de92cc1f5482
-(839,710 bytes, 1024×1024, under the 1 MiB cap), two renders byte-identical.
-Known limitation (NOT fixed here, per coordinator): card titles / briefs /
-footer are not readable as words at 300 px — recorded for pre-submit
-disclosure. Re-QC verdict: PASS WITH NOTES. No repo created on GitHub yet,
-no submit attempted.
+v2 REBUILD + FIX ROUND DONE (5 Dec 2026 ~11:04 WIB). Current HEAD is
+3e87225 plus the fix-round commit below (not yet pushed at the time this
+section was written). entry.png sha256
+46f8e95e136ef011e3d0483d49dd08312200c342b6fe41d13882f7a24f6fd9e9
+(338,630 bytes, 1024×1024, under the 1 MiB cap), two renders
+byte-identical. Regions Europe 10 · Asia-Pacific 5 · Americas 10 ·
+Middle East 7 · Africa 2 · Global 1 = 35; tiers 8 CONFIRMED · 4 REPORTED
+· 1 TODAY · 0 CLAIM; briefs truncated 0; sources truncated 0; min badge
+distance 24.0 px. Box rule 13/13 PASS (pixel-checked edges); Aden sun
+and Bitcoin coin re-confirmed inside their boxes. Kit check on 3e87225:
+13 passed / 0 failed / 6 skipped — kit check + bundle on the NEW commit
+still to do (NOT done in this round, per the fix-round scope). No submit
+attempted; submit needs fresh user approval + pre-submit disclosure.
+
+## Fix round (5 Dec 2026 ~10:57–11:04 WIB) — per-defect table
+
+Applied one defect at a time, re-rendering after each; user go-ahead
+"Lanjut dong" (~10:57 WIB) covered `node tools/render.mjs` + git
+commit/push in repo-v2.
+
+| # | Defect | Status | What happened |
+|---|---|---|---|
+| 1 | Briefs unreadable at 300 px | PARTIAL | Body fill #222222 → #111111 (contrast only). Full readability is mathematically impossible at 35 stories / 1024 px (9.5 px type = ~2.8 px glyphs at 300 px; 10 px breaks the trunc gate on ~12/22 briefs). Recount: briefs still 0/22 readable as words; date + 6 KPI + 3 hero headlines + 13 pins survive at 300 px. Remaining cost: thumbnail pairwise weakness — disclose before submit. |
+| 2 | Bottom-row scenes icon-like (boxes 9/10/11) | FIXED | Box 9: skyline + bigger dome (base, circle, finial, flag) + ground texture; box 10: thicker hull, bigger sail + periscope/antenna, surface band, 3 bubbles, 5 portholes; box 11: horizon band, 2 clouds, bigger planes ×2, 8 leaflets, rooftop skyline + church tower. Gate-forced deviations: dome base R(10,34,30,14) not R(8,34,32,14) (disc clearance 9.56 px < 10 px); dome circle r=6.5 not 7 (round cap); cloud 1 shifted right (6.48 px from disc); 2 old leaflets moved off the new rooftops/tower; 3 diamond leaflets added (total 8). Verified in 2× crops. |
+| 3 | Palette = rank-1 navy/cream/red verbatim | FIXED | New "Forest Ledger" palette: deep forest #123524, cool paper #f6f4ec, burnt-orange accent #c2401f, pale sage WHY #eef3ea/#33402f, emerald CONFIRMED #1e7a46, slate REPORTED #55677a; gold #d9a441 kept. WCAG-AA verified (forest/white 13.46:1, accent/white 5.19:1). Scene art colours left as-is (literals). |
+| 4 | "WHY IT MATTERS —It…" missing space | FIXED | Root cause: getBBox drops the label's trailing space. Fix measures the space as "a a" − "aa" (spec's literal `measureStr(" ")` throws — getBBox is null for a space-only string). Verified in 3× hero crops: visible gap in all three heroes. |
+| 5 | Box 8 source weakest (Education Times · RBI) | FIXED | Source now "RBI · Reuters" on the page; SOURCES.md #8 cites RBI Press Release 2026-2027/1638 + Reuters. Figures unchanged (50 bps to 6%, FY27 7.5%), verified live. |
+| 6 | Time-window honesty | PARTIAL | No story swapped, no date changed. Header now "…22 BRIEFS · MOSTLY 4 DEC, REPORTED 5 DEC"; footer honesty line in bold. Bold-tag sub-change REVERTED per spec fallback (bold tags truncated 5 briefs: 17, 21, 29, 32, 33 — truncating a body to keep a bold tag is worse). Follow-up fix: bold honesty line collided with the gold footer credit on the y=1020 row (ends x≈754 vs credit starts x≈699) — credit shortened to "THE WORLD IN ONE DAY · 5 DECEMBER 2026" (35 STORIES already in the masthead); verified clean. Remaining cost: page is still mostly 4 Dec events — marking is now unmissable, freshness is not increased. |
+| 7 | Brief 29 numbers 177–65 only in SOURCES.md | NOT APPLICABLE | Those numbers belonged to the old Phase 2 build (Lok Sabha delimitation, sha 0416920e). Current brief 29 is San Antonio (ICE shooting) with no missing numbers; the 251.1 px > 248 px limit does not exist in v2. Nothing reintroduced. |
+| 8 | Minor doc/notation findings N1/N2/N3 | NOT APPLICABLE as written | N1/N2/N3 refer to the old build only. Real v2 doc drift fixed instead: SOURCES.md tally → 8 CONFIRMED · 4 REPORTED · 1 TODAY · 0 CLAIM; #4 wording → "11 killed, 77 hurt past day"; README Entry bytes/sha, map line (min 24.0 px, badge centres on land), proof tags, card-10 wording, palette table → Forest Ledger. |
 
 ## v2 REBUILD (5 Dec 2026 ~09:00–10:00 WIB) — supersedes the Fase 2 build above
 

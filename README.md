@@ -19,8 +19,8 @@ and Gukesh keeps chasing Sindarov in the world chess final.
   (AP · Reuters · The Guardian)
 - **10 picture cards** — Kyiv mourns 11 killed; Gambia votes; King and
   tech chiefs set out ten AI rules; Sarov nuclear-centre blast kills five;
-  RBI lifts rates to 6%; America sheds 6,000 jobs; North Korea's nuclear
-  submarine nears completion; mystery planes rain leaflets over Havana;
+  RBI lifts rates to 6%; America sheds 6,000 jobs; N. Korea's nuclear
+  sub exterior nearly done; mystery planes rain leaflets over Havana;
   Yemen slides toward catastrophe; Gukesh trails Sindarov 5.5–3.5
 - **22 one-line briefs** — the rest of the day, numbers and UPDATE /
   FORECAST / CLAIM tags kept (never shorten a brief by dropping a figure)
@@ -31,9 +31,9 @@ and Gukesh keeps chasing Sindarov in the world chess final.
   unrest · 11 killed, 77 hurt in Ukraine · 38,601 children deported
   since 2022 · 6,000 US jobs lost in November · 8,700 t North Korean
   nuclear submarine
-- **Proof tags:** 9 CONFIRMED · 4 REPORTED · 0 CLAIM on the picture
-  stories (counted from the page; the one CLAIM item, #33 Rubio, is a
-  brief and carries its tag on the page)
+- **Proof tags:** 8 CONFIRMED · 4 REPORTED · 1 TODAY · 0 CLAIM on the
+  picture stories (counted from the page; the one CLAIM item, #33 Rubio,
+  is a brief and carries its tag on the page)
 
 ## Layout
 
@@ -46,12 +46,14 @@ heroes → source + status pill); red numbered discs 1–13 mirror red pins
 on the map; serif reserved for headlines only. The 22 briefs live in
 their own band so the picture cards keep large, readable type.
 
-## Palette (modern, not classic-newspaper dull)
+## Palette "Forest Ledger" (modern, not classic-newspaper dull)
 
-Page cream `#f5efe8` · navy `#15233e` · gold `#d9a441` · white cards ·
-editorial red `#c0392b` · ink `#1a1a1a` · body `#333333` · WHY IT MATTERS
-bg `#fdf3e3` · pills: CONFIRMED green `#2e7d32` · REPORTED slate
-`#607d8b` · CLAIM amber `#e65100` · map ground `#dbeaf3`, land `#e8dcc8`.
+Cool paper `#f6f4ec` · deep forest `#123524` · gold `#d9a441` · white
+cards · burnt-orange accent `#c2401f` · ink `#1a1a1a` · body `#333333` ·
+WHY IT MATTERS bg `#eef3ea` · pills: CONFIRMED emerald `#1e7a46` ·
+REPORTED slate `#55677a` · CLAIM amber `#e65100` · TODAY purple
+`#7b1fa2` · map ground `#dce8dd`, land `#ece5cf`. WCAG-AA verified
+(forest on white 13.46:1, accent on white 5.19:1).
 
 ## How it is built
 
@@ -69,12 +71,12 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 ## Entry
 
-- `entry.png`: 334,613 bytes, 1024×1024, RGBA PNG
-- sha256: `f7ea631fac69a1bcb74877ba5e4a8961ecaab91c97a497d550175e60d12df118`
+- `entry.png`: 338,630 bytes, 1024×1024, RGBA PNG
+- sha256: `46f8e95e136ef011e3d0483d49dd08312200c342b6fe41d13882f7a24f6fd9e9`
 - Determinism: `tools/render.mjs` run 2× into the same tree →
   byte-identical (same sha256 both runs)
 - Map: all 13 pin dots verified on land (point-in-polygon); numbered
-  badges min 19.4 px apart, whole 15 px disc on land
+  badges min 24.0 px apart, badge centres on land
 - Overflow gate: every scene primitive's bbox is asserted inside its
   picture box (build fails on any overflow); each picture band is also
   clip-path clipped; all 13 boxes crop-inspected. Sky objects (the

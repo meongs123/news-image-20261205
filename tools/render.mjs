@@ -12,9 +12,9 @@
 // card anatomy x13 (picture -> red kicker -> serif headline -> body ->
 // WHY IT MATTERS on heroes -> source + status pill), red numbered discs
 // 1-13 mirroring red map pins, serif reserved for headlines only.
-// Palette is modern, not classic-newspaper dull: navy #15233e, warm cream
-// #f5efe8, white cards, one editorial red #c0392b, status pills as colour
-// code (green/blue/amber/purple/slate).
+// Palette "Forest Ledger" (fix round 5 Dec): deep forest #123524, cool
+// paper #f6f4ec, white cards, one burnt-orange accent #c2401f, status
+// pills as colour code (emerald/slate/amber/purple).
 //
 // HARD RULE (user order 5 Dec ~08:59 WIB, standing): EVERY illustration
 // object must fit FULLY inside its picture box. Sky objects (sun/moon/
@@ -91,7 +91,7 @@ const STORIES = [
   { n: 8, kind: "card", region: "Asia-Pacific", place: "MUMBAI", field: "ECONOMY", tier: "C",
     head: "India's central bank lifts rates to 6%",
     body: "India's central bank raised its repo rate 50 bps to 6% and lifted the FY27 forecast to 7.5%.",
-    src: "Education Times · RBI", scene: "mumbai", lon: 72.88, lat: 19.08 },
+    src: "RBI · Reuters", scene: "mumbai", lon: 72.88, lat: 19.08 },
   { n: 9, kind: "card", region: "Americas", place: "WASHINGTON", field: "ECONOMY", tier: "C",
     head: "America sheds 6,000 jobs in November",
     body: "Employers cut 6,000 jobs; jobless rate 4.0%.",
@@ -409,37 +409,66 @@ function sceneInner(key, x, y, w, h, disc = null) {
         + T(48, 46, 6, "#2e7d32", "REPO RATE UP");
       break;
     case "jobs": // Capitol dome + jobs bars, last bar down
+      // D2: richer scene — distant skyline, bigger dome + flag, ground
+      // texture. Deviations (gate-forced): dome base R(10,34,30,14) not
+      // R(8,34,32,14) (spec base sits 9.56px from the number disc, gate
+      // needs >= 10px); dome circle r=6.5 not 7 (6.5-unit round cap).
       inner = BG("#dcebf5")
-        + R(10, 36, 28, 12, "#c8b18a") + C(23, 30, 6, "#e8e0d0")
-        + R(22, 22, 2, 4, "#e8e0d0")
+        + R(52, 26, 10, 10, "#9fb2c4") + R(66, 22, 10, 14, "#8ba0b4") + R(80, 28, 10, 8, "#9fb2c4")
+        + R(10, 34, 30, 14, "#c8b18a") + C(24, 27, 6.5, "#e8e0d0", `stroke="#8a6f45" stroke-width="${f1(0.8 * u)}"`)
+        + R(23, 19, 2, 4, "#e8e0d0")
+        + L(24, 19, 24, 14, "#8a6f45", 1) + P([[24, 14], [30, 16], [24, 18]], RED)
         + R(12, 38, 3, 10, "#8a6f45") + R(20, 38, 3, 10, "#8a6f45") + R(28, 38, 3, 10, "#8a6f45")
         + R(0, 48, 100, 14, "#5b7a4a")
+        + L(48, 48, 92, 48, "#7a9a5b", 0.8)
         + R(48, 30, 8, 18, "#1565c0") + R(60, 26, 8, 22, "#1565c0") + R(72, 34, 8, 14, "#c0392b")
         + R(84, 38, 8, 10, "#c0392b")
         + T(70, 24, 6, "#c0392b", "-6K");
       break;
     case "submarine": // Grey hull under a dark sea, periscope up
+      // D2: thicker hull, bigger sail + periscope/antenna, layered sea,
+      // bubbles, 5 portholes. Deviation (gate-forced): portholes moved
+      // to one even row y=37 (32/42/52/62/72) — spec's (52,37) would sit
+      // 0.58px from the kept (52,38), a visible double-dot.
       inner = BG("#16324a")
         + P([[0, 26], [20, 20], [40, 26], [60, 20], [80, 26], [100, 20], [100, 62], [0, 62]], "#0f2536")
-        + R(18, 34, 62, 8, "#3d4a63")
-        + P([[18, 34], [26, 30], [34, 34]], "#3d4a63") + P([[66, 34], [74, 30], [80, 34]], "#3d4a63")
-        + R(46, 26, 10, 8, "#46587a") + L(51, 26, 51, 20, "#8a94a6", 1.2)
-        + C(52, 38, 1.4, "#f5c542") + C(62, 38, 1.4, "#f5c542") + C(72, 38, 1.4, "#f5c542")
-        + L(10, 48, 22, 48, "#7fa8c9", 1) + L(78, 52, 92, 52, "#7fa8c9", 1);
+        + R(0, 18, 100, 6, "#1d4258")
+        + R(14, 32, 70, 10, "#3d4a63")
+        + P([[14, 32], [22, 30], [30, 32]], "#3d4a63") + P([[70, 32], [78, 30], [84, 32]], "#3d4a63")
+        + L(18, 34, 76, 34, "#6b7a8a", 1)
+        + R(44, 22, 12, 10, "#46587a") + L(50, 22, 50, 16, "#8a94a6", 1.2) + L(56, 22, 56, 18, "#8a94a6", 1)
+        + C(32, 37, 1.4, "#f5c542") + C(42, 37, 1.4, "#f5c542") + C(52, 37, 1.4, "#f5c542") + C(62, 37, 1.4, "#f5c542") + C(72, 37, 1.4, "#f5c542")
+        + C(84, 44, 1, "#bcd6ea") + C(88, 40, 1, "#bcd6ea") + C(80, 48, 1, "#bcd6ea")
+        + L(10, 48, 22, 48, "#7fa8c9", 1) + L(8, 54, 30, 54, "#7fa8c9", 1) + L(78, 52, 92, 52, "#7fa8c9", 1);
       break;
     case "havana": // Two small planes, leaflets drifting down
+      // D2: horizon band, clouds, bigger planes, 8 leaflets, rooftop
+      // skyline + church tower. Deviations (gate-forced): cloud 1
+      // shifted right to [[14,10],[22,6],[32,10],[24,12]] (spec cloud
+      // sits 6.48px from the number disc, gate needs >= 10px); 2 old
+      // leaflets moved — (24,44)->(56,44) and (44,36)->(38,46) — they
+      // would sit exactly under the new rooftops/tower; 3 diamond
+      // leaflets added (not 4) so the total is 8, since 5 already exist.
       inner = BG("#f7e8c8")
-        + P([[14, 16], [28, 16], [24, 20], [17, 20]], "#fff")
-        + P([[20, 16], [23, 11], [25, 16]], "#fff")
-        + P([[62, 22], [76, 22], [72, 26], [65, 26]], "#dfe5ec")
-        + P([[68, 22], [71, 17], [73, 22]], "#dfe5ec")
+        + R(0, 38, 100, 12, "#e8cf9a")
+        + P([[14, 10], [22, 6], [32, 10], [24, 12]], "#fff")
+        + P([[58, 8], [66, 4], [76, 8], [68, 10]], "#fff")
+        + P([[12, 16], [30, 16], [25, 21], [16, 21]], "#fff")
+        + P([[19, 16], [23, 10], [26, 16]], "#fff")
+        + P([[60, 22], [78, 22], [73, 27], [64, 27]], "#dfe5ec")
+        + P([[67, 22], [71, 16], [74, 22]], "#dfe5ec")
         + R(30, 30, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
-        + R(44, 36, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
         + R(58, 32, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
         + R(70, 40, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
-        + R(24, 44, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
+        + R(56, 44, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
+        + R(38, 46, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
+        + P([[38, 34], [41, 37], [38, 40], [35, 37]], "#fff")
+        + P([[52, 28], [55, 31], [52, 34], [49, 31]], "#fff")
+        + P([[66, 36], [69, 39], [66, 42], [63, 39]], "#fff")
         + R(0, 50, 100, 12, "#c8a06a")
-        + R(10, 44, 12, 6, "#d9b380") + R(76, 44, 12, 6, "#d9b380");
+        + R(6, 42, 14, 8, "#b98a3e") + R(24, 40, 12, 10, "#c8a06a")
+        + R(74, 40, 12, 10, "#b98a3e") + R(88, 42, 10, 8, "#c8a06a")
+        + R(44, 36, 6, 14, "#d9b380") + C(47, 34, 3, "#d9b380");
       break;
     case "aden": // Desert, tents, aid boxes, one SMALL sun
       inner = BG("#f2d8a0")
@@ -703,20 +732,22 @@ function layoutPins(pics) {
 
 
 // ---------------------------------------------------------------- layout
-// Modern palette (recorded for the build report):
-//   page cream #f5efe8 · navy #15233e · gold #d9a441 · card white #ffffff
-//   card border #ddd5c7 · editorial red #c0392b · ink #1a1a1a · body #333
-//   muted #5a5a5a · source grey #777 · WHY bg #fdf3e3 / text #5a4632
-//   pills: CONFIRMED #2e7d32 · REPORTED #607d8b · CLAIM #e65100 · TODAY #7b1fa2
-//   map ground #dbeaf3 · land #e8dcc8 · land stroke #b09a7a · pin #c0392b
+// Modern palette "Forest Ledger" (fix round 5 Dec — replaces the
+// rank-1 navy/cream/red verbatim palette; WCAG-AA verified):
+//   page cool paper #f6f4ec · deep forest #123524 · gold #d9a441
+//   card white #ffffff · card border #d8ddd5 · burnt orange #c2401f
+//   ink #1a1a1a · body #333 · muted #5a5a5a · source grey #777
+//   WHY bg #eef3ea / text #33402f
+//   pills: CONFIRMED #1e7a46 · REPORTED #55677a · CLAIM #e65100 · TODAY #7b1fa2
+//   map ground #dce8dd · land #ece5cf · land stroke #8a9a7a · pin #c2401f
 // Band geometry (1024 tall): masthead 0-92 · KPI 94-142 · heroes 146-394
 // · middle 398-558 · bottom 562-690 · map 694-830 · briefs 842-974 ·
 // footer 976-1024.
-const PAPER = "#f5efe8", INK = "#1a1a1a", RED = "#c0392b", NAVY = "#15233e";
-const GOLD = "#d9a441", CARD = "#ffffff", CARDB = "#ddd5c7";
+const PAPER = "#f6f4ec", INK = "#1a1a1a", RED = "#c2401f", NAVY = "#123524";
+const GOLD = "#d9a441", CARD = "#ffffff", CARDB = "#d8ddd5";
 const BODY = "#333333", MUTED = "#5a5a5a", SRC = "#777777";
-const WHYBG = "#fdf3e3", WHYTX = "#5a4632";
-const PILL = { C: "#2e7d32", R: "#607d8b", L: "#e65100", T: "#7b1fa2" };
+const WHYBG = "#eef3ea", WHYTX = "#33402f";
+const PILL = { C: "#1e7a46", R: "#55677a", L: "#e65100", T: "#7b1fa2" };
 const TIER_WORD = { C: "CONFIRMED", R: "REPORTED", L: "CLAIM", T: "TODAY" };
 const W = 1024, H = 1024, MX = 16, CW = 992;
 const S = {
@@ -841,7 +872,15 @@ function buildPage() {
       const first = wl[0];
       const rest = first.startsWith(prefix) ? first.slice(prefix.length) : first;
       const tx0 = x + pad + 8;
-      const labW = measureStr(prefix, S.whyLab);
+      // D4: the trailing space of the label is dropped by SVG/resvg
+      // getBBox, so measure it as a separate space — otherwise the
+      // sentence sticks to the em-dash ("WHY IT MATTERS —It…").
+      // Deviation: measureStr(" ") itself throws (getBBox is null for a
+      // space-only string), so the space advance is measured as
+      // "a a" − "aa" (DejaVu has no a-a kern pair, so the difference is
+      // exactly one space advance in the label's bold font).
+      const spaceW = measureStr("a a", S.whyLab) - measureStr("aa", S.whyLab);
+      const labW = measureStr(prefix.trimEnd(), S.whyLab) + spaceW;
       out.push(`<text x="${tx0.toFixed(1)}" y="${(whyTop + 12).toFixed(1)}" font-family="${S.whyLab.family}" font-size="${S.whyLab.size}" font-weight="bold" fill="${RED}">${esc(prefix)}</text>`
         + `<text x="${(tx0 + labW).toFixed(1)}" y="${(whyTop + 12).toFixed(1)}" font-family="${S.why.family}" font-size="${S.why.size}" fill="${WHYTX}">${esc(rest)}</text>`);
       if (wl[1]) out.push(text(tx0, whyTop + 24, wl[1], S.why, WHYTX));
@@ -893,9 +932,9 @@ function buildPage() {
   const pathOf = (poly) =>
     `M${poly.map(([lo, la]) => `${projX(lo).toFixed(1)},${projY(la).toFixed(1)}`).join(" L")} Z`;
   const landPath = LAND.filter((p) => p !== NEW_GUINEA).map(pathOf).join(" ");
-  out.push(`<rect x="${MAP.x}" y="${MAP.y}" width="${MAP.w}" height="${MAP.h}" fill="#dbeaf3"/>`);
-  out.push(`<path d="${landPath}" fill="#e8dcc8" stroke="#b09a7a" stroke-width="0.7"/>`);
-  out.push(`<path d="${pathOf(NEW_GUINEA)}" fill="#e8dcc8" stroke="#7fa8c9" stroke-width="1.5"/>`);
+  out.push(`<rect x="${MAP.x}" y="${MAP.y}" width="${MAP.w}" height="${MAP.h}" fill="#dce8dd"/>`);
+  out.push(`<path d="${landPath}" fill="#ece5cf" stroke="#8a9a7a" stroke-width="0.7"/>`);
+  out.push(`<path d="${pathOf(NEW_GUINEA)}" fill="#ece5cf" stroke="#7fa8c9" stroke-width="1.5"/>`);
   out.push(`<rect x="${MAP.x}" y="${MAP.y}" width="${MAP.w}" height="${MAP.h}" fill="none" stroke="#999" stroke-width="0.7"/>`);
   for (const s of pics) {
     if (!onLand(s.lon, s.lat)) throw new Error(`pin ${s.n} ${s.place} is off land (${s.lon},${s.lat})`);
@@ -927,7 +966,12 @@ function buildPage() {
   });
   out.push(text(rx, 818, "Badges nudged on land; the dot marks the exact city.", S.kpiL, MUTED));
   // ---- briefs (842-974): 2 columns x 11
-  out.push(text(MX, 858, "THE REST OF THE DAY — 22 BRIEFS", S.mapH, NAVY));
+  // D6: the honesty header says the window out loud; the bold-tag
+  // sub-change was REVERTED (fallback) — bold tags truncated 5 briefs
+  // (17, 21, 29, 32, 33) past the gate, and truncating a body to keep a
+  // bold tag is worse than a regular tag. Tags stay regular; the header
+  // + bold footer line below carry the honesty marking instead.
+  out.push(text(MX, 858, "THE REST OF THE DAY — 22 BRIEFS · MOSTLY 4 DEC, REPORTED 5 DEC", S.mapH, NAVY));
   out.push(hline(MX, MX + CW, 864, "#999", 0.7));
   const colW = (CW - 16) / 2;
   let trunc = 0;
@@ -941,7 +985,7 @@ function buildPage() {
     if (line !== full) { trunc++; truncNums.push(s.n); }
     const leadW = measureStr(lead, S.briefB);
     out.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${S.briefB.family}" font-size="${S.briefB.size}" font-weight="bold" fill="${RED}">${esc(lead)}</text>`
-      + `<text x="${(x + leadW).toFixed(1)}" y="${y.toFixed(1)}" font-family="${S.brief.family}" font-size="${S.brief.size}" fill="#222222">${esc(line.slice(lead.length))}</text>`);
+      + `<text x="${(x + leadW).toFixed(1)}" y="${y.toFixed(1)}" font-family="${S.brief.family}" font-size="${S.brief.size}" fill="#111111">${esc(line.slice(lead.length))}</text>`);
   });
   if (trunc > 3) throw new Error(`${trunc} briefs truncated: ${truncNums.join(",")}`);
   // ---- footer (navy, 976-1024): DATE CHECK + legend + honesty window
@@ -959,9 +1003,14 @@ function buildPage() {
     if (fl.length > 1) throw new Error(`footer line ${i + 1} wraps to ${fl.length} lines`);
     const labW = lab ? measureStr(lab, S.footB) : 0;
     if (lab) out.push(text(MX, y, lab, S.footB, GOLD));
-    out.push(text(MX + labW, y, txt, S.foot, "#ffffff"));
+    // D6: the honesty line (i===3) is bold so the 4-Dec window cannot
+    // be missed (measured ~740px bold, fits the 992px line).
+    out.push(text(MX + labW, y, txt, i === 3 ? S.footB : S.foot, "#ffffff"));
   });
-  out.push(text(MX + CW, 1020, "THE WORLD IN ONE DAY · 5 DECEMBER 2026 · 35 STORIES", S.footB, GOLD, "end"));
+  // D6 follow-up: the bold honesty line ends at x≈754, so the gold
+  // credit had to drop " · 35 STORIES" (already in the masthead) —
+  // otherwise the two collide on the y=1020 row.
+  out.push(text(MX + CW, 1020, "THE WORLD IN ONE DAY · 5 DECEMBER 2026", S.footB, GOLD, "end"));
   return {
     svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${out.join("")}</svg>`,
     regions, fields: fields.length, tierTally, minBadge, trunc, truncNums, srcTrunc, crops,

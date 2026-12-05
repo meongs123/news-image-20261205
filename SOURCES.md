@@ -10,8 +10,9 @@ word. Full research notes:
 
 Picture stories carry a status pill: C = CONFIRMED (2+ outlets or a
 primary source states the fact directly), R = REPORTED (single wire or
-an unconfirmed link). Tally for this page: 9 CONFIRMED · 4 REPORTED ·
-0 CLAIM on the picture stories (counted from the page). The one CLAIM
+an unconfirmed link). Tally for this page: 8 CONFIRMED · 4 REPORTED ·
+1 TODAY · 0 CLAIM on the picture stories (counted from the page). The
+one CLAIM
 item (#33, Rubio private remarks — single-source WSJ report) is a brief
 and carries its CLAIM tag on the page. Nothing is inflated to CONFIRMED.
 
@@ -30,7 +31,7 @@ and carries its CLAIM tag on the page. Nothing is inflated to CONFIRMED.
    Papua + 2 Kendari), 69 injured, 11,111 displaced, most in Wamena
    (39 died). UPDATE: toll given Fri 4 Dec, reported 5 Dec. Tier C.
 4. KYIV — The Kyiv Independent / Institute for the Study of War (Yale
-   Humanitarian Research Lab) / AP. 11 killed, 77 injured in a day;
+   Humanitarian Research Lab) / AP. 11 killed, 77 hurt past day;
    Kyiv day of mourning for the 2–3 Dec bombardment; Yale: as many as
    38,601 Ukrainian children forcibly transferred or deported since
    2022. UPDATE: attacks 3–4 Dec, reported 5 Dec. Tier R.
@@ -46,10 +47,11 @@ and carries its CLAIM tag on the page. Nothing is inflated to CONFIRMED.
    Russia's Federal Nuclear Centre in Sarov; Rosatom: non-nuclear
    production area; fire amid reports of a Ukrainian drone attack.
    UPDATE: Fri 4 Dec, reported 5 Dec. Tier R.
-8. MUMBAI — Education Times / SimpleLife.news (RBI decision Fri 4 Dec).
-   Reserve Bank of India raised the key repo rate 50 bps to 6%, growth
-   forecast FY27 lifted to 7.5%. UPDATE: decision Fri 4 Dec — was an
-   EXPECTATION in the 4 Dec edition, now the confirmed outcome. Tier C.
+8. MUMBAI — RBI, Press Release 2026-2027/1638 (4 Dec) / Reuters (RBI
+   decision Fri 4 Dec). Reserve Bank of India raised the key repo rate
+   50 bps to 6%, growth forecast FY27 lifted to 7.5%. UPDATE: decision
+   Fri 4 Dec — was an EXPECTATION in the 4 Dec edition, now the
+   confirmed outcome. Tier C.
 9. WASHINGTON — US Bureau of Labor Statistics via CBS News / AP / PBS.
    US employers cut 6,000 jobs in November (forecasts: growth);
    unemployment eased to 4.0%; September–October revised down 78,000.
