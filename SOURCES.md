@@ -54,7 +54,7 @@ inflated to CONFIRMED.
    race Sun 6 Dec 13:00 UTC. FP2: Norris fastest 1:25.178, Verstappen
    +0.141s. Result pending at the research cut. Tier T.
 6. GLOBAL — Finnhub live quote (Binance BTC/USDT, 2026-12-05
-   04:58:42 UTC: $44,556, −13.95% vs previous close $51,776) /
+   04:58:42 UTC: $44,556, −13.95% vs previous close $51,607.31) /
    CoinGecko via CryptoTimes / AltVerdict (04:10 UTC wrap) / BitKan.
    Bitcoin $44,556 at 04:58 UTC, down ~14% in 24 hours; intraday low
    $42,000, lowest since early 2024; ~$3.7bn liquidations in 24h;

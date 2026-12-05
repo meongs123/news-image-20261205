@@ -68,7 +68,7 @@ const STORIES = [
     why: "Seven candidates; Barrow seeks a third term. No result until Sunday.",
     src: "CDD-West Africa · Reuters · IEC", scene: "banjul", lon: -16.58, lat: 13.45, badge: "1.1M+ VOTERS" },
   { n: 3, kind: "lead", region: "Americas", place: "FORT HOOD", field: "JUSTICE", tier: "T",
-    head: "The firing squad waits as the last appeal falls",
+    head: "The firing squad waits as the stay is denied",
     body: "The Supreme Court cleared the firing-squad execution of ex-Maj. Nidal Hasan, 19:00 UTC.",
     why: "First US military execution since 1961; first by firing squad since 1945.",
     src: "Reuters · US Supreme Court", scene: "forthood", lon: -97.8, lat: 31.13, badge: "FIRST SINCE 1961" },
@@ -481,7 +481,9 @@ function sceneInner(key, x, y, w, h, disc = null) {
     case "rekodiq": // Desert copper camp: dunes, mine pit, trucks, tents
       inner = BG("#e8d5a8")
         + R(0, 0, 100, 22, "#e8d5a8")
-        + C(84, 14, 4.5, "#e07b39")
+        // F3: sun moved left of the "RESCUE ONGOING" badge (was at 84,14,
+        // half-covered by the badge) so it reads as a sun again.
+        + C(62, 13, 4, "#e07b39")
         + P([[0, 34], [24, 24], [48, 34], [72, 26], [100, 34], [100, 62], [0, 62]], "#d9b380")
         + P([[58, 40], [70, 32], [84, 40], [80, 52], [62, 52]], "#7a5a3a")
         + P([[8, 50], [16, 40], [24, 50]], "#e8e0c8") + P([[28, 50], [36, 42], [44, 50]], "#d9cf9f")
@@ -490,8 +492,10 @@ function sceneInner(key, x, y, w, h, disc = null) {
         + L(2, 56, 98, 56, "#8a6f45", 1);
       break;
     case "forthood": // Courthouse with dome, flag, steps, trees
+      // F4: pole + flag start BELOW the "FIRST SINCE 1961" badge (was
+      // 8–14, entirely hidden behind the badge, leaving a bare pole).
       inner = BG("#dcebf5")
-        + L(80, 8, 80, 34, "#333", 1) + P([[80, 8], [94, 11], [80, 14]], "#c0392b")
+        + L(80, 16, 80, 34, "#333", 1) + P([[80, 16], [94, 19], [80, 22]], "#c0392b")
         + R(28, 30, 44, 22, "#e8e0d0") + C(50, 24, 6, "#e8e0d0", `stroke="#8a6f45" stroke-width="${f1(0.8 * u)}"`)
         + R(49, 14, 2, 4, "#e8e0d0")
         + R(32, 34, 3, 18, "#8a6f45") + R(40, 34, 3, 18, "#8a6f45") + R(58, 34, 3, 18, "#8a6f45") + R(66, 34, 3, 18, "#8a6f45")
@@ -500,25 +504,38 @@ function sceneInner(key, x, y, w, h, disc = null) {
         + C(12, 44, 4, "#4a6b3a") + C(88, 44, 4, "#4a6b3a");
       break;
     case "chelsea": // Floodlit pitch: stands, halfway line, two shirts, ball
+      // F2: crowd dots in the stands, advertising boards, a third
+      // player — the scene was 2 bars + centre circle only.
       inner = BG("#2e7d32")
         + R(0, 0, 100, 18, "#1b5e20")
         + R(0, 18, 100, 44, "#2e7d32")
+        + C(20, 6, 1.1, "#f5c542") + C(25, 6, 1.1, "#e8eef4") + C(30, 6, 1.1, "#c0392b") + C(35, 6, 1.1, "#ffffff") + C(40, 6, 1.1, "#f5c542") + C(45, 6, 1.1, "#e8eef4") + C(50, 6, 1.1, "#c0392b") + C(55, 6, 1.1, "#ffffff") + C(60, 6, 1.1, "#f5c542") + C(65, 6, 1.1, "#e8eef4") + C(70, 6, 1.1, "#c0392b") + C(75, 6, 1.1, "#ffffff") + C(80, 6, 1.1, "#f5c542") + C(90, 6, 1.1, "#e8eef4") + C(95, 6, 1.1, "#c0392b")
+        + C(20, 12, 1.1, "#e8eef4") + C(25, 12, 1.1, "#c0392b") + C(30, 12, 1.1, "#ffffff") + C(35, 12, 1.1, "#f5c542") + C(40, 12, 1.1, "#e8eef4") + C(45, 12, 1.1, "#c0392b") + C(50, 12, 1.1, "#ffffff") + C(55, 12, 1.1, "#f5c542") + C(60, 12, 1.1, "#e8eef4") + C(65, 12, 1.1, "#c0392b") + C(70, 12, 1.1, "#ffffff") + C(75, 12, 1.1, "#f5c542") + C(80, 12, 1.1, "#e8eef4") + C(90, 12, 1.1, "#c0392b") + C(95, 12, 1.1, "#ffffff")
+        + R(0, 18, 100, 3, "#e8eef4")
         + L(50, 18, 50, 60, "#e8eef4", 1)
         + C(50, 40, 5, "none", `stroke="#e8eef4" stroke-width="${f1(1 * u)}"`)
         + R(28, 26, 14, 16, "#1565c0") + R(58, 26, 14, 16, "#c0392b")
         + C(50, 52, 2.5, "#ffffff")
+        + R(42, 48, 4, 7, "#ffffff") + C(44, 46, 1.5, "#e8c39e")
         + L(14, 18, 14, 8, "#999", 1) + C(14, 7, 1.5, "#f5c542")
         + L(86, 18, 86, 8, "#999", 1) + C(86, 7, 1.5, "#f5c542");
       break;
     case "f1": // Night circuit: track, red car, floodlights, stars
+      // F2: grandstand + crowd, a second (yellow) car, a second
+      // floodlight — the scene was one flat car + 2 dots.
       inner = BG("#141c2e")
         + R(0, 0, 100, 20, "#1a2438")
         + C(20, 8, 1, "#ffffff") + C(60, 6, 1, "#ffffff") + C(88, 10, 1, "#ffffff")
+        + R(12, 4, 26, 12, "#46587a") + R(12, 4, 26, 3, "#c0392b")
+        + C(16, 12, 1, "#f5c542") + C(19, 12, 1, "#e8eef4") + C(22, 12, 1, "#c0392b") + C(25, 12, 1, "#ffffff") + C(28, 12, 1, "#f5c542") + C(31, 12, 1, "#e8eef4") + C(34, 12, 1, "#c0392b")
         + P([[0, 30], [100, 26], [100, 62], [0, 62]], "#2c3e5c")
         + L(20, 29, 98, 26, "#e8eef4", 1)
         + R(38, 34, 22, 7, "#e25822") + R(42, 30, 10, 5, "#c0392b")
         + C(43, 42, 2.5, "#111111") + C(55, 42, 2.5, "#111111")
-        + L(70, 26, 70, 12, "#999", 1) + C(70, 11, 1.5, "#f5c542");
+        + R(14, 46, 16, 5, "#e8a33d") + R(17, 43, 7, 4, "#b97f10")
+        + C(18, 52, 2, "#111111") + C(27, 52, 2, "#111111")
+        + L(70, 26, 70, 12, "#999", 1) + C(70, 11, 1.5, "#f5c542")
+        + L(90, 26, 90, 12, "#999", 1) + C(90, 11, 1.5, "#f5c542");
       break;
     case "spacex": // Falcon 9 on the pad: rocket, flame, smoke, ocean
       inner = BG("#dcebf5")
@@ -529,6 +546,10 @@ function sceneInner(key, x, y, w, h, disc = null) {
         + R(46, 14, 8, 24, "#e8eef4", `stroke="#999" stroke-width="${f1(0.6 * u)}"`)
         + P([[46, 14], [50, 6], [54, 14]], "#c0392b")
         + R(46, 38, 8, 4, "#333333")
+        // F6: fins + shading stripe so the rocket no longer reads as a
+        // house (plain white rectangle).
+        + P([[46, 38], [42, 44], [46, 44]], "#c0392b") + P([[54, 38], [58, 44], [54, 44]], "#c0392b")
+        + L(48, 16, 48, 36, "#bcd6ea", 1)
         + P([[47, 42], [50, 52], [53, 42]], "#e25822") + P([[48, 42], [50, 48], [52, 42]], "#f5a623")
         + C(40, 50, 3, "#dfe5ec") + C(58, 52, 2.5, "#dfe5ec") + C(50, 53, 2.5, "#dfe5ec")
         + R(30, 58, 40, 4, "#5b6b7a");
@@ -545,24 +566,39 @@ function sceneInner(key, x, y, w, h, disc = null) {
         + C(60, 14, 1.2, "#ffffff") + C(80, 10, 1.2, "#ffffff") + C(90, 20, 1.2, "#ffffff");
       break;
     case "sec": // Stadium bowl, field, goalposts, football, scoreboard
+      // F2: crowd dots in the stands, yard lines, a third player — the
+      // scene was goalposts + smudge only.
       inner = BG("#dcebf5")
         + R(0, 0, 100, 24, "#46587a")
         + R(0, 24, 100, 38, "#2e7d32")
+        + C(76, 10, 1.1, "#f5c542") + C(80, 10, 1.1, "#e8eef4") + C(84, 10, 1.1, "#c0392b") + C(88, 10, 1.1, "#ffffff") + C(92, 10, 1.1, "#f5c542") + C(96, 10, 1.1, "#e8eef4")
+        + C(12, 18, 1.1, "#f5c542") + C(16, 18, 1.1, "#e8eef4") + C(20, 18, 1.1, "#c0392b") + C(24, 18, 1.1, "#ffffff") + C(28, 18, 1.1, "#f5c542") + C(32, 18, 1.1, "#e8eef4") + C(36, 18, 1.1, "#c0392b") + C(40, 18, 1.1, "#ffffff") + C(44, 18, 1.1, "#f5c542")
+        + C(76, 18, 1.1, "#e8eef4") + C(80, 18, 1.1, "#c0392b") + C(84, 18, 1.1, "#ffffff") + C(88, 18, 1.1, "#f5c542") + C(92, 18, 1.1, "#e8eef4") + C(96, 18, 1.1, "#c0392b")
         + L(18, 28, 18, 44, "#f5c542", 1.2) + L(26, 28, 26, 44, "#f5c542", 1.2) + L(18, 28, 26, 28, "#f5c542", 1.2)
+        + L(28, 32, 28, 58, "#e8eef4", 0.8) + L(72, 32, 72, 58, "#e8eef4", 0.8)
         + P([[44, 40], [52, 36], [58, 40], [52, 44]], "#8a5a2b")
         + L(50, 38, 54, 42, "#ffffff", 0.8)
         + R(34, 44, 4, 8, "#c0392b") + R(62, 44, 4, 8, "#ffffff")
-        + R(72, 6, 24, 12, "#111111")
-        + T(74, 16, 4, "#ffffff", "SEC");
+        + R(42, 48, 4, 7, "#ffffff") + C(44, 46, 1.5, "#e8c39e")
+        // F4: scoreboard moved left of the "21:00 UTC" badge (was at
+        // 72,6, mostly hidden behind it, leaving a black sliver).
+        + R(48, 6, 24, 12, "#111111")
+        + T(50, 16, 4, "#ffffff", "SEC");
       break;
     case "thailand": // Golden temple spires, flag, lotus, small sun
+      // F2: side pavilion + clouds. F6: the 3 orange dots bottom-right
+      // were an ambiguous blob — reshaped into a marigold garland.
       inner = BG("#f3e9d2")
         + C(14, 13, 3, "#e07b39")
+        + P([[30, 10], [38, 6], [48, 10], [40, 12]], "#ffffff")
+        + P([[60, 8], [68, 4], [78, 8], [70, 10]], "#ffffff")
         + L(84, 10, 84, 34, "#333", 1) + P([[84, 10], [96, 13], [84, 16]], "#c0392b")
         + R(18, 40, 64, 4, "#8a5a2b")
         + P([[30, 44], [36, 20], [42, 44]], "#c9a227") + P([[46, 44], [50, 26], [54, 44]], "#c9a227") + P([[58, 44], [64, 20], [70, 44]], "#c9a227")
         + R(20, 44, 60, 8, "#c8b18a")
-        + C(86, 46, 1.5, "#e8a33d") + C(90, 46, 1.5, "#e8a33d") + C(88, 43, 1.5, "#e8a33d");
+        + R(8, 46, 10, 6, "#c8b18a") + P([[8, 46], [13, 40], [18, 46]], "#c9a227")
+        + L(80, 42, 88, 46, "#8a5a2b", 0.8) + L(88, 46, 96, 42, "#8a5a2b", 0.8)
+        + C(82, 43, 1.5, "#e8a33d") + C(86, 45, 1.5, "#f5a623") + C(90, 45, 1.5, "#e8a33d") + C(94, 43, 1.5, "#f5a623");
       break;
     case "hanukkah": // Menorah: 9 candles + flames on a table, night window
       inner = BG("#1f2a3a")
@@ -694,9 +730,11 @@ const OVERRIDES = {
   2: [-12, 13.5], // Banjul: inland West Africa EAST of the dot (Guinea)
   4: [-3, 54], // London: northern England
   5: [47, 27], // Yas Marina: Saudi Arabia, west of the dot
-  6: [-102, 63], // New York markets: inland Canada (Nunavut), NW of the dot
   7: [-117, 38], // Vandenberg: inland California/Nevada
 };
+// Story 6 (GLOBAL markets) has NO map pin by design (F1): a global
+// market cannot be pinned to one coast, so it lives in the regions
+// legend as a red "6" disc next to GLOB — never a pin in the sea.
 function layoutPins(pics) {
   const badges = pics.map((s) => {
     const o = OVERRIDES[s.n];
@@ -882,6 +920,9 @@ function pill(xRight, yBase, word, tier) {
 
 function buildPage() {
   const pics = STORIES.filter((s) => s.kind !== "brief");
+  // Map pins: story 6 (GLOBAL) is excluded — it lives in the regions
+  // legend as a red "6" disc, not as a pin (F1).
+  const pinPics = pics.filter((s) => s.n !== 6);
   const briefs = STORIES.filter((s) => s.kind === "brief");
   const regions = {};
   for (const s of STORIES) regions[s.region] = (regions[s.region] || 0) + 1;
@@ -1024,7 +1065,7 @@ function buildPage() {
     drawCard(s, x, 550, 242, 132, 40, 8, S.kickB, S.botH, S.botB, S.srcM, false, 2);
   });
   // ---- map band (688-946): map left, REGIONS row under it, briefs right
-  out.push(text(MX, 700, "WHERE IT HAPPENED · PINS 1–11 · 11 FIELDS", S.mapH, NAVY));
+  out.push(text(MX, 700, "WHERE IT HAPPENED · 10 PINS · (6) GLOBAL IN LEGEND", S.mapH, NAVY));
   const pathOf = (poly) =>
     `M${poly.map(([lo, la]) => `${projX(lo).toFixed(1)},${projY(la).toFixed(1)}`).join(" L")} Z`;
   const landPath = LAND.filter((p) => p !== NEW_GUINEA).map(pathOf).join(" ");
@@ -1032,10 +1073,10 @@ function buildPage() {
   out.push(`<path d="${landPath}" fill="#ece5cf" stroke="#8a9a7a" stroke-width="0.7"/>`);
   out.push(`<path d="${pathOf(NEW_GUINEA)}" fill="#ece5cf" stroke="#7fa8c9" stroke-width="1.5"/>`);
   out.push(`<rect x="${MAP.x}" y="${MAP.y}" width="${MAP.w}" height="${MAP.h}" fill="none" stroke="#999" stroke-width="0.7"/>`);
-  for (const s of pics) {
+  for (const s of pinPics) {
     if (!onLand(s.lon, s.lat)) throw new Error(`pin ${s.n} ${s.place} is off land (${s.lon},${s.lat})`);
   }
-  const badges = layoutPins(pics);
+  const badges = layoutPins(pinPics);
   let minBadge = Infinity;
   for (let i = 0; i < badges.length; i++) for (let j = i + 1; j < badges.length; j++)
     minBadge = Math.min(minBadge, Math.hypot(badges[i].x - badges[j].x, badges[i].y - badges[j].y));
@@ -1043,7 +1084,7 @@ function buildPage() {
   for (const b of badges) {
     if (!badgeOnLand(b.x, b.y)) throw new Error(`badge ${b.n} centre not on land`);
   }
-  for (const s of pics) {
+  for (const s of pinPics) {
     const b = badges.find((bb) => bb.n === s.n);
     const dx = projX(s.lon), dy = projY(s.lat);
     out.push(`<line x1="${dx.toFixed(1)}" y1="${dy.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="#333" stroke-width="0.8"/>`);
@@ -1052,7 +1093,8 @@ function buildPage() {
     out.push(text(b.x, b.y + 3.5, String(s.n), S.pin, "#fff", "middle"));
   }
   // REGIONS bars, one compact row under the map (our plus; rank 1 has none).
-  // Pin 6 is GLOBAL markets — the dot sits on New York, the markets hub.
+  // Story 6 (GLOBAL markets) is marked here with a red "6" disc — the
+  // globe legend (F1), since a global market gets no map pin.
   const order = ["Europe", "Asia-Pacific", "Americas", "Middle East", "Africa", "Global"];
   const short = { Europe: "EUR", "Asia-Pacific": "APAC", Americas: "AMER", "Middle East": "ME", Africa: "AFR", Global: "GLOB" };
   let rx2 = MAP.x;
@@ -1061,6 +1103,11 @@ function buildPage() {
     out.push(text(rx2, 938, short[r], S.kpiL, BODY));
     out.push(`<rect x="${rx2 + 26}" y="930" width="${bw}" height="7" fill="${NAVY}"/>`);
     out.push(text(rx2 + 26 + bw + 4, 938, String(regions[r] || 0), S.kpiL, BODY));
+    if (r === "Global") {
+      const dcx = rx2 + 26 + bw + 4 + measureStr(String(regions[r] || 0), S.kpiL) + 12;
+      out.push(`<circle cx="${dcx.toFixed(1)}" cy="933.5" r="7.5" fill="${RED}" stroke="#fff" stroke-width="1"/>`);
+      out.push(text(dcx, 937, "6", S.pin, "#fff", "middle"));
+    }
     rx2 += 70;
   });
   out.push(text(MX, 946 - 8, "", S.kpiL, MUTED));

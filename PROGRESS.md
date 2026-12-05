@@ -72,19 +72,44 @@
 
 ## Status
 
-v2 REBUILD + FIX ROUND DONE (5 Dec 2026 ~11:04 WIB). Current HEAD is
-3e87225 plus the fix-round commit below (not yet pushed at the time this
-section was written). entry.png sha256
-46f8e95e136ef011e3d0483d49dd08312200c342b6fe41d13882f7a24f6fd9e9
-(338,630 bytes, 1024×1024, under the 1 MiB cap), two renders
-byte-identical. Regions Europe 10 · Asia-Pacific 5 · Americas 10 ·
-Middle East 7 · Africa 2 · Global 1 = 35; tiers 8 CONFIRMED · 4 REPORTED
-· 1 TODAY · 0 CLAIM; briefs truncated 0; sources truncated 0; min badge
-distance 24.0 px. Box rule 13/13 PASS (pixel-checked edges); Aden sun
-and Bitcoin coin re-confirmed inside their boxes. Kit check on 3e87225:
-13 passed / 0 failed / 6 skipped — kit check + bundle on the NEW commit
-still to do (NOT done in this round, per the fix-round scope). No submit
-attempted; submit needs fresh user approval + pre-submit disclosure.
+v3 REBUILD + FIX ROUND DONE (5 Dec 2026 ~12:20–12:35 WIB). Current HEAD is
+124dfee plus the fix-round commit below. entry.png sha256
+40359e1df71ce8e297932f76f2e5225a97da0c1a0eea064384e7d280ff58420b
+(340,834 bytes, 1024×1024, under the 1 MiB cap), two renders
+byte-identical (determinism re-verified independently in this round —
+the previous QC could not re-run the render). Regions Europe 3 ·
+Asia-Pacific 9 · Americas 9 · Middle East 2 · Africa 1 · Global 3 = 27;
+tiers 4 CONFIRMED · 1 REPORTED · 5 TODAY · 1 FORECAST; briefs truncated
+0; sources truncated 0; min badge distance 20.0 px. Box rule 11/11 PASS
+(pixel-checked edges); Reko sun and Bitcoin coin re-confirmed inside
+their boxes. Map now has 10 pins — story 6 (GLOBAL markets) has no pin,
+marked with a red "6" disc in the regions legend (F1). Kit check +
+bundle on the NEW commit still to do (NOT done in this round, per the
+fix-round scope). No submit attempted; submit needs fresh user approval
++ pre-submit disclosure.
+
+## v3 fix round (5 Dec 2026 ~12:20–12:35 WIB) — per-finding table
+
+Applied one finding at a time, re-rendering after each; user go-ahead
+"Perbaiki dulu mbak" (~12:19 WIB) covered `node tools/render.mjs` + git
+commit/push in repo-v2.
+
+| # | Finding | Status | What happened |
+|---|---|---|---|
+| F1 | Pin 6 (GLOBAL) in the sea / long leader | FIXED | Pin 6 removed from the map entirely: `pinPics` excludes story 6, override 6 deleted. Map header now "WHERE IT HAPPENED · 10 PINS · (6) GLOBAL IN LEGEND"; regions row carries a red "6" disc next to GLOB 3. Verified in the map crop: 10 pins, all on land, no pin in open sea. |
+| F2 | 4/11 scenes flat/geometric (SEC, F1, Chelsea, Thailand) | FIXED | SEC: crowd dots in the stands (2 rows), yard lines, third white player (36 objects, was 11). F1: grandstand + roof + crowd dots, second yellow car, second floodlight (27 objects, was 12). Chelsea: crowd dots in the stands (2 rows), advertising-boards strip, third white player (44 objects, was 11). Thailand: side pavilion + 2 clouds (18 objects, was 11). All verified in 2× crops; no gate deviations needed. |
+| F3 | Reko sun half-covered by badge | FIXED | Sun moved from (84,14) r=4.5 to (62,13) r=4 — clear of the "RESCUE ONGOING" badge, reads as a sun again. Verified in the 2× crop. |
+| F4 | Badge pole with no flag (boxes 3, 9) | FIXED | Box 3: pole + flag now start below the "FIRST SINCE 1961" badge (16–22, was 8–14 hidden behind it) — red flag visible in the 2× crop. Box 9: scoreboard moved from (72,6) to (48,6), clear of the "21:00 UTC" badge — "SEC" fully readable, no black sliver left. |
+| F5 | Headline "the last appeal falls" overstates finality | FIXED | Headline now "The firing squad waits as the stay is denied" (render.mjs + README). Body copy was already careful; no facts changed. |
+| F6 | Thailand orange blob; SpaceX rocket like a house | FIXED | Thailand: the 3 orange dots are now a marigold garland (draped string + 4 orange/yellow blooms). SpaceX: red fins + a shading stripe on the rocket body. Verified in 2× crops. |
+| F7 | Map header "11 FIELDS" filler | FIXED | Header replaced by "WHERE IT HAPPENED · 10 PINS · (6) GLOBAL IN LEGEND" (part of the F1 change). |
+| F8 | Brief 15 drops 4 PL team names | ACCEPTED (no fix) | Left as-is per the task: accepted at the 11 px / 2-line gate. |
+| F9 | SOURCES.md Bitcoin prev close $51,776 | FIXED | Corrected to $51,607.31 (Finnhub live). Page unaffected (only "~14%"). |
+
+Cosmetic observation (not a finding, no further round): the second F1
+floodlight's lamp at grid (90,11) sits behind the "14:00 UTC" badge —
+only its pole shows. It reads as a floodlight behind the badge, not a
+scratch, so it was left as-is.
 
 ## Fix round (5 Dec 2026 ~10:57–11:04 WIB) — per-defect table
 

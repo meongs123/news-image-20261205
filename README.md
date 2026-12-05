@@ -15,8 +15,8 @@ Liverpool, and SpaceX counts down — all in UTC, all dated 5 December.
 
 - **3 leads** — Gunmen seize workers at desert copper camp (Reuters ·
   Barrick Mining); Gambia votes with marbles for its next president
-  (CDD-West Africa · Reuters); the firing squad waits as the last appeal
-  falls (Reuters · US Supreme Court)
+  (CDD-West Africa · Reuters); the firing squad waits as the stay is denied
+  (Reuters · US Supreme Court)
 - **8 picture cards** — Chelsea v Liverpool; Abu Dhabi GP qualifying;
   Bitcoin's floor gives way ($44,556, −14%); SpaceX NROL-132; tornado
   watch in Texas, blizzard watch in the Rockies; the last SEC crown;
@@ -112,7 +112,8 @@ is in `SOURCES.md`.
 - The map is a coarse, stylised equirectangular locator: coastlines are
   simplified, but every pin dot and badge disc is verified against the
   same outlines, so no pin sits in the sea.
-- Story 6 is GLOBAL markets: its pin sits on New York (−74.01°,
-  40.71°), the markets hub. Story 7's pin sits on the California coast
+- Story 6 is GLOBAL markets: it has NO map pin — a global market cannot
+  be pinned to one coast, so it is marked with a red "6" disc in the
+  regions legend under the map (F1 fix). Story 7's pin sits on the California coast
   near Vandenberg (−120.2°, 35.0°), nudged inland so the coarse outline
   reads it as land.
