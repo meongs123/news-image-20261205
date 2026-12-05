@@ -133,3 +133,42 @@ commit/push in repo-v2.
 - Repo already existed on GitHub (created 2026-12-05T01:40:35Z, public,
   MIT); this commit lands on top of deaa8b5. No submit, no kit-check —
   coordinator's steps.
+
+## v3 REBUILD (5 Dec 2026 ~12:00–13:00 WIB) — rank-1 27-story format
+
+- New research pass (research-v3.md, ~05:00–06:15 UTC): 27 items, ALL
+  dated Sat 5 Dec 2026 UTC — 11 picture stories + 16 briefs, UTC
+  timeline (6 rows), DATE CHECK left-out list (~50 items), freshness
+  tally 27/27. Four v2/brief premises FAILED re-verification and were
+  dropped (EU €1.79bn, Beirut grenade, Cloudflare, MiniMax M4, Chess
+  Game 10 is Sun 6 Dec).
+- Layout rebuilt to rank-1 structure: UTC strip, 6 KPI, 3 heroes + 4
+  middle + 4 bottom, data badge in all 11 pictures, map (420 px) +
+  briefs (2 cols × 8 rows, 11 px) side by side, DATE CHECK footer
+  (6 lines, explicit left-out list + proof tally).
+- Bitcoin re-quoted live at build time: $44,556 at 04:58 UTC, −14%
+  (Finnhub/Binance; research quote $44,519 at 04:52 UTC). All nine
+  pending results kept as TODAY/scheduled framing.
+- Entry: 334,498 bytes, 1024×1024, sha256
+  9a253859ee3488d3caf56e061698e2d513931ef50812283bb23f07cc54a7cb93,
+  two renders byte-identical. Regions Europe 3 · Asia-Pacific 9 ·
+  Americas 9 · Middle East 2 · Africa 1 · Global 3 = 27; tiers
+  4 CONFIRMED · 1 REPORTED · 5 TODAY · 1 FORECAST; briefs truncated 0;
+  sources truncated 0; min badge distance 20.0 px. Box rule 11/11 PASS
+  (pixel-checked edges); sun/sky objects verified inside their boxes.
+  300 px: masthead date 1/1, KPI 6/6, hero headlines 3/3 readable;
+  briefs 0/16 readable as words (11 px → ~3.2 px glyphs at 300 px —
+  mathematically unreadable, same as rank 1's own briefs) but +16%
+  type and 2-line blocks with 27.5 px rows vs v2's 9.8 px single lines.
+- Gate-forced deviations (recorded): Bitcoin skyline shifted right
+  (old hero-size buildings clipped the middle-card disc); Bitcoin coin
+  r=6→5, SpaceX smoke r=3→2.5, SEC "SEC" text 5→4 units, Thailand sun
+  cy 12→13, Reko Diq sun cy 12→14 r=5→4.5 (all min-margin <1 px);
+  Vandenberg pin nudged inland (−120.6,34.57 → −120.2,35.0, coarse
+  outline read the coast as sea); badge overrides 1/5 respread
+  ([64,34] / [47,27]) for the 20 px min separation; UTC strip shortened
+  + 10 px (first draft overflowed the right edge); brief-lead and
+  footer-label trailing spaces restored (getBBox drops them — same
+  root cause as the v2 WHY bug). Bodies/WHYs/briefs shortened to fit
+  the 2-line gates without dropping any figure.
+- No kit check, no bundle, no submit in this round (per task scope).

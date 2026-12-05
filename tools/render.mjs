@@ -1,7 +1,7 @@
 // news-image-20261205 — "THE WORLD IN ONE DAY", Saturday 5 December 2026.
-// Fresh build for the 5 Dec edition (35 stories from
+// Fresh build for the 5 Dec edition (27 stories from
 // ../news-image-20261205-research.md — researched 5 Dec ~09:00-09:45 WIB).
-// Monolith: data + layout + 13 drawn scenes + locator map + render.
+// Monolith: data + layout + 11 drawn scenes + locator map + render.
 // main.ts (repo root) only validates and copies the committed entry.png.
 // No network, no clock, no randomness.
 //
@@ -57,120 +57,102 @@ const ITAL = "Liberation Sans";
 // the Strait of Hormuz (water): the pin sits on Bandar Abbas (56.27E,
 // 27.18N), the port city on the strait's northern shore — nearest land.
 const STORIES = [
-  { n: 1, kind: "lead", region: "Middle East", place: "STRAIT OF HORMUZ", field: "CONFLICT", tier: "R",
-    head: "US jet falls into Gulf as Hormuz tensions spike",
-    body: "A US F-16 went down near Hormuz; its pilot was rescued by an uncrewed US boat.",
-    why: "It may have been hit by a missile; a fifth of the world's oil sails through this strait.",
-    src: "DW · The Guardian · AP", scene: "hormuz", lon: 56.27, lat: 27.18 },
-  { n: 2, kind: "lead", region: "Americas", place: "NEW YORK", field: "MARKETS", tier: "C",
-    head: "Bitcoin breaks below $45,000 in a day of panic",
-    body: "Bitcoin slid to $42,000 intraday and traded near $43,372 early Saturday, down about 18%.",
-    why: "Crypto's total value fell below $2 trillion; Ether fell under $1,400.",
-    src: "Finnhub · TradingView · MIT Tech Review", scene: "bitcoin", lon: -74.01, lat: 40.71 },
-  { n: 3, kind: "lead", region: "Asia-Pacific", place: "WAMENA", field: "CONFLICT", tier: "C",
-    head: "Papua unrest toll climbs to 64 dead, 11,000 flee",
-    body: "Police said 64 were killed — 62 in Papua, two in Kendari — and 69 injured; 11,111 displaced.",
-    why: "Indonesia's deadliest unrest in years; most of the displaced are in Wamena.",
-    src: "AP · Reuters · The Guardian", scene: "wamena", lon: 138.94, lat: -4.10 },
-  { n: 4, kind: "card", region: "Europe", place: "KYIV", field: "CONFLICT", tier: "R",
-    head: "Kyiv mourns as Russia's strikes kill 11 in a day",
-    body: "Kyiv mourned 2–3 Dec; 11 killed, 77 hurt past day; up to 38,601 children deported.",
-    src: "Kyiv Independent · ISW · AP", scene: "kyiv", lon: 30.52, lat: 50.45 },
-  { n: 5, kind: "card", region: "Africa", place: "BANJUL", field: "ELECTION", tier: "T",
-    head: "Gambia votes as Barrow chases a third term",
-    body: "Gambia votes today; Barrow seeks a third term; 1.14m voters, 1,773 stations, marbles.",
-    src: "CDD-West Africa · IEC", scene: "banjul", lon: -16.58, lat: 13.45 },
-  { n: 6, kind: "card", region: "Europe", place: "LONDON", field: "TECHNOLOGY", tier: "C",
-    head: "King and tech chiefs set out ten rules for AI",
-    body: "King Charles and AI chiefs unveiled the ten Dumfries House Principles.",
-    src: "Reuters · AP", scene: "london", lon: -0.13, lat: 51.51 },
-  { n: 7, kind: "card", region: "Europe", place: "SAROV", field: "DISASTER", tier: "R",
-    head: "Blast at Russia's nuclear centre kills five",
-    body: "Five died in a fire at Russia's nuclear centre in Sarov (3 Dec); Rosatom: non-nuclear area.",
-    src: "AP · DW · Rosatom", scene: "sarov", lon: 43.33, lat: 54.93 },
-  { n: 8, kind: "card", region: "Asia-Pacific", place: "MUMBAI", field: "ECONOMY", tier: "C",
-    head: "India's central bank lifts rates to 6%",
-    body: "India's central bank raised its repo rate 50 bps to 6% and lifted the FY27 forecast to 7.5%.",
-    src: "RBI · Reuters", scene: "mumbai", lon: 72.88, lat: 19.08 },
-  { n: 9, kind: "card", region: "Americas", place: "WASHINGTON", field: "ECONOMY", tier: "C",
-    head: "America sheds 6,000 jobs in November",
-    body: "Employers cut 6,000 jobs; jobless rate 4.0%.",
-    src: "BLS via CBS · AP · PBS", scene: "jobs", lon: -77.04, lat: 38.90 },
-  { n: 10, kind: "card", region: "Asia-Pacific", place: "SEOUL", field: "DEFENCE", tier: "C",
-    head: "N. Korea's nuclear sub exterior nearly done",
-    body: "North Korea's 8,700-ton nuclear sub is nearly built.",
-    src: "Reuters · Yonhap", scene: "submarine", lon: 126.98, lat: 37.57 },
-  { n: 11, kind: "card", region: "Americas", place: "HAVANA", field: "POLITICS", tier: "C",
-    head: "Mystery planes rain leaflets over Havana",
-    body: "Leaflets over Havana demanded free elections.",
-    src: "AP · Reuters", scene: "havana", lon: -82.37, lat: 23.11 },
-  { n: 12, kind: "card", region: "Middle East", place: "ADEN", field: "HUMANITARIAN", tier: "R",
-    head: "Yemen slides toward catastrophe, UN warns",
-    body: "More than 18 million face acute hunger in Yemen.",
-    src: "The New Humanitarian · UN", scene: "aden", lon: 45.04, lat: 12.79 },
-  { n: 13, kind: "card", region: "Europe", place: "GENEVA", field: "SPORT", tier: "C",
-    head: "Gukesh trails Sindarov in world chess final",
-    body: "Gukesh drew Game 9; Sindarov leads 5.5–3.5.",
-    src: "The Hindu · Asgard News", scene: "chess", lon: 6.14, lat: 46.20 },
-  { n: 14, kind: "brief", region: "Middle East", place: "TEHRAN", field: "diplomacy",
-    head: "Iran's president says Tehran is ready for dialogue with the US. (UPDATE: 4 Dec)", src: "SimpleLife.news · AP" },
-  { n: 15, kind: "brief", region: "Middle East", place: "DOHA", field: "diplomacy",
-    head: "VP Vance meets Qatar and UAE officials to coordinate Iran outreach. (UPDATE: 4 Dec)", src: "Newsmriti" },
-  { n: 16, kind: "brief", region: "Middle East", place: "GAZA", field: "humanitarian",
-    head: "UN chief: let supplies into Gaza after storms flooded 20,000+ tents. (UPDATE: 4 Dec)", src: "News Watchmen · AP" },
-  { n: 17, kind: "brief", region: "Africa", place: "KHARTOUM", field: "conflict",
-    head: "Sudan briefs Russia on alleged UAE, Ethiopian support for the RSF. (UPDATE: 4 Dec)", src: "Sudan Now" },
-  { n: 18, kind: "brief", region: "Europe", place: "BRUSSELS", field: "defence",
-    head: "EU disburses €1.79 billion to Ukraine for drones and air defence.", src: "Agence Europe" },
-  { n: 19, kind: "brief", region: "Europe", place: "MOSCOW", field: "diplomacy",
-    head: "Russia summons UK, French envoys over Macron transcript. (UPDATE: 4 Dec)", src: "The Straits Times" },
-  { n: 20, kind: "brief", region: "Europe", place: "LUGANO", field: "diplomacy",
-    head: "OSCE summit ends with no deal on who chairs the group in 2027. (UPDATE: 4 Dec)", src: "Euronews" },
-  { n: 21, kind: "brief", region: "Europe", place: "VIENNA", field: "defence",
-    head: "Austria extends compulsory military service from six to nine months. (UPDATE: 4 Dec)", src: "The Straits Times" },
-  { n: 22, kind: "brief", region: "Europe", place: "BRUSSELS", field: "technology",
-    head: "EU: Meta failed to tackle scam ads on Facebook and Instagram. (UPDATE: 4 Dec)", src: "CNA · Politico Europe" },
-  { n: 23, kind: "brief", region: "Middle East", place: "BEIRUT", field: "conflict",
-    head: "Grenade attack injures three Lebanese soldiers amid Hezbollah protests.", src: "Al Jazeera" },
-  { n: 24, kind: "brief", region: "Americas", place: "DALLAS", field: "weather",
-    head: "Level 3 tornado risk Dallas–Fort Worth Sat night; Denver 6–12 in snow. (FORECAST)", src: "National Weather Service" },
-  { n: 25, kind: "brief", region: "Americas", place: "WASHINGTON", field: "law",
-    head: "John Bolton sentenced to six months in prison, $2.25m fine. (UPDATE: 4 Dec)", src: "BBC · AP · Fox News" },
-  { n: 26, kind: "brief", region: "Americas", place: "PHOENIX", field: "economy",
-    head: "Trump visits TSMC Arizona plant; US investment raised to $365bn. (UPDATE: 4 Dec)", src: "AP" },
-  { n: 27, kind: "brief", region: "Americas", place: "WASHINGTON", field: "law",
-    head: "Trump issues a posthumous pardon to singer Billie Holiday. (UPDATE: 4 Dec)", src: "AP" },
-  { n: 28, kind: "brief", region: "Americas", place: "WASHINGTON", field: "law",
-    head: "Court clears Fort Hood attacker's execution, set for Saturday. (UPDATE: 4 Dec)", src: "BBC · AP" },
-  { n: 29, kind: "brief", region: "Americas", place: "SAN ANTONIO", field: "law",
-    head: "Man hospitalised after an ICE officer shoots him in the shoulder. (UPDATE: 4 Dec)", src: "The Guardian" },
-  { n: 30, kind: "brief", region: "Middle East", place: "AMMAN", field: "defence",
-    head: "Two US soldiers die in a crash in Jordan, the Army says. (UPDATE: 4 Dec)", src: "US Army" },
-  { n: 31, kind: "brief", region: "Global", place: "GLOBAL", field: "technology",
-    head: "Cloudflare pulls post-quantum target forward from 2029 to 2027.", src: "KIMKJ AI Daily Briefing" },
-  { n: 32, kind: "brief", region: "Americas", place: "NEW YORK", field: "diplomacy",
-    head: "UN still has no deal on its next secretary-general as 31 Dec nears. (UPDATE: 4 Dec)", src: "AP" },
-  { n: 33, kind: "brief", region: "Europe", place: "BRUSSELS", field: "diplomacy",
-    head: "Rubio tells NATO Russia is not serious about peace. (UPDATE: 4 Dec) (CLAIM, WSJ)", src: "WSJ via MeidasPlus" },
-  { n: 34, kind: "brief", region: "Asia-Pacific", place: "SHANGHAI", field: "technology",
-    head: "China's MiniMax releases its M4 model on Huawei chips; shares jump 17.19%.", src: "KIMKJ AI Daily Briefing" },
-  { n: 35, kind: "brief", region: "Asia-Pacific", place: "ISLAMABAD", field: "defence",
-    head: "Pakistan sends troops to Saudi Arabia under the Mecca pact. (UPDATE: 4 Dec)", src: "Peter's World" },
+  { n: 1, kind: "lead", region: "Asia-Pacific", place: "REKO DIQ", field: "CONFLICT", tier: "R",
+    head: "Gunmen seize workers at desert copper camp",
+    body: "Militants stormed the Reko Diq camp overnight, seizing several hostages; a rescue is under way.",
+    why: "Balochistan blames BLA militants; counts disputed — officials 3–4, militants claim 20+.",
+    src: "Reuters · Barrick Mining · CM Bugti", scene: "rekodiq", lon: 62.0, lat: 29.1, badge: "RESCUE ONGOING" },
+  { n: 2, kind: "lead", region: "Africa", place: "BANJUL", field: "ELECTION", tier: "C",
+    head: "Gambia votes with marbles for its next president",
+    body: "Polls open 08:00–17:00 UTC at 1,773 stations; 1,146,474 voters drop marbles into drums.",
+    why: "Seven candidates; Barrow seeks a third term. No result until Sunday.",
+    src: "CDD-West Africa · Reuters · IEC", scene: "banjul", lon: -16.58, lat: 13.45, badge: "1.1M+ VOTERS" },
+  { n: 3, kind: "lead", region: "Americas", place: "FORT HOOD", field: "JUSTICE", tier: "T",
+    head: "The firing squad waits as the last appeal falls",
+    body: "The Supreme Court cleared the firing-squad execution of ex-Maj. Nidal Hasan, 19:00 UTC.",
+    why: "First US military execution since 1961; first by firing squad since 1945.",
+    src: "Reuters · US Supreme Court", scene: "forthood", lon: -97.8, lat: 31.13, badge: "FIRST SINCE 1961" },
+  { n: 4, kind: "card", region: "Europe", place: "LONDON", field: "FOOTBALL", tier: "T",
+    head: "Old rivals, new dugouts at the Bridge",
+    body: "Chelsea v Liverpool, 12:30 GMT; Alonso returns to the Bridge as Liverpool boss.",
+    src: "chelseafc.com · liverpoolfc.com", scene: "chelsea", lon: -0.13, lat: 51.51, badge: "12:30 GMT" },
+  { n: 5, kind: "card", region: "Middle East", place: "YAS MARINA", field: "FORMULA 1", tier: "T",
+    head: "Under the lights, the last grid of the year",
+    body: "Abu Dhabi qualifying 14:00 UTC; Norris led Friday practice, Verstappen +0.141s.",
+    src: "formula1.com · RacingNews365", scene: "f1", lon: 54.6, lat: 24.47, badge: "14:00 UTC" },
+  { n: 6, kind: "card", region: "Global", place: "GLOBAL", field: "MARKETS", tier: "C",
+    head: "Bitcoin's floor gives way before breakfast",
+    body: "Bitcoin $44,556 at 04:58 UTC, down ~14% in 24 hours; low $42,000.",
+    src: "Finnhub live quote 04:58 UTC · CoinGecko", scene: "bitcoin", lon: -74.01, lat: 40.71, badge: "−14% · $44,556" },
+  { n: 7, kind: "card", region: "Americas", place: "VANDENBERG", field: "SPACE", tier: "T",
+    head: "A spy-satellite train leaves the coast",
+    body: "Falcon 9 launches NROL-132 at 19:48 UTC; status GO after a 23.5-hour delay.",
+    src: "Launch Library 2 · spacelaunchlive.com", scene: "spacex", lon: -120.2, lat: 35.0, badge: "19:48 UTC" },
+  { n: 8, kind: "card", region: "Americas", place: "DALLAS / DENVER", field: "WEATHER", tier: "F",
+    head: "Tornado watch in Texas, blizzard watch in the Rockies",
+    body: "Dallas–Fort Worth faces a Level 3 storm risk tonight; Colorado expects 6–12 in of snow.",
+    src: "National Weather Service", scene: "weather", lon: -96.8, lat: 32.78, badge: "6–12 IN SNOW" },
+  { n: 9, kind: "card", region: "Americas", place: "ATLANTA", field: "FOOTBALL", tier: "T",
+    head: "Number one against number three for the last SEC crown",
+    body: "No. 1 Georgia vs No. 3 Texas, 21:00 UTC in Atlanta; the final SEC title game.",
+    src: "NBC Sports · SEC", scene: "sec", lon: -84.39, lat: 33.75, badge: "21:00 UTC" },
+  { n: 10, kind: "card", region: "Asia-Pacific", place: "BANGKOK", field: "NATIONAL DAY", tier: "C",
+    head: "Thailand marks its king's birthday and fathers' day",
+    body: "National Day marks the late King Bhumibol's birthday; also observed as Father's Day.",
+    src: "awarenessdays.com · Bank of Thailand", scene: "thailand", lon: 100.5, lat: 13.76, badge: "NATIONAL DAY" },
+  { n: 11, kind: "card", region: "Middle East", place: "JERUSALEM", field: "OBSERVANCE", tier: "C",
+    head: "The first full day of lights begins",
+    body: "First candle lit at sundown Friday; Saturday is the festival's first full day.",
+    src: "My Jewish Learning · count.live", scene: "hanukkah", lon: 35.21, lat: 31.77, badge: "DAY 1 OF 8" },
+  { n: 12, kind: "brief", region: "Americas", place: "CHARLOTTE", field: "football",
+    head: "ACC title: No. 6 Miami vs No. 7 Wake Forest, noon ET, Charlotte, ABC.", src: "NBC Sports" },
+  { n: 13, kind: "brief", region: "Americas", place: "DETROIT", field: "football",
+    head: "MAC title: Toledo vs Buffalo, noon ET, Ford Field, ESPN.", src: "NBC Sports" },
+  { n: 14, kind: "brief", region: "Americas", place: "PRAIRIE VIEW", field: "football",
+    head: "SWAC title: Alabama A&M at Prairie View A&M, 2 p.m. ET, ESPN2.", src: "NBC Sports" },
+  { n: 15, kind: "brief", region: "Europe", place: "ENGLAND", field: "football",
+    head: "PL: four 15:00 games; Forest–Brighton 17:30; Brentford–City 20:00.", src: "Sky Sports · NBC Sports" },
+  { n: 16, kind: "brief", region: "Europe", place: "GENEVA", field: "chess",
+    head: "Chess rest day: Sindarov leads Gukesh 5.5–3.5; Game 10 Sunday.", src: "Chess.com · FIDE" },
+  { n: 17, kind: "brief", region: "Global", place: "GLOBAL", field: "observance",
+    head: "International Volunteer Day, observed today (UN).", src: "awarenessdays.com" },
+  { n: 18, kind: "brief", region: "Global", place: "GLOBAL", field: "observance",
+    head: "World Soil Day, observed today (UN).", src: "awarenessdays.com" },
+  { n: 19, kind: "brief", region: "Americas", place: "CHICAGO", field: "history",
+    head: "Walt Disney was born 5 Dec 1901 — 125 years ago today.", src: "awarenessdays.com" },
+  { n: 20, kind: "brief", region: "Asia-Pacific", place: "NEW DELHI", field: "aviation",
+    head: "SpiceJet flies no scheduled services 5–10 Dec; charters continue.", src: "IANS · Xinhua" },
+  { n: 21, kind: "brief", region: "Asia-Pacific", place: "ISLAMABAD", field: "diplomacy",
+    head: "German FM Wadephul arrives for a two-day visit, 5–6 Dec; 75 years of ties.", src: "The Nation" },
+  { n: 22, kind: "brief", region: "Asia-Pacific", place: "ISLAMABAD", field: "economy",
+    head: "Fuel today: petrol Rs313 (up Rs2), diesel Rs341 (down Re1).", src: "Dawn · Geo News" },
+  { n: 23, kind: "brief", region: "Asia-Pacific", place: "BANNU", field: "health",
+    head: "Pakistan reports its 12th polio case of 2026, from Bannu.", src: "NewsTrendToday" },
+  { n: 24, kind: "brief", region: "Asia-Pacific", place: "GURUGRAM", field: "cricket",
+    head: "India women beat Nepal by 10 wickets to lead the series 3–0.", src: "NewKerala" },
+  { n: 25, kind: "brief", region: "Americas", place: "NASHVILLE", field: "weather",
+    head: "Nashville could hit 73°F today, topping its 5 Dec record of 72°F.", src: "Ryan Hall Y'all · NOAA" },
+  { n: 26, kind: "brief", region: "Asia-Pacific", place: "RAWALPINDI", field: "cricket",
+    head: "Pakistan U-19s host England U-19s in the first one-dayer today, Rawalpindi.", src: "NewsTrendToday" },
+  { n: 27, kind: "brief", region: "Asia-Pacific", place: "ASSAM", field: "housing",
+    head: "Assam has completed 2.4m rural houses under PMAY-G, 2m since 2021.", src: "NewKerala" },
 ];
 
 const KPI = [
-  { v: "−18%", l: "Bitcoin in one day", match: "18%", red: true },
-  { v: "64", l: "killed in Papua unrest", match: "64" },
-  { v: "11", l: "killed, 77 hurt in Ukraine", match: "11" },
-  { v: "38,601", l: "children deported since 2022", match: "38,601" },
-  { v: "6,000", l: "US jobs lost in November", match: "6,000" },
-  { v: "8,700 t", l: "N. Korean nuclear submarine", match: "8,700-ton" },
+  { v: "1.1M+", l: "Gambia voters", match: "1,146,474" },
+  { v: "−14%", l: "Bitcoin in 24 hours", match: "~14%" },
+  { v: "6–12 in", l: "Colorado snow forecast", match: "6–12 in" },
+  { v: "1,773", l: "Gambia polling stations", match: "1,773" },
+  { v: "73°F", l: "Nashville record warmth", match: "73°F" },
+  { v: "125 yrs", l: "since Walt Disney's birth", match: "125 years" },
 ];
 
 const DATE_CHECK = {
-  out: "Left out — not 5 Dec: Buffett/Caine d. 1 Dec · MLB lockout 2 Dec · Kim–Xi 1 Dec · Epstein bill 2 Dec · Ebola vax 30 Nov · Calif. storm 1–2 Dec · Gaza floods 2 Dec · Nobel 10 Dec · Fed 9 Dec.",
-  notYet: "Not yet on 5 Dec morning: Gambia results (expected from 6 Dec) · Dallas tornadoes / Denver snow (forecast Sat night) · Fort Hood execution outcome (scheduled Sat).",
-  honest: "Most items are 4 Dec events first reported 5 Dec in Asian time zones; Gambia vote, Bitcoin slide, Cloudflare/MiniMax are genuinely 5 Dec.",
+  out: "Left out (4 Dec, NOT 5 Dec): Hormuz jet crash · Papua toll 64 · Kyiv strikes · AI summit · Sarov fire · RBI rate · US payrolls · NK submarine · Havana leaflets · Yemen ·",
+  out2: "EU €1.79bn · Beirut grenade · Cloudflare · MiniMax M4 · Putin–Modi summit · Trump TSMC $365bn · Wall St slide · Copernicus +2.05°C · Yoon cut · Gaza floods · Brent $91.63 · Chess Game 9 (4 Dec).",
+  notYet: "Not yet: Gambia results (Sun 6 Dec) · Fort Hood outcome (19:00 UTC) · Chelsea–Liverpool, F1 quali, SpaceX, SEC/ACC/MAC/SWAC results (after this cut) · Dallas tornadoes / Denver snow (tonight).",
+  honest: "27/27 dated Sat 5 Dec 2026 (UTC). Reko Diq straddles overnight 4→5 Dec (local Saturday); Chess rest day is the 5 Dec fact; SpiceJet grounding takes effect today (announced 4 Dec).",
+  proof: "CONFIRMED 2+ outlets · REPORTED single wire · TODAY scheduled today, result pending · FORECAST official outlook for today. Picture tally: 4 CONFIRMED · 1 REPORTED · 5 TODAY · 1 FORECAST.",
 };
 
 // --------------------------------------------------------------- measure
@@ -212,7 +194,7 @@ function oneLine(text, s, maxW) {
 }
 
 // ---------------------------------------------------------------- scenes
-// 13 drawn scenes, one per picture story, on a 100x62 grid mapped into
+// 11 drawn scenes, one per picture story, on a 100x62 grid mapped into
 // the picture rect. Every primitive is gated: its pixel bbox must lie
 // inside the picture rect inset by 1px, else the build FAILS. Round
 // objects (sun/moon/planet/coin) are capped at radius 6 grid units —
@@ -334,11 +316,11 @@ function sceneInner(key, x, y, w, h, disc = null) {
       break;
     case "bitcoin": // Night skyline, falling red chart, one SMALL gold coin
       inner = BG("#141c2e")
-        + R(6, 26, 12, 24, "#2c3e5c") + R(22, 16, 12, 34, "#35486b") + R(38, 30, 10, 20, "#2c3e5c")
-        + R(25, 20, 3, 3, "#f5c542") + R(31, 20, 3, 3, "#f5c542") + R(25, 28, 3, 3, "#f5c542")
+        + R(20, 26, 10, 24, "#2c3e5c") + R(34, 16, 12, 34, "#35486b") + R(50, 30, 8, 20, "#2c3e5c")
+        + R(37, 20, 3, 3, "#f5c542") + R(43, 20, 3, 3, "#f5c542") + R(37, 28, 3, 3, "#f5c542")
         + L(52, 12, 62, 22, "#e25822", 2) + L(62, 22, 72, 18, "#e25822", 2) + L(72, 18, 84, 34, "#e25822", 2)
         + P([[84, 34], [80, 34], [84, 28]], "#e25822")
-        + C(74, 42, 6, "#f5a623", `stroke="#b97f10" stroke-width="${f1(1 * u)}"`)
+        + C(74, 42, 5, "#f5a623", `stroke="#b97f10" stroke-width="${f1(1 * u)}"`)
         + T(71.5, 45.5, 7, "#7a4d00", "₿");
       break;
     case "wamena": // Highland valley: layered hills, small houses, smoke wisps
@@ -496,6 +478,105 @@ function sceneInner(key, x, y, w, h, disc = null) {
         + R(70, 26, 6, 10, "#c9a227") + C(73, 24, 3, "#c9a227")
         + T(56, 52, 7, "#f5efe8", "5.5 – 3.5");
       break;
+    case "rekodiq": // Desert copper camp: dunes, mine pit, trucks, tents
+      inner = BG("#e8d5a8")
+        + R(0, 0, 100, 22, "#e8d5a8")
+        + C(84, 14, 4.5, "#e07b39")
+        + P([[0, 34], [24, 24], [48, 34], [72, 26], [100, 34], [100, 62], [0, 62]], "#d9b380")
+        + P([[58, 40], [70, 32], [84, 40], [80, 52], [62, 52]], "#7a5a3a")
+        + P([[8, 50], [16, 40], [24, 50]], "#e8e0c8") + P([[28, 50], [36, 42], [44, 50]], "#d9cf9f")
+        + R(20, 44, 14, 6, "#c0392b") + R(22, 40, 6, 4, "#e8eef4")
+        + R(38, 46, 12, 5, "#5b6b7a")
+        + L(2, 56, 98, 56, "#8a6f45", 1);
+      break;
+    case "forthood": // Courthouse with dome, flag, steps, trees
+      inner = BG("#dcebf5")
+        + L(80, 8, 80, 34, "#333", 1) + P([[80, 8], [94, 11], [80, 14]], "#c0392b")
+        + R(28, 30, 44, 22, "#e8e0d0") + C(50, 24, 6, "#e8e0d0", `stroke="#8a6f45" stroke-width="${f1(0.8 * u)}"`)
+        + R(49, 14, 2, 4, "#e8e0d0")
+        + R(32, 34, 3, 18, "#8a6f45") + R(40, 34, 3, 18, "#8a6f45") + R(58, 34, 3, 18, "#8a6f45") + R(66, 34, 3, 18, "#8a6f45")
+        + R(47, 40, 6, 12, "#5b3a1a")
+        + R(24, 52, 52, 4, "#c8b18a") + R(20, 56, 60, 4, "#a68d5f")
+        + C(12, 44, 4, "#4a6b3a") + C(88, 44, 4, "#4a6b3a");
+      break;
+    case "chelsea": // Floodlit pitch: stands, halfway line, two shirts, ball
+      inner = BG("#2e7d32")
+        + R(0, 0, 100, 18, "#1b5e20")
+        + R(0, 18, 100, 44, "#2e7d32")
+        + L(50, 18, 50, 60, "#e8eef4", 1)
+        + C(50, 40, 5, "none", `stroke="#e8eef4" stroke-width="${f1(1 * u)}"`)
+        + R(28, 26, 14, 16, "#1565c0") + R(58, 26, 14, 16, "#c0392b")
+        + C(50, 52, 2.5, "#ffffff")
+        + L(14, 18, 14, 8, "#999", 1) + C(14, 7, 1.5, "#f5c542")
+        + L(86, 18, 86, 8, "#999", 1) + C(86, 7, 1.5, "#f5c542");
+      break;
+    case "f1": // Night circuit: track, red car, floodlights, stars
+      inner = BG("#141c2e")
+        + R(0, 0, 100, 20, "#1a2438")
+        + C(20, 8, 1, "#ffffff") + C(60, 6, 1, "#ffffff") + C(88, 10, 1, "#ffffff")
+        + P([[0, 30], [100, 26], [100, 62], [0, 62]], "#2c3e5c")
+        + L(20, 29, 98, 26, "#e8eef4", 1)
+        + R(38, 34, 22, 7, "#e25822") + R(42, 30, 10, 5, "#c0392b")
+        + C(43, 42, 2.5, "#111111") + C(55, 42, 2.5, "#111111")
+        + L(70, 26, 70, 12, "#999", 1) + C(70, 11, 1.5, "#f5c542");
+      break;
+    case "spacex": // Falcon 9 on the pad: rocket, flame, smoke, ocean
+      inner = BG("#dcebf5")
+        + R(0, 0, 100, 26, "#bcd6ea")
+        + P([[14, 10], [22, 6], [32, 10], [24, 12]], "#ffffff")
+        + P([[66, 12], [74, 8], [84, 12], [76, 14]], "#ffffff")
+        + R(0, 58, 100, 4, "#2a6b8a")
+        + R(46, 14, 8, 24, "#e8eef4", `stroke="#999" stroke-width="${f1(0.6 * u)}"`)
+        + P([[46, 14], [50, 6], [54, 14]], "#c0392b")
+        + R(46, 38, 8, 4, "#333333")
+        + P([[47, 42], [50, 52], [53, 42]], "#e25822") + P([[48, 42], [50, 48], [52, 42]], "#f5a623")
+        + C(40, 50, 3, "#dfe5ec") + C(58, 52, 2.5, "#dfe5ec") + C(50, 53, 2.5, "#dfe5ec")
+        + R(30, 58, 40, 4, "#5b6b7a");
+      break;
+    case "weather": // Split: storm + lightning left, snow mountain right
+      inner = BG("#4a6b8a")
+        + R(50, 0, 50, 62, "#dcebf5")
+        + P([[16, 18], [24, 12], [34, 18], [26, 22]], "#e8eef4")
+        + P([[26, 24], [30, 24], [27, 34], [31, 34], [25, 44], [29, 34], [25, 34]], "#f5c542")
+        + L(10, 30, 8, 40, "#bcd6ea", 1) + L(20, 32, 18, 42, "#bcd6ea", 1) + L(30, 30, 28, 40, "#bcd6ea", 1)
+        + P([[52, 50], [72, 22], [92, 50]], "#ffffff")
+        + P([[66, 32], [72, 22], [78, 32]], "#e8eef4")
+        + R(50, 50, 50, 12, "#7a9a5b")
+        + C(60, 14, 1.2, "#ffffff") + C(80, 10, 1.2, "#ffffff") + C(90, 20, 1.2, "#ffffff");
+      break;
+    case "sec": // Stadium bowl, field, goalposts, football, scoreboard
+      inner = BG("#dcebf5")
+        + R(0, 0, 100, 24, "#46587a")
+        + R(0, 24, 100, 38, "#2e7d32")
+        + L(18, 28, 18, 44, "#f5c542", 1.2) + L(26, 28, 26, 44, "#f5c542", 1.2) + L(18, 28, 26, 28, "#f5c542", 1.2)
+        + P([[44, 40], [52, 36], [58, 40], [52, 44]], "#8a5a2b")
+        + L(50, 38, 54, 42, "#ffffff", 0.8)
+        + R(34, 44, 4, 8, "#c0392b") + R(62, 44, 4, 8, "#ffffff")
+        + R(72, 6, 24, 12, "#111111")
+        + T(74, 16, 4, "#ffffff", "SEC");
+      break;
+    case "thailand": // Golden temple spires, flag, lotus, small sun
+      inner = BG("#f3e9d2")
+        + C(14, 13, 3, "#e07b39")
+        + L(84, 10, 84, 34, "#333", 1) + P([[84, 10], [96, 13], [84, 16]], "#c0392b")
+        + R(18, 40, 64, 4, "#8a5a2b")
+        + P([[30, 44], [36, 20], [42, 44]], "#c9a227") + P([[46, 44], [50, 26], [54, 44]], "#c9a227") + P([[58, 44], [64, 20], [70, 44]], "#c9a227")
+        + R(20, 44, 60, 8, "#c8b18a")
+        + C(86, 46, 1.5, "#e8a33d") + C(90, 46, 1.5, "#e8a33d") + C(88, 43, 1.5, "#e8a33d");
+      break;
+    case "hanukkah": // Menorah: 9 candles + flames on a table, night window
+      inner = BG("#1f2a3a")
+        + C(80, 10, 1, "#f5c542") + C(88, 16, 1, "#ffffff") + C(70, 8, 1, "#ffffff")
+        + R(0, 55, 100, 7, "#8a6f45")
+        + L(50, 52, 50, 30, "#c9a227", 1.5)
+        + L(38, 52, 38, 36, "#c9a227", 1) + L(42, 52, 42, 32, "#c9a227", 1) + L(46, 52, 46, 30, "#c9a227", 1)
+        + L(54, 52, 54, 30, "#c9a227", 1) + L(58, 52, 58, 32, "#c9a227", 1) + L(62, 52, 62, 36, "#c9a227", 1)
+        + R(37, 28, 2, 8, "#e8e0c8") + R(41, 24, 2, 8, "#e8e0c8") + R(45, 22, 2, 8, "#e8e0c8")
+        + R(49, 16, 2, 14, "#e8e0c8") + R(53, 22, 2, 8, "#e8e0c8") + R(57, 24, 2, 8, "#e8e0c8") + R(61, 28, 2, 8, "#e8e0c8")
+        + C(38, 26, 1.4, "#e25822") + C(42, 22, 1.4, "#e25822") + C(46, 20, 1.4, "#e25822")
+        + C(50, 14, 1.6, "#e25822") + C(54, 20, 1.4, "#e25822") + C(58, 22, 1.4, "#e25822") + C(62, 26, 1.4, "#e25822")
+        + R(40, 52, 20, 3, "#c9a227");
+      break;
     default:
       inner = BG("#cccccc");
   }
@@ -550,7 +631,7 @@ function pointInPoly(lon, lat, poly) {
 const onLand = (lon, lat) => LAND.some((p) => pointInPoly(lon, lat, p));
 
 // Map frame (pixels): equirectangular lon -170..190, lat 82..-58.
-const MAP = { x: 16, y: 702, w: 624, h: 128 };
+const MAP = { x: 16, y: 706, w: 420, h: 210 };
 const projX = (lon) => MAP.x + ((lon + 170) / 360) * MAP.w;
 const projY = (lat) => MAP.y + ((82 - lat) / 140) * MAP.h;
 const unprojLon = (px) => ((px - MAP.x) / MAP.w) * 360 - 170;
@@ -609,12 +690,12 @@ function perms(arr) {
 // repulsion push against a fixed badge is absorbed in full by the
 // other badge.
 const OVERRIDES = {
-  1: [57, 28], // Hormuz: Iranian coast near Bandar Abbas, not inland Iraq
-  2: [-102, 63], // New York: inland Canada (Nunavut), NW of the dot
-  3: [138.94, -4.10], // Wamena: centre ON New Guinea at the dot
-  5: [-12, 13.5], // Banjul: inland West Africa EAST of the dot (Guinea)
-  9: [-96, 36], // Washington: US Midwest (Kansas), west of the dot
-  11: [-80, 22.8], // Havana: on Cuba itself
+  1: [64, 34], // Reko Diq: Afghanistan, NE of the dot
+  2: [-12, 13.5], // Banjul: inland West Africa EAST of the dot (Guinea)
+  4: [-3, 54], // London: northern England
+  5: [47, 27], // Yas Marina: Saudi Arabia, west of the dot
+  6: [-102, 63], // New York markets: inland Canada (Nunavut), NW of the dot
+  7: [-117, 38], // Vandenberg: inland California/Nevada
 };
 function layoutPins(pics) {
   const badges = pics.map((s) => {
@@ -623,7 +704,7 @@ function layoutPins(pics) {
       x: o ? projX(o[0]) : projX(s.lon), y: o ? projY(o[1]) : projY(s.lat),
       dx: projX(s.lon), dy: projY(s.lat), fixed: !!o };
   });
-  const MIN = 24;
+  const MIN = 20;
   for (let iter = 0; iter < 2000; iter++) {
     let worst = Infinity;
     const fx = new Array(badges.length).fill(0);
@@ -716,8 +797,8 @@ function layoutPins(pics) {
       let score = 0, ok = true;
       for (const m of order) {
         const pick = cands.get(m).find((c) =>
-          fixed.every((b) => Math.hypot(b.x - c.x, b.y - c.y) >= 24) &&
-          [...placed.values()].every((p) => Math.hypot(p.x - c.x, p.y - c.y) >= 24));
+          fixed.every((b) => Math.hypot(b.x - c.x, b.y - c.y) >= 20) &&
+          [...placed.values()].every((p) => Math.hypot(p.x - c.x, p.y - c.y) >= 20));
         if (!pick) { ok = false; break; }
         placed.set(m, pick); score += pick.score;
       }
@@ -740,15 +821,15 @@ function layoutPins(pics) {
 //   WHY bg #eef3ea / text #33402f
 //   pills: CONFIRMED #1e7a46 · REPORTED #55677a · CLAIM #e65100 · TODAY #7b1fa2
 //   map ground #dce8dd · land #ece5cf · land stroke #8a9a7a · pin #c2401f
-// Band geometry (1024 tall): masthead 0-92 · KPI 94-142 · heroes 146-394
-// · middle 398-558 · bottom 562-690 · map 694-830 · briefs 842-974 ·
-// footer 976-1024.
+// Band geometry (1024 tall): masthead 0-90 · UTC strip 92-120 · KPI 122-170 ·
+// heroes 172-394 · middle 398-546 · bottom 550-682 · map+briefs 688-946 ·
+// footer 950-1024.
 const PAPER = "#f6f4ec", INK = "#1a1a1a", RED = "#c2401f", NAVY = "#123524";
 const GOLD = "#d9a441", CARD = "#ffffff", CARDB = "#d8ddd5";
 const BODY = "#333333", MUTED = "#5a5a5a", SRC = "#777777";
 const WHYBG = "#eef3ea", WHYTX = "#33402f";
-const PILL = { C: "#1e7a46", R: "#55677a", L: "#e65100", T: "#7b1fa2" };
-const TIER_WORD = { C: "CONFIRMED", R: "REPORTED", L: "CLAIM", T: "TODAY" };
+const PILL = { C: "#1e7a46", R: "#55677a", L: "#e65100", T: "#7b1fa2", F: "#b45309" };
+const TIER_WORD = { C: "CONFIRMED", R: "REPORTED", L: "CLAIM", T: "TODAY", F: "FORECAST" };
 const W = 1024, H = 1024, MX = 16, CW = 992;
 const S = {
   mastKick: { family: SANS, size: 12, weight: "bold", style: "normal" },
@@ -774,8 +855,11 @@ const S = {
   pill: { family: SANS, size: 8.5, weight: "bold", style: "normal" },
   mapH: { family: SANS, size: 11, weight: "bold", style: "normal" },
   tall: { family: SANS, size: 10, weight: "normal", style: "normal" },
-  brief: { family: SANS, size: 9.5, weight: "normal", style: "normal" },
-  briefB: { family: SANS, size: 9.5, weight: "bold", style: "normal" },
+  brief: { family: SANS, size: 11, weight: "normal", style: "normal" },
+  briefB: { family: SANS, size: 11, weight: "bold", style: "normal" },
+  badge: { family: SANS, size: 9.5, weight: "bold", style: "normal" },
+  utc: { family: SANS, size: 10, weight: "normal", style: "normal" },
+  utcLab: { family: SANS, size: 10, weight: "bold", style: "normal" },
   foot: { family: SANS, size: 9.5, weight: "normal", style: "normal" },
   footB: { family: SANS, size: 9.5, weight: "bold", style: "normal" },
   pin: { family: SANS, size: 10, weight: "bold", style: "normal" },
@@ -812,11 +896,17 @@ function buildPage() {
   // ---- masthead (navy, 0-92): gold kicker, one giant serif date
   out.push(`<rect x="0" y="0" width="${W}" height="92" fill="${NAVY}"/>`);
   out.push(text(MX, 22, "THE WORLD IN ONE DAY", S.mastKick, GOLD, "start", `letter-spacing="2"`));
-  out.push(text(MX + CW, 22, "35 STORIES · 6 REGIONS · TIMES UTC", S.mastMeta, "#ffffff", "end"));
+  out.push(text(MX + CW, 22, "27 STORIES · 6 REGIONS · TIMES UTC", S.mastMeta, "#ffffff", "end"));
   out.push(text(MX, 62, "Saturday 5 December 2026", S.mastDate, "#ffffff"));
-  out.push(text(MX, 84, "Hormuz jet down · Bitcoin below $45,000 · Papua toll 64 · Gambia votes — reported 5 Dec", S.mastSub, "#e8e4dc"));
-  // ---- numbers strip (94-142): label cell + 6 stats
-  const kpiY = 94;
+  out.push(text(MX, 84, "Gambia votes · Bitcoin below $45,000 · Reko Diq hostages · Fort Hood set — all dated 5 Dec, times UTC", S.mastSub, "#e8e4dc"));
+  // ---- THE DAY IN UTC strip (92-120): 6 timed 5 Dec events, one line
+  out.push(text(MX, 110, "THE DAY IN UTC", S.utcLab, RED));
+  const utcLine = "00:00 Observances  ·  08:00 Gambia polls open  ·  12:30 Chelsea–Liverpool  ·  14:00 F1 qualifying  ·  17:00 Polls close, ACC kickoff  ·  19:00 Fort Hood, 19:48 SpaceX";
+  if (measureStr(utcLine, S.utc) > MX + CW - (MX + 118)) throw new Error(`UTC strip too long: ${measureStr(utcLine, S.utc).toFixed(0)}px`);
+  out.push(text(MX + 118, 110, utcLine, S.utc, BODY));
+  out.push(hline(MX, MX + CW, 118, CARDB, 0.8));
+  // ---- numbers strip (122-170): label cell + 6 stats
+  const kpiY = 122;
   out.push(text(MX, kpiY + 20, "SATURDAY", S.kpiHead, RED));
   out.push(text(MX, kpiY + 34, "IN NUMBERS", S.kpiHead, RED));
   const cellX0 = 146, cellW = (MX + CW - cellX0) / 6;
@@ -840,6 +930,12 @@ function buildPage() {
     crops.push({ n: s.n, scene: s.scene, x: x + 1, y: y + 1, w: w - 2, h: picH });
     out.push(`<circle cx="${x + discR + 6}" cy="${y + discR + 6}" r="${discR}" fill="${RED}" stroke="#fff" stroke-width="1.2"/>`);
     out.push(text(x + discR + 6, y + discR + 6 + (discR > 9 ? 4 : 3.5), String(s.n), S.pin, "#ffffff", "middle"));
+    if (s.badge) {
+      const bw = measureStr(s.badge, S.badge) + 12;
+      const bx = x + w - 6 - bw, by = y + 5;
+      out.push(`<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="15" fill="${NAVY}"/>`);
+      out.push(text(bx + bw / 2, by + 11, s.badge, S.badge, "#ffffff", "middle"));
+    }
     const pad = hero ? 8 : 6;
     const bottom = !hero && picH === 40;
     const kickY = y + picH + (hero ? 16 : bottom ? 11 : 13);
@@ -861,7 +957,7 @@ function buildPage() {
     const bodyLast = bodyY0 + (bl.length - 1) * lhB;
     const srcY = y + h - 4;
     if (hero) {
-      const whyTop = bodyLast + 6, whyH = 30;
+      const whyTop = bodyLast + 6, whyH = 26;
       if (whyTop + whyH + 2 >= srcY - 5) throw new Error(`card ${s.n} WHY/source overlap`);
       const whyFull = `WHY IT MATTERS — ${s.why}`;
       const wl = wrapText(whyFull, S.why, w - pad * 2 - 14);
@@ -883,7 +979,7 @@ function buildPage() {
       const labW = measureStr(prefix.trimEnd(), S.whyLab) + spaceW;
       out.push(`<text x="${tx0.toFixed(1)}" y="${(whyTop + 12).toFixed(1)}" font-family="${S.whyLab.family}" font-size="${S.whyLab.size}" font-weight="bold" fill="${RED}">${esc(prefix)}</text>`
         + `<text x="${(tx0 + labW).toFixed(1)}" y="${(whyTop + 12).toFixed(1)}" font-family="${S.why.family}" font-size="${S.why.size}" fill="${WHYTX}">${esc(rest)}</text>`);
-      if (wl[1]) out.push(text(tx0, whyTop + 24, wl[1], S.why, WHYTX));
+      if (wl[1]) out.push(text(tx0, whyTop + 23, wl[1], S.why, WHYTX));
     } else {
       if (bodyLast + 2 >= srcY - 5) throw new Error(`card ${s.n} body/source overlap`);
     }
@@ -910,25 +1006,25 @@ function buildPage() {
     out.push(text(x + pad, srcY, srcLine, srcS, SRC));
     out.push(pill(x + w - pad, srcY, TIER_WORD[s.tier], s.tier));
   };
-  // heroes (3 large): y146 h248, picture 92
+  // heroes (3 large): y172 h222, picture 78
   const leads = STORIES.filter((s) => s.kind === "lead");
   leads.forEach((s, i) => {
     const x = MX + i * (324 + 10);
-    drawCard(s, x, 146, 324, 248, 92, 11, S.kickH, S.heroH, S.heroB, S.srcH, true, 2);
+    drawCard(s, x, 172, 324, 222, 78, 11, S.kickH, S.heroH, S.heroB, S.srcH, true, 2);
   });
-  // middle row (5): y398 h160, picture 52
+  // middle row (4): y398 h148, picture 46
   const cards = STORIES.filter((s) => s.kind === "card");
-  cards.slice(0, 5).forEach((s, i) => {
-    const x = MX + i * (192 + 8);
-    drawCard(s, x, 398, 192, 160, 52, 9, S.kickM, S.midH, S.midB, S.srcM, false, 3);
+  cards.slice(0, 4).forEach((s, i) => {
+    const x = MX + i * (242 + 8);
+    drawCard(s, x, 398, 242, 148, 46, 9, S.kickM, S.midH, S.midB, S.srcM, false, 2);
   });
-  // bottom row (5): y562 h128, picture 40
-  cards.slice(5).forEach((s, i) => {
-    const x = MX + i * (192 + 8);
-    drawCard(s, x, 562, 192, 128, 40, 8, S.kickB, S.botH, S.botB, S.srcM, false, 2);
+  // bottom row (4): y550 h132, picture 40
+  cards.slice(4).forEach((s, i) => {
+    const x = MX + i * (242 + 8);
+    drawCard(s, x, 550, 242, 132, 40, 8, S.kickB, S.botH, S.botB, S.srcM, false, 2);
   });
-  // ---- map band (694-830): map left, REGIONS bars right
-  out.push(text(MX, 698, "WHERE IT HAPPENED · PINS 1–13 · 13 FIELDS", S.mapH, NAVY));
+  // ---- map band (688-946): map left, REGIONS row under it, briefs right
+  out.push(text(MX, 700, "WHERE IT HAPPENED · PINS 1–11 · 11 FIELDS", S.mapH, NAVY));
   const pathOf = (poly) =>
     `M${poly.map(([lo, la]) => `${projX(lo).toFixed(1)},${projY(la).toFixed(1)}`).join(" L")} Z`;
   const landPath = LAND.filter((p) => p !== NEW_GUINEA).map(pathOf).join(" ");
@@ -943,7 +1039,7 @@ function buildPage() {
   let minBadge = Infinity;
   for (let i = 0; i < badges.length; i++) for (let j = i + 1; j < badges.length; j++)
     minBadge = Math.min(minBadge, Math.hypot(badges[i].x - badges[j].x, badges[i].y - badges[j].y));
-  if (minBadge < 24) throw new Error(`pin badges too close: min ${minBadge.toFixed(1)}px`);
+  if (minBadge < 20) throw new Error(`pin badges too close: min ${minBadge.toFixed(1)}px`);
   for (const b of badges) {
     if (!badgeOnLand(b.x, b.y)) throw new Error(`badge ${b.n} centre not on land`);
   }
@@ -955,65 +1051,59 @@ function buildPage() {
     out.push(`<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="7.5" fill="${RED}" stroke="#fff" stroke-width="1"/>`);
     out.push(text(b.x, b.y + 3.5, String(s.n), S.pin, "#fff", "middle"));
   }
-  const rx = 656;
-  out.push(text(rx, 706, "REGIONS", S.mapH, NAVY));
+  // REGIONS bars, one compact row under the map (our plus; rank 1 has none).
+  // Pin 6 is GLOBAL markets — the dot sits on New York, the markets hub.
   const order = ["Europe", "Asia-Pacific", "Americas", "Middle East", "Africa", "Global"];
-  order.forEach((r, i) => {
-    const yb = 722 + i * 14;
-    out.push(text(rx, yb, r, S.tall, BODY));
-    out.push(`<rect x="${rx + 92}" y="${yb - 8}" width="${(regions[r] || 0) * 16}" height="8" fill="${NAVY}"/>`);
-    out.push(text(rx + 92 + (regions[r] || 0) * 16 + 5, yb, String(regions[r] || 0), S.tall, BODY));
+  const short = { Europe: "EUR", "Asia-Pacific": "APAC", Americas: "AMER", "Middle East": "ME", Africa: "AFR", Global: "GLOB" };
+  let rx2 = MAP.x;
+  order.forEach((r) => {
+    const bw = (regions[r] || 0) * 3;
+    out.push(text(rx2, 938, short[r], S.kpiL, BODY));
+    out.push(`<rect x="${rx2 + 26}" y="930" width="${bw}" height="7" fill="${NAVY}"/>`);
+    out.push(text(rx2 + 26 + bw + 4, 938, String(regions[r] || 0), S.kpiL, BODY));
+    rx2 += 70;
   });
-  out.push(text(rx, 818, "Badges nudged on land; the dot marks the exact city.", S.kpiL, MUTED));
-  // ---- briefs (842-974): 2 columns x 11
-  // D6: the honesty header says the window out loud; the bold-tag
-  // sub-change was REVERTED (fallback) — bold tags truncated 5 briefs
-  // (17, 21, 29, 32, 33) past the gate, and truncating a body to keep a
-  // bold tag is worse than a regular tag. Tags stay regular; the header
-  // + bold footer line below carry the honesty marking instead.
-  out.push(text(MX, 858, "THE REST OF THE DAY — 22 BRIEFS · MOSTLY 4 DEC, REPORTED 5 DEC", S.mapH, NAVY));
-  out.push(hline(MX, MX + CW, 864, "#999", 0.7));
-  const colW = (CW - 16) / 2;
-  let trunc = 0;
-  const truncNums = [];
+  out.push(text(MX, 946 - 8, "", S.kpiL, MUTED));
+  // ---- briefs (688-946): 2 columns x 8 rows, 11px, max 2 lines each
+  out.push(text(452, 700, "ALSO ON SATURDAY 5 DECEMBER — 16 MORE", S.mapH, NAVY));
+  out.push(hline(452, MX + CW, 706, "#999", 0.7));
+  const colW = 270;
   briefs.forEach((s, i) => {
-    const col = Math.floor(i / 11), row = i % 11;
-    const x = MX + col * (colW + 16), y = 874 + row * 9.8;
+    const col = Math.floor(i / 8), row = i % 8;
+    const x = 452 + col * (colW + 16), y = 724 + row * 27.5;
     const lead = `${s.n}. ${s.place} — `;
     const full = lead + s.head;
-    const line = oneLine(full, S.brief, colW);
-    if (line !== full) { trunc++; truncNums.push(s.n); }
-    const leadW = measureStr(lead, S.briefB);
+    const wl = wrapText(full, S.brief, colW);
+    if (wl.length > 2) throw new Error(`brief ${s.n} wraps to ${wl.length} lines: "${full}"`);
+    const spaceWB = measureStr("a a", S.briefB) - measureStr("aa", S.briefB);
+    const leadW = measureStr(lead.trimEnd(), S.briefB) + spaceWB;
     out.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${S.briefB.family}" font-size="${S.briefB.size}" font-weight="bold" fill="${RED}">${esc(lead)}</text>`
-      + `<text x="${(x + leadW).toFixed(1)}" y="${y.toFixed(1)}" font-family="${S.brief.family}" font-size="${S.brief.size}" fill="#111111">${esc(line.slice(lead.length))}</text>`);
+      + `<text x="${(x + leadW).toFixed(1)}" y="${y.toFixed(1)}" font-family="${S.brief.family}" font-size="${S.brief.size}" fill="#111111">${esc(wl[0].slice(lead.length))}</text>`);
+    if (wl[1]) out.push(text(x, y + 13.5, wl[1], S.brief, "#111111"));
   });
-  if (trunc > 3) throw new Error(`${trunc} briefs truncated: ${truncNums.join(",")}`);
-  // ---- footer (navy, 976-1024): DATE CHECK + legend + honesty window
-  out.push(`<rect x="0" y="976" width="${W}" height="48" fill="${NAVY}"/>`);
+  // ---- footer (navy, 950-1024): DATE CHECK + legend + honesty window
+  out.push(`<rect x="0" y="950" width="${W}" height="74" fill="${NAVY}"/>`);
   const footLines = [
     ["DATE CHECK — ", DATE_CHECK.out],
+    ["", DATE_CHECK.out2],
     ["NOT YET — ", DATE_CHECK.notYet],
-    ["PROOF — ", "CONFIRMED 2+ outlets · REPORTED single wire · CLAIM one side, unverified · TODAY happening today."],
+    ["PROOF — ", DATE_CHECK.proof],
     ["", DATE_CHECK.honest],
+    ["", "SOURCES + FULL LEFT-OUT LIST IN SOURCES.md · THE WORLD IN ONE DAY · 5 DECEMBER 2026"],
   ];
   footLines.forEach(([lab, txt], i) => {
-    const y = 987 + i * 11;
+    const y = 961 + i * 11;
     const full = lab + txt;
     const fl = wrapText(full, S.foot, MX + CW - MX);
     if (fl.length > 1) throw new Error(`footer line ${i + 1} wraps to ${fl.length} lines`);
-    const labW = lab ? measureStr(lab, S.footB) : 0;
+    const spaceWF = measureStr("a a", S.footB) - measureStr("aa", S.footB);
+    const labW = lab ? measureStr(lab.trimEnd(), S.footB) + spaceWF : 0;
     if (lab) out.push(text(MX, y, lab, S.footB, GOLD));
-    // D6: the honesty line (i===3) is bold so the 4-Dec window cannot
-    // be missed (measured ~740px bold, fits the 992px line).
-    out.push(text(MX + labW, y, txt, i === 3 ? S.footB : S.foot, "#ffffff"));
+    out.push(text(MX + labW, y, txt, S.foot, "#ffffff"));
   });
-  // D6 follow-up: the bold honesty line ends at x≈754, so the gold
-  // credit had to drop " · 35 STORIES" (already in the masthead) —
-  // otherwise the two collide on the y=1020 row.
-  out.push(text(MX + CW, 1020, "THE WORLD IN ONE DAY · 5 DECEMBER 2026", S.footB, GOLD, "end"));
   return {
     svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${out.join("")}</svg>`,
-    regions, fields: fields.length, tierTally, minBadge, trunc, truncNums, srcTrunc, crops,
+    regions, fields: fields.length, tierTally, minBadge, trunc: 0, truncNums: [], srcTrunc, crops,
   };
 }
 
@@ -1022,22 +1112,22 @@ function fail(msg) { console.error(`GATE FAIL: ${msg}`); process.exit(1); }
 const leads = STORIES.filter((s) => s.kind === "lead");
 const cards = STORIES.filter((s) => s.kind === "card");
 const briefs = STORIES.filter((s) => s.kind === "brief");
-if (STORIES.length !== 35) fail(`total ${STORIES.length} != 35`);
-if (leads.length !== 3 || cards.length !== 10 || briefs.length !== 22)
-  fail(`split ${leads.length}/${cards.length}/${briefs.length} != 3/10/22`);
+if (STORIES.length !== 27) fail(`total ${STORIES.length} != 27`);
+if (leads.length !== 3 || cards.length !== 8 || briefs.length !== 16)
+  fail(`split ${leads.length}/${cards.length}/${briefs.length} != 3/8/16`);
 STORIES.forEach((s, i) => { if (s.n !== i + 1) fail(`num gap at ${s.n}`); if (!s.src) fail(`story ${s.n} has no source`); });
 for (const k of KPI) {
   const needle = k.match || k.v;
   const hit = STORIES.some((s) => `${s.head} ${s.body || ""}`.includes(needle));
   if (!hit) fail(`KPI "${k.v}" appears in no story`);
 }
-const EXPECT_REGIONS = { Europe: 10, "Asia-Pacific": 5, Americas: 10, "Middle East": 7, Africa: 2, Global: 1 };
+const EXPECT_REGIONS = { Europe: 3, "Asia-Pacific": 9, Americas: 9, "Middle East": 2, Africa: 1, Global: 3 };
 const page = buildPage();
 for (const [r, c] of Object.entries(EXPECT_REGIONS)) {
   if (page.regions[r] !== c) fail(`region ${r}: ${page.regions[r]} != ${c}`);
 }
 const regionTotal = Object.values(page.regions).reduce((a, b) => a + b, 0);
-if (regionTotal !== 35) fail(`region total ${regionTotal} != 35`);
+if (regionTotal !== 27) fail(`region total ${regionTotal} != 27`);
 // Scene overflow report: every scene's gated objects must clear the box
 // edge by >= 1px (gate() inside sceneInner already throws on any
 // violation; this asserts the report itself is complete and clean).

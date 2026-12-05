@@ -77,3 +77,19 @@ apply — especially: every illustration object fits fully inside its
 picture box (hard gate in render.mjs + per-box crop inspection), and
 the rank-1 layout rules (6-band skeleton, identical card anatomy,
 status pills, serif for headlines only) now govern the layout.
+
+## v3 rebuild note (5 Dec ~12:00–13:00 WIB) — rank-1 format
+
+User decision 5 Dec ~11:53 WIB: follow the rank-1 format — 27 stories,
+all 5 Dec, UTC. v3 rebuilds render.mjs on top of 8b53325: 3 leads + 4
+middle + 4 bottom picture cards (11) + 16 briefs; THE DAY IN UTC strip
+under the masthead; a data badge inside EVERY picture (11/11); map +
+briefs side by side (map 420 wide, briefs 2 cols × 8 rows at 11 px);
+DATE CHECK footer with an explicit left-out list (headline items on the
+page, full ~50-item list in SOURCES.md) + proof tags. Kept as our plus:
+Regions bars (re-tallied 3/9/9/2/1/3), Forest Ledger palette, bigger
+hero headlines, richer scenes. Box rule = CONTAINMENT, not size: hero
+objects may be bold and fill their box; the inset/clipPath gates are
+never weakened. Bitcoin re-quoted live at build time ($44,556 at
+04:58 UTC, −14%). Nine results pending at the 05:00 UTC research cut
+are framed as "today / scheduled", never as results.
