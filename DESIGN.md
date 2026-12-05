@@ -66,3 +66,14 @@ Masthead 0–100 (navy, serif date 36 px) · KPI strip 100–141 (6 boxes) ·
 heroes 141–375 (3 leads, art 320×150) · cards rows 1–2 (10 cards, art
 192×64) · map + briefs 632–800 · footer 812–1024 (DATE CHECK + tallies).
 Paper background #fdfbf7, navy #142238, red accent #9d2f2a, gold #e8c86e.
+
+## v2 rebuild note (5 Dec ~09:00–10:00 WIB)
+
+The Fase 2 template approach (page/layout.svg + 13 illustration PNGs in
+assets/) is SUPERSEDED by the v2 monolith: `tools/render.mjs` now holds
+data + layout + 13 drawn scenes + map in one file, and the illustrations
+are drawn in code (no image assets). The standing rules above still
+apply — especially: every illustration object fits fully inside its
+picture box (hard gate in render.mjs + per-box crop inspection), and
+the rank-1 layout rules (6-band skeleton, identical card anatomy,
+status pills, serif for headlines only) now govern the layout.

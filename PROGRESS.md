@@ -76,3 +76,34 @@ Known limitation (NOT fixed here, per coordinator): card titles / briefs /
 footer are not readable as words at 300 px — recorded for pre-submit
 disclosure. Re-QC verdict: PASS WITH NOTES. No repo created on GitHub yet,
 no submit attempted.
+
+## v2 REBUILD (5 Dec 2026 ~09:00–10:00 WIB) — supersedes the Fase 2 build above
+
+- New research pass (5 Dec ~09:00–09:45 WIB,
+  `../news-image-20261205-research.md`): 35 stories re-cut from fresher
+  live sources. Key corrections vs the Fase 2 build: Bitcoin $43,372 /
+  −18% (Finnhub live quote 01:55 UTC), NOT $50,330; Papua toll 64 (62
+  Papua + 2 Kendari), NOT 62; new picture stories Hormuz F-16, Dumfries
+  House AI principles, Sarov blast, NK nuclear submarine, Havana
+  leaflets, Yemen, chess Game 9 (5.5–3.5).
+- Layout rebuilt from the live rank-1 entry of news-image-20261204
+  (bjh33396fan-hash, 99.1165%, 12–0): 6-band skeleton, navy masthead,
+  numbers strip, 3 large + 5 medium + 5 small cards, map + briefs,
+  navy DATE CHECK footer; identical card anatomy; status pills;
+  modern palette (navy #15233e, cream #f5efe8, red #c0392b).
+- `tools/render.mjs` rewritten as a single-file monolith (data + layout
+  + 13 drawn scenes + map); `page/layout.svg` and
+  `assets/illustrations/` deleted; `tools/verify-pins.mjs` deleted
+  (verification now lives inside render.mjs).
+- HARD overflow rule enforced: every scene primitive's bbox is asserted
+  inside its picture box (build fails on overflow); clipPath per box;
+  all 13 boxes crop-inspected. Sky objects small (r ≤ 6 grid units).
+- Entry: 334,613 bytes, 1024×1024, sha256
+  f7ea631fac69a1bcb74877ba5e4a8961ecaab91c97a497d550175e60d12df118,
+  two renders byte-identical. Regions Europe 10 · Asia-Pacific 5 ·
+  Americas 10 · Middle East 7 · Africa 2 · Global 1 = 35; tiers
+  9 CONFIRMED · 4 REPORTED; briefs truncated 0; sources truncated 0;
+  min badge distance 19.4 px.
+- Repo already existed on GitHub (created 2026-12-05T01:40:35Z, public,
+  MIT); this commit lands on top of deaa8b5. No submit, no kit-check —
+  coordinator's steps.

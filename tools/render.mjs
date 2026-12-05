@@ -1,228 +1,886 @@
-// news-image-20261205 — layout renderer (Node 22).
-// Rasterises page/layout.svg (1024x1024) to entry.png 1024x1024 using
-// ONLY this repo's own toolchain:
-//   @resvg/resvg-js 2.6.2 from tools/node_modules (already vendored)
-//   fonts bundled in tools/fonts (loadSystemFonts: false, pinned files)
+// news-image-20261205 — "THE WORLD IN ONE DAY", Saturday 5 December 2026.
+// Fresh build for the 5 Dec edition (35 stories from
+// ../news-image-20261205-research.md — researched 5 Dec ~09:00-09:45 WIB).
+// Monolith: data + layout + 13 drawn scenes + locator map + render.
+// main.ts (repo root) only validates and copies the committed entry.png.
 // No network, no clock, no randomness.
 //
-// Font mapping (the layout asks for Arial and Georgia; neither is
-// bundled, so resvg falls through to the pinned generic families):
-//   Arial / Helvetica / sans-serif -> Liberation Sans (metric-compatible
-//     with Arial: same advances, so pre-wrapped lines keep their
-//     intended widths; Regular + Bold + Italic all vendored here)
-//   Georgia / "Times New Roman" / serif -> Liberation Serif (NOT
-//     metric-compatible with Georgia: Georgia is wider with a larger
-//     x-height, so serif lines render a little narrower and lighter
-//     than a Georgia render would. No Georgia-metric font is bundled,
-//     and none was downloaded. See README "Known differences".)
-//   Any glyph missing from Liberation falls back to bundled DejaVu Sans.
+// Layout follows the live rank-1 entry of news-image-20261204
+// (bjh33396fan-hash, 99.1165%, 12-0): 6-band skeleton — navy masthead with
+// one giant serif date, 6-stat numbers strip, hero row of 3 large cards,
+// 5 medium, 5 small, map + briefs band, navy DATE CHECK footer. Identical
+// card anatomy x13 (picture -> red kicker -> serif headline -> body ->
+// WHY IT MATTERS on heroes -> source + status pill), red numbered discs
+// 1-13 mirroring red map pins, serif reserved for headlines only.
+// Palette is modern, not classic-newspaper dull: navy #15233e, warm cream
+// #f5efe8, white cards, one editorial red #c0392b, status pills as colour
+// code (green/blue/amber/purple/slate).
 //
-// Image resolution: the layout's <image> hrefs are relative
-// ("assets/illustrations/NN-*.png"), so resourcesDir is the repo root
-// and the layout lives in page/ (its hrefs resolve against resourcesDir).
-//
-// QUIRK (verified on the v3 build, 4 Dec): in @resvg/resvg-js 2.6.2,
-// setting resourcesDir makes resvg IGNORE fitTo and render at the
-// SVG's intrinsic size (1024x1024) — absolute or relative path alike,
-// even for a minimal SVG with no images. This script therefore accepts
-// the size resvg actually returns: 2800 -> area-average down to 1024
-// (kept for reproducibility if the quirk ever changes); 1024 ->
-// encode directly. Anything else is an error.
-//
-// Determinism: no timestamps, no randomness, no network, fixed zlib
-// level 9, filter 0 on every row. Two runs from a clean state must be
-// byte-identical (sha256 printed at the end for the check).
-//
-// Usage (node 22):
-//   node tools/render.mjs        # writes entry.png at repo root
+// HARD RULE (user order 5 Dec ~08:59 WIB, standing): EVERY illustration
+// object must fit FULLY inside its picture box. Sky objects (sun/moon/
+// planet/coin) are drawn SMALL (radius <= 6 grid units) and never touch a
+// border. Enforcement is three layers: (1) every scene primitive records
+// its pixel bbox and the build FAILS if any bbox leaves the picture rect
+// inset by 1px; (2) each picture band is wrapped in a clipPath; (3) the
+// builder inspects a crop of all 13 boxes before reporting.
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { deflateSync } from "node:zlib";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 
-const TOOLS_DIR = dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = join(TOOLS_DIR, "..");
-const SVG_PATH = join(REPO_ROOT, "page", "layout.svg");
-const OUT_PATH = join(REPO_ROOT, "entry.png");
+const TOOLS = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(TOOLS, "..");
+const OUT = join(ROOT, "out");
 
-const RENDER_W = 2800; // supersample, then area-average down to 1024
-const FINAL_W = 1024;
-const FINAL_H = 1024;
-const MAX_BYTES = 1048576; // 1 MiB cap enforced by main.ts
-
-// Pinned fonts only — never the host system's font set.
 const FONT_FILES = [
-  "LiberationSerif-Regular.ttf",
-  "LiberationSerif-Bold.ttf",
-  "LiberationSans-Regular.ttf",
-  "LiberationSans-Bold.ttf",
-  "LiberationSans-Italic.ttf",
-  "DejaVuSans.ttf",
-  "DejaVuSans-Bold.ttf",
-].map((f) => join(TOOLS_DIR, "fonts", f));
+  "LiberationSerif-Regular.ttf", "LiberationSerif-Bold.ttf",
+  "LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf",
+  "LiberationSans-Italic.ttf", "DejaVuSans.ttf", "DejaVuSans-Bold.ttf",
+].map((f) => join(TOOLS, "fonts", f));
+const FONT_OPTS = {
+  loadSystemFonts: false, fontFiles: FONT_FILES,
+  serifFamily: "Liberation Serif", sansSerifFamily: "DejaVu Sans",
+  defaultFontFamily: "DejaVu Sans",
+};
+const SERIF = "Liberation Serif";
+const SANS = "DejaVu Sans";
+const ITAL = "Liberation Sans";
 
-const RESVG_OPTS = {
-  fitTo: { mode: "width", value: RENDER_W },
-  background: "#fdfbf7",
-  resourcesDir: REPO_ROOT,
-  font: {
-    loadSystemFonts: false,
-    fontFiles: FONT_FILES,
-    serifFamily: "Liberation Serif",
-    sansSerifFamily: "Liberation Sans",
-    defaultFontFamily: "Liberation Sans",
-  },
+// ------------------------------------------------------------------ data
+// kind: lead (3) | card (10) | brief (22). num 1..35 continuous.
+// tier: C CONFIRMED / R REPORTED / L CLAIM. Proof tags per the research
+// file: CONFIRMED where 2+ outlets or a primary source states the fact
+// directly; REPORTED where single-wire / unconfirmed link; CLAIM only
+// for the single-source private-remarks brief (#33).
+// lon/lat on the 13 picture stories only (one map pin each). Story 1 is
+// the Strait of Hormuz (water): the pin sits on Bandar Abbas (56.27E,
+// 27.18N), the port city on the strait's northern shore — nearest land.
+const STORIES = [
+  { n: 1, kind: "lead", region: "Middle East", place: "STRAIT OF HORMUZ", field: "CONFLICT", tier: "R",
+    head: "US jet falls into Gulf as Hormuz tensions spike",
+    body: "A US F-16 went down near Hormuz; its pilot was rescued by an uncrewed US boat.",
+    why: "It may have been hit by a missile; a fifth of the world's oil sails through this strait.",
+    src: "DW · The Guardian · AP", scene: "hormuz", lon: 56.27, lat: 27.18 },
+  { n: 2, kind: "lead", region: "Americas", place: "NEW YORK", field: "MARKETS", tier: "C",
+    head: "Bitcoin breaks below $45,000 in a day of panic",
+    body: "Bitcoin slid to $42,000 intraday and traded near $43,372 early Saturday, down about 18%.",
+    why: "Crypto's total value fell below $2 trillion; Ether fell under $1,400.",
+    src: "Finnhub · TradingView · MIT Tech Review", scene: "bitcoin", lon: -74.01, lat: 40.71 },
+  { n: 3, kind: "lead", region: "Asia-Pacific", place: "WAMENA", field: "CONFLICT", tier: "C",
+    head: "Papua unrest toll climbs to 64 dead, 11,000 flee",
+    body: "Police said 64 were killed — 62 in Papua, two in Kendari — and 69 injured; 11,111 displaced.",
+    why: "Indonesia's deadliest unrest in years; most of the displaced are in Wamena.",
+    src: "AP · Reuters · The Guardian", scene: "wamena", lon: 138.94, lat: -4.10 },
+  { n: 4, kind: "card", region: "Europe", place: "KYIV", field: "CONFLICT", tier: "R",
+    head: "Kyiv mourns as Russia's strikes kill 11 in a day",
+    body: "Kyiv mourned 11 killed, 77 hurt in the 2–3 Dec strikes; Russia deported 38,601 children.",
+    src: "Kyiv Independent · ISW · AP", scene: "kyiv", lon: 30.52, lat: 50.45 },
+  { n: 5, kind: "card", region: "Africa", place: "BANJUL", field: "ELECTION", tier: "C",
+    head: "Gambia votes as Barrow chases a third term",
+    body: "Gambia votes today; Barrow seeks a third term; 1.14m voters, 1,773 stations, marbles.",
+    src: "CDD-West Africa · IEC", scene: "banjul", lon: -16.58, lat: 13.45 },
+  { n: 6, kind: "card", region: "Europe", place: "LONDON", field: "TECHNOLOGY", tier: "C",
+    head: "King and tech chiefs set out ten rules for AI",
+    body: "King Charles and AI chiefs unveiled the ten Dumfries House Principles.",
+    src: "Reuters · AP", scene: "london", lon: -0.13, lat: 51.51 },
+  { n: 7, kind: "card", region: "Europe", place: "SAROV", field: "DISASTER", tier: "R",
+    head: "Blast at Russia's nuclear centre kills five",
+    body: "Five died in a fire at Russia's nuclear centre in Sarov; Rosatom says the area was non-nuclear.",
+    src: "AP · DW · Rosatom", scene: "sarov", lon: 43.33, lat: 54.93 },
+  { n: 8, kind: "card", region: "Asia-Pacific", place: "MUMBAI", field: "ECONOMY", tier: "C",
+    head: "India's central bank lifts rates to 6%",
+    body: "India's central bank raised its repo rate 50 bps to 6% and lifted FY27 growth forecast to 7.5%.",
+    src: "Education Times · RBI", scene: "mumbai", lon: 72.88, lat: 19.08 },
+  { n: 9, kind: "card", region: "Americas", place: "WASHINGTON", field: "ECONOMY", tier: "C",
+    head: "America sheds 6,000 jobs in November",
+    body: "Employers cut 6,000 US jobs in November; jobless rate 4.0%.",
+    src: "BLS via CBS · AP · PBS", scene: "jobs", lon: -77.04, lat: 38.90 },
+  { n: 10, kind: "card", region: "Asia-Pacific", place: "SEOUL", field: "DEFENCE", tier: "C",
+    head: "N. Korea nuclear sub nears completion",
+    body: "North Korea's 8,700-ton nuclear sub is nearly built, Seoul says.",
+    src: "Reuters · Yonhap", scene: "submarine", lon: 126.98, lat: 37.57 },
+  { n: 11, kind: "card", region: "Americas", place: "HAVANA", field: "POLITICS", tier: "C",
+    head: "Mystery planes rain leaflets over Havana",
+    body: "Two planes dropped leaflets over Havana demanding free elections.",
+    src: "AP · Reuters", scene: "havana", lon: -82.37, lat: 23.11 },
+  { n: 12, kind: "card", region: "Middle East", place: "ADEN", field: "HUMANITARIAN", tier: "R",
+    head: "Yemen slides toward catastrophe, UN warns",
+    body: "UN: Yemen's crisis worsens fast; 18 million face acute hunger.",
+    src: "The New Humanitarian · UN", scene: "aden", lon: 45.04, lat: 12.79 },
+  { n: 13, kind: "card", region: "Europe", place: "GENEVA", field: "SPORT", tier: "C",
+    head: "Gukesh trails Sindarov in world chess final",
+    body: "Gukesh drew Game 9 in Geneva; Sindarov leads the match 5.5–3.5.",
+    src: "The Hindu · Asgard News", scene: "chess", lon: 6.14, lat: 46.20 },
+  { n: 14, kind: "brief", region: "Middle East", place: "TEHRAN", field: "diplomacy",
+    head: "Iran's president says Tehran is ready for dialogue with the US. (UPDATE: 4 Dec)", src: "SimpleLife.news · AP" },
+  { n: 15, kind: "brief", region: "Middle East", place: "DOHA", field: "diplomacy",
+    head: "VP Vance meets Qatar and UAE officials to coordinate Iran outreach. (UPDATE: 4 Dec)", src: "Newsmriti" },
+  { n: 16, kind: "brief", region: "Middle East", place: "GAZA", field: "humanitarian",
+    head: "UN chief: let supplies into Gaza after storms flooded 20,000+ tents. (UPDATE: 4 Dec)", src: "News Watchmen · AP" },
+  { n: 17, kind: "brief", region: "Africa", place: "KHARTOUM", field: "conflict",
+    head: "Sudan briefs Russia on alleged UAE, Ethiopian support for the RSF. (UPDATE: 4 Dec)", src: "Sudan Now" },
+  { n: 18, kind: "brief", region: "Europe", place: "BRUSSELS", field: "defence",
+    head: "EU disburses €1.79 billion to Ukraine for drones and air defence.", src: "Agence Europe" },
+  { n: 19, kind: "brief", region: "Europe", place: "MOSCOW", field: "diplomacy",
+    head: "Russia summons UK, French envoys over Macron transcript. (UPDATE: 4 Dec)", src: "The Straits Times" },
+  { n: 20, kind: "brief", region: "Europe", place: "LUGANO", field: "diplomacy",
+    head: "OSCE summit ends with no deal on who chairs the group in 2027. (UPDATE: 4 Dec)", src: "Euronews" },
+  { n: 21, kind: "brief", region: "Europe", place: "VIENNA", field: "defence",
+    head: "Austria extends compulsory military service from six to nine months. (UPDATE: 4 Dec)", src: "The Straits Times" },
+  { n: 22, kind: "brief", region: "Europe", place: "BRUSSELS", field: "technology",
+    head: "EU: Meta failed to tackle scam ads on Facebook and Instagram. (UPDATE: 4 Dec)", src: "CNA · Politico Europe" },
+  { n: 23, kind: "brief", region: "Middle East", place: "BEIRUT", field: "conflict",
+    head: "Grenade attack injures three Lebanese soldiers amid Hezbollah protests.", src: "Al Jazeera" },
+  { n: 24, kind: "brief", region: "Americas", place: "DALLAS", field: "weather",
+    head: "Level 3 tornado risk for Dallas–Fort Worth Sat night; 10m people in zone. (FORECAST)", src: "National Weather Service" },
+  { n: 25, kind: "brief", region: "Americas", place: "WASHINGTON", field: "law",
+    head: "John Bolton sentenced to six months in prison, $2.25m fine. (UPDATE: 4 Dec)", src: "BBC · AP · Fox News" },
+  { n: 26, kind: "brief", region: "Americas", place: "PHOENIX", field: "economy",
+    head: "Trump visits TSMC Arizona plant; US investment raised to $365bn. (UPDATE: 4 Dec)", src: "AP" },
+  { n: 27, kind: "brief", region: "Americas", place: "WASHINGTON", field: "law",
+    head: "Trump issues a posthumous pardon to singer Billie Holiday. (UPDATE: 4 Dec)", src: "AP" },
+  { n: 28, kind: "brief", region: "Americas", place: "WASHINGTON", field: "law",
+    head: "Court clears Fort Hood attacker's execution, set for Saturday. (UPDATE: 4 Dec)", src: "BBC · AP" },
+  { n: 29, kind: "brief", region: "Americas", place: "SAN ANTONIO", field: "law",
+    head: "Man hospitalised after an ICE officer shoots him in the shoulder. (UPDATE: 4 Dec)", src: "The Guardian" },
+  { n: 30, kind: "brief", region: "Middle East", place: "AMMAN", field: "defence",
+    head: "Two US soldiers die in a crash in Jordan, the Army says. (UPDATE: 4 Dec)", src: "US Army" },
+  { n: 31, kind: "brief", region: "Global", place: "GLOBAL", field: "technology",
+    head: "Cloudflare pulls post-quantum target forward from 2029 to 2027.", src: "KIMKJ AI Daily Briefing" },
+  { n: 32, kind: "brief", region: "Americas", place: "NEW YORK", field: "diplomacy",
+    head: "UN still has no deal on its next secretary-general as 31 Dec nears. (UPDATE: 4 Dec)", src: "AP" },
+  { n: 33, kind: "brief", region: "Europe", place: "BRUSSELS", field: "diplomacy",
+    head: "Rubio privately tells NATO diplomats Russia is not serious about peace. (CLAIM, WSJ)", src: "WSJ via MeidasPlus" },
+  { n: 34, kind: "brief", region: "Asia-Pacific", place: "SHANGHAI", field: "technology",
+    head: "China's MiniMax releases its M4 model on Huawei chips; shares jump 17.19%.", src: "KIMKJ AI Daily Briefing" },
+  { n: 35, kind: "brief", region: "Asia-Pacific", place: "ISLAMABAD", field: "defence",
+    head: "Pakistan sends troops to Saudi Arabia under the Mecca pact. (UPDATE: 4 Dec)", src: "Peter's World" },
+];
+
+const KPI = [
+  { v: "−18%", l: "Bitcoin in one day", match: "18%", red: true },
+  { v: "64", l: "killed in Papua unrest", match: "64" },
+  { v: "11", l: "killed, 77 hurt in Ukraine", match: "11" },
+  { v: "38,601", l: "children deported since 2022", match: "38,601" },
+  { v: "6,000", l: "US jobs lost in November", match: "6,000" },
+  { v: "8,700 t", l: "N. Korean nuclear submarine", match: "8,700-ton" },
+];
+
+const DATE_CHECK = {
+  out: "Left out — not 5 Dec: Buffett died 1 Dec · Caine died 1 Dec · MLB lockout began 2 Dec · Kim–Xi talks 1 Dec · Epstein bill passed Senate 2 Dec · Nobel ceremony 10 Dec · Fed decision 9 Dec.",
+  notYet: "Not yet on 5 Dec morning: Gambia results (expected from 6 Dec) · Dallas tornadoes / Denver snow (forecast Sat night) · Fort Hood execution outcome (scheduled Sat).",
+  honest: "Most items are 4 Dec events first reported 5 Dec in Asian time zones; Gambia vote, Bitcoin slide, Cloudflare/MiniMax are genuinely 5 Dec.",
 };
 
-// Area-average downscale, separable horizontal then vertical pass.
-// Each output pixel is the exact box average of the source pixels it
-// covers, so the result depends only on the input pixels, never on
-// sampling phase or rounding order.
-function downscaleAreaAverage(src, srcW, srcH, dstW, dstH) {
-  const scaleX = srcW / dstW;
-  const scaleY = srcH / dstH;
-  const tmp = new Float32Array(dstW * srcH * 4);
-  for (let dx = 0; dx < dstW; dx++) {
-    const x0 = dx * scaleX;
-    const x1 = (dx + 1) * scaleX;
-    const xa = Math.floor(x0);
-    const xb = Math.ceil(x1);
-    for (let y = 0; y < srcH; y++) {
-      let r = 0, g = 0, b = 0, a = 0;
-      for (let x = xa; x < xb; x++) {
-        const w = Math.min(x + 1, x1) - Math.max(x, x0);
-        const o = (y * srcW + x) * 4;
-        r += src[o] * w; g += src[o + 1] * w;
-        b += src[o + 2] * w; a += src[o + 3] * w;
-      }
-      const o = (y * dstW + dx) * 4;
-      const inv = 1 / scaleX;
-      tmp[o] = r * inv; tmp[o + 1] = g * inv;
-      tmp[o + 2] = b * inv; tmp[o + 3] = a * inv;
+// --------------------------------------------------------------- measure
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const wCache = new Map();
+function measureStr(text, s) {
+  const k = `${s.family}|${s.size}|${s.weight}|${s.style}|${text}`;
+  if (wCache.has(k)) return wCache.get(k);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="3000" height="200"><text x="0" y="100" font-family="${s.family}" font-size="${s.size}" font-weight="${s.weight}" font-style="${s.style}">${esc(text)}</text></svg>`;
+  const bb = new Resvg(svg, { font: FONT_OPTS }).getBBox();
+  if (!bb) throw new Error(`measure failed: ${JSON.stringify(text)}`);
+  wCache.set(k, bb.width);
+  return bb.width;
+}
+// Greedy wrap on whole-line ink widths (+2px side-bearing correction).
+function wrapText(text, s, maxW) {
+  const words = text.split(" ");
+  const lines = [];
+  let cur = "";
+  const wOf = (ln) => measureStr(ln, s) + 2;
+  for (const w of words) {
+    const cand = cur ? `${cur} ${w}` : w;
+    if (cur && wOf(cand) > maxW) { lines.push(cur); cur = w; }
+    else cur = cand;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+// One-line fit: drop trailing words until it fits, then add an ellipsis.
+function oneLine(text, s, maxW) {
+  if (measureStr(text, s) + 2 <= maxW) return text;
+  const words = text.split(" ");
+  while (words.length > 1) {
+    words.pop();
+    const cand = `${words.join(" ")}…`;
+    if (measureStr(cand, s) + 2 <= maxW) return cand;
+  }
+  return "…";
+}
+
+// ---------------------------------------------------------------- scenes
+// 13 drawn scenes, one per picture story, on a 100x62 grid mapped into
+// the picture rect. Every primitive is gated: its pixel bbox must lie
+// inside the picture rect inset by 1px, else the build FAILS. Round
+// objects (sun/moon/planet/coin) are capped at radius 6 grid units —
+// small by construction, never filling the box, never touching a border.
+// The background fill is ungated (it IS the box); everything drawn on
+// top of it is gated. Each picture band also gets a clipPath backstop.
+const SCENE_REPORT = [];
+function sceneInner(key, x, y, w, h) {
+  // The 100x62 grid maps into the picture rect inset by 2px on every
+  // side, so even a full-width band keeps >= 2px clearance from the edge.
+  const u = (w - 4) / 100, v = (h - 4) / 62;
+  const X = (px) => x + 2 + px * u, Y = (py) => y + 2 + py * v;
+  const box = { x0: x + 1, y0: y + 1, x1: x + w - 1, y1: y + h - 1 };
+  let minMargin = Infinity, count = 0;
+  const gate = (bx0, by0, bx1, by1, what) => {
+    count++;
+    if (bx0 < box.x0 || by0 < box.y0 || bx1 > box.x1 || by1 > box.y1) {
+      throw new Error(`SCENE OVERFLOW box ${key}: ${what} bbox [${bx0.toFixed(1)},${by0.toFixed(1)} ${bx1.toFixed(1)},${by1.toFixed(1)}] leaves picture rect [${box.x0.toFixed(1)},${box.y0.toFixed(1)} ${box.x1.toFixed(1)},${box.y1.toFixed(1)}]`);
+    }
+    minMargin = Math.min(minMargin, bx0 - box.x0, by0 - box.y0, box.x1 - bx1, box.y1 - by1);
+  };
+  const f1 = (n) => n.toFixed(1);
+  const BG = (fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
+  const R = (rx, ry, rw, rh, fill, extra = "") => {
+    gate(X(rx), Y(ry), X(rx + rw), Y(ry + rh), `rect ${rx},${ry} ${rw}x${rh}`);
+    return `<rect x="${f1(X(rx))}" y="${f1(Y(ry))}" width="${f1(rw * u)}" height="${f1(rh * v)}" fill="${fill}" ${extra}/>`;
+  };
+  const C = (cx, cy, r, fill, extra = "") => {
+    if (r > 6.5) throw new Error(`SCENE ROUND-OBJECT box ${key}: circle r=${r} exceeds the 6.5-unit cap (draw sky objects SMALL)`);
+    const rr = r * u;
+    gate(X(cx) - rr, Y(cy) - rr, X(cx) + rr, Y(cy) + rr, `circle ${cx},${cy} r=${r}`);
+    return `<circle cx="${f1(X(cx))}" cy="${f1(Y(cy))}" r="${f1(rr)}" fill="${fill}" ${extra}/>`;
+  };
+  const P = (pts, fill, extra = "") => {
+    const xs = pts.map(([px]) => X(px)), ys = pts.map(([, py]) => Y(py));
+    gate(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), `polygon ${pts.length} pts`);
+    return `<polygon points="${pts.map(([px, py]) => `${f1(X(px))},${f1(Y(py))}`).join(" ")}" fill="${fill}" ${extra}/>`;
+  };
+  const L = (x1, y1, x2, y2, stroke, sw = 1) => {
+    const hw = (sw * u) / 2;
+    gate(Math.min(X(x1), X(x2)) - hw, Math.min(Y(y1), Y(y2)) - hw,
+      Math.max(X(x1), X(x2)) + hw, Math.max(Y(y1), Y(y2)) + hw, `line ${x1},${y1}-${x2},${y2}`);
+    return `<line x1="${f1(X(x1))}" y1="${f1(Y(y1))}" x2="${f1(X(x2))}" y2="${f1(Y(y2))}" stroke="${stroke}" stroke-width="${f1(sw * u)}"/>`;
+  };
+  const T = (tx, ty, size, fill, str, weight = "bold") => {
+    const px = size * u;
+    const s = { family: SANS, size: px, weight, style: "normal" };
+    const tw = measureStr(str, s);
+    gate(X(tx), Y(ty) - px * 0.85, X(tx) + tw, Y(ty) + px * 0.2, `text "${str}"`);
+    return `<text x="${f1(X(tx))}" y="${f1(Y(ty))}" font-family="${SANS}" font-size="${f1(px)}" font-weight="${weight}" fill="${fill}">${esc(str)}</text>`;
+  };
+  let inner = "";
+  switch (key) {
+    case "hormuz": // Strait at dusk: tanker, small jet, uncrewed rescue boat
+      inner = BG("#1d2f45")
+        + R(0, 0, 100, 26, "#2e4a66")
+        + P([[0, 30], [18, 24], [36, 30], [54, 24], [72, 30], [88, 24], [100, 30], [100, 62], [0, 62]], "#16324a")
+        + P([[0, 44], [20, 38], [40, 44], [60, 38], [80, 44], [100, 38], [100, 62], [0, 62]], "#0f2536")
+        + R(8, 36, 34, 7, "#0a1826") + R(12, 30, 6, 6, "#31445c") + R(22, 32, 4, 4, "#31445c")
+        + R(30, 32, 4, 4, "#31445c") + R(36, 30, 6, 6, "#c0392b")
+        + P([[58, 14], [70, 14], [66, 18], [60, 18]], "#c8d2dc")
+        + P([[64, 14], [68, 10], [70, 14]], "#c8d2dc")
+        + L(56, 20, 72, 20, "#e8eef4", 0.9)
+        + R(76, 46, 14, 4, "#8a94a6") + R(79, 42, 4, 4, "#5b6b7a")
+        + C(50, 50, 3, "#7fa8c9", `opacity="0.7"`) + C(50, 50, 4.5, "#7fa8c9", `opacity="0.35"`);
+      break;
+    case "bitcoin": // Night skyline, falling red chart, one SMALL gold coin
+      inner = BG("#141c2e")
+        + R(6, 26, 12, 24, "#2c3e5c") + R(22, 16, 12, 34, "#35486b") + R(38, 30, 10, 20, "#2c3e5c")
+        + R(25, 20, 3, 3, "#f5c542") + R(31, 20, 3, 3, "#f5c542") + R(25, 28, 3, 3, "#f5c542")
+        + L(52, 12, 62, 22, "#e25822", 2) + L(62, 22, 72, 18, "#e25822", 2) + L(72, 18, 84, 34, "#e25822", 2)
+        + P([[84, 34], [80, 34], [84, 28]], "#e25822")
+        + C(74, 42, 6, "#f5a623", `stroke="#b97f10" stroke-width="${f1(1 * u)}"`)
+        + T(71.5, 45.5, 7, "#7a4d00", "₿");
+      break;
+    case "wamena": // Highland valley: layered hills, small houses, smoke wisps
+      inner = BG("#dcebf5")
+        + P([[0, 40], [26, 16], [52, 40]], "#7a9a5b")
+        + P([[34, 40], [62, 8], [90, 40]], "#5b7a4a")
+        + P([[70, 40], [88, 20], [100, 40]], "#7a9a5b")
+        + R(0, 40, 100, 22, "#4a6b3a")
+        + R(12, 34, 10, 6, "#c8b18a") + P([[12, 34], [17, 29], [22, 34]], "#8a5a2b")
+        + R(30, 36, 9, 5, "#b98a3e") + P([[30, 36], [34.5, 31], [39, 36]], "#8a5a2b")
+        + R(64, 34, 10, 6, "#c8b18a") + P([[64, 34], [69, 29], [74, 34]], "#8a5a2b")
+        + P([[18, 28], [22, 22], [26, 26], [22, 28], [24, 22]], "#9aa3ab")
+        + P([[68, 28], [72, 22], [76, 26], [72, 28], [74, 22]], "#9aa3ab")
+        + R(44, 44, 12, 3, "#8a6f45");
+      break;
+    case "kyiv": // City at dusk, candles of mourning
+      inner = BG("#232a3d")
+        + R(8, 28, 12, 20, "#3d4a63") + R(24, 20, 12, 28, "#46587a") + R(42, 30, 10, 18, "#3d4a63")
+        + R(58, 24, 12, 24, "#46587a") + R(76, 30, 10, 18, "#3d4a63")
+        + R(27, 24, 3, 3, "#f5c542") + R(33, 24, 3, 3, "#f5c542") + R(61, 28, 3, 3, "#f5c542")
+        + R(0, 48, 100, 14, "#161c29")
+        + R(18, 40, 3, 8, "#e8e0c8") + C(19.5, 38, 1.6, "#e25822")
+        + R(30, 42, 3, 6, "#e8e0c8") + C(31.5, 40, 1.6, "#e25822")
+        + R(44, 40, 3, 8, "#e8e0c8") + C(45.5, 38, 1.6, "#e25822")
+        + R(58, 42, 3, 6, "#e8e0c8") + C(59.5, 40, 1.6, "#e25822")
+        + R(72, 40, 3, 8, "#e8e0c8") + C(73.5, 38, 1.6, "#e25822");
+      break;
+    case "banjul": // Ballot drum, marbles, small flag
+      inner = BG("#f3e9d2")
+        + R(0, 46, 100, 16, "#7a9a5b")
+        + R(30, 28, 40, 18, "#8b5a2b") + R(28, 24, 44, 4, "#6b4423")
+        + R(46, 30, 8, 6, "#f5efe8")
+        + C(50, 16, 2.5, "#2e7d32") + C(56, 12, 2.5, "#c0392b") + C(44, 12, 2.5, "#1565c0")
+        + C(62, 18, 2.5, "#e8a33d") + C(38, 18, 2.5, "#6a1b9a")
+        + L(82, 14, 82, 34, "#333", 1) + P([[82, 14], [94, 17], [82, 20]], "#2e7d32")
+        + P([[82, 20], [94, 23], [82, 26]], "#c0392b")
+        + R(8, 40, 12, 6, "#b98a3e") + R(80, 40, 12, 6, "#b98a3e");
+      break;
+    case "london": // Palace facade, small crown, "10 RULES" tablet
+      inner = BG("#e8e0d0")
+        + R(10, 30, 80, 18, "#c8b18a") + R(8, 26, 84, 4, "#a68d5f")
+        + C(50, 22, 6, "#b98a3e") + R(49, 14, 2, 4, "#b98a3e")
+        + P([[44, 12], [47, 8], [50, 11], [53, 8], [56, 12], [53, 14], [47, 14]], "#c9a227")
+        + R(18, 34, 4, 14, "#8a6f45") + R(30, 34, 4, 14, "#8a6f45") + R(42, 34, 4, 14, "#8a6f45")
+        + R(54, 34, 4, 14, "#8a6f45") + R(66, 34, 4, 14, "#8a6f45") + R(78, 34, 4, 14, "#8a6f45")
+        + R(62, 52, 26, 7, "#fff", `stroke="#999" stroke-width="${f1(0.6 * u)}"`)
+        + T(64, 57.5, 5, "#15233e", "10 RULES");
+      break;
+    case "sarov": // Industrial site, small flame, warning triangle
+      inner = BG("#dfe5ec")
+        + R(8, 26, 44, 22, "#8a94a6") + R(12, 18, 6, 8, "#6b7a8a") + R(24, 14, 6, 12, "#6b7a8a")
+        + R(12, 32, 8, 6, "#f5c542") + R(26, 32, 8, 6, "#7fb3d5") + R(40, 32, 8, 6, "#f5c542")
+        + P([[60, 34], [68, 20], [76, 34]], "#e25822") + P([[64, 30], [68, 24], [72, 30]], "#f5a623")
+        + P([[64, 26], [68, 18], [72, 26], [68, 26]], "#9aa3ab")
+        + P([[84, 46], [90, 34], [96, 46]], "#e8a33d")
+        + T(88.2, 44, 6, "#111", "!")
+        + R(0, 48, 100, 14, "#5b6b7a");
+      break;
+    case "mumbai": // Central bank colonnade + green 6% figure
+      inner = BG("#f3e9d2")
+        + R(6, 30, 34, 18, "#c8b18a") + R(4, 26, 38, 4, "#a68d5f")
+        + C(23, 22, 5, "#b98a3e")
+        + R(10, 34, 3, 14, "#8a6f45") + R(18, 34, 3, 14, "#8a6f45") + R(26, 34, 3, 14, "#8a6f45")
+        + R(34, 34, 3, 14, "#8a6f45")
+        + R(0, 48, 100, 14, "#7a9a5b")
+        + T(50, 34, 16, "#2e7d32", "6%")
+        + P([[82, 34], [88, 22], [94, 34]], "#2e7d32")
+        + T(48, 46, 6, "#2e7d32", "REPO RATE UP");
+      break;
+    case "jobs": // Capitol dome + jobs bars, last bar down
+      inner = BG("#dcebf5")
+        + R(8, 34, 30, 14, "#c8b18a") + C(23, 30, 6, "#e8e0d0")
+        + R(22, 22, 2, 4, "#e8e0d0")
+        + R(12, 38, 3, 10, "#8a6f45") + R(20, 38, 3, 10, "#8a6f45") + R(28, 38, 3, 10, "#8a6f45")
+        + R(0, 48, 100, 14, "#5b7a4a")
+        + R(48, 30, 8, 18, "#1565c0") + R(60, 26, 8, 22, "#1565c0") + R(72, 34, 8, 14, "#c0392b")
+        + R(84, 38, 8, 10, "#c0392b")
+        + T(70, 24, 6, "#c0392b", "-6K");
+      break;
+    case "submarine": // Grey hull under a dark sea, periscope up
+      inner = BG("#16324a")
+        + P([[0, 26], [20, 20], [40, 26], [60, 20], [80, 26], [100, 20], [100, 62], [0, 62]], "#0f2536")
+        + R(18, 34, 62, 8, "#3d4a63")
+        + P([[18, 34], [26, 30], [34, 34]], "#3d4a63") + P([[66, 34], [74, 30], [80, 34]], "#3d4a63")
+        + R(46, 26, 10, 8, "#46587a") + L(51, 26, 51, 20, "#8a94a6", 1.2)
+        + C(52, 38, 1.4, "#f5c542") + C(62, 38, 1.4, "#f5c542") + C(72, 38, 1.4, "#f5c542")
+        + L(10, 48, 22, 48, "#7fa8c9", 1) + L(78, 52, 92, 52, "#7fa8c9", 1);
+      break;
+    case "havana": // Two small planes, leaflets drifting down
+      inner = BG("#f7e8c8")
+        + P([[14, 16], [28, 16], [24, 20], [17, 20]], "#fff")
+        + P([[20, 16], [23, 11], [25, 16]], "#fff")
+        + P([[62, 22], [76, 22], [72, 26], [65, 26]], "#dfe5ec")
+        + P([[68, 22], [71, 17], [73, 22]], "#dfe5ec")
+        + R(30, 30, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
+        + R(44, 36, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
+        + R(58, 32, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
+        + R(70, 40, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
+        + R(24, 44, 4, 3, "#fff", `stroke="#999" stroke-width="${f1(0.5 * u)}"`)
+        + R(0, 50, 100, 12, "#c8a06a")
+        + R(10, 44, 12, 6, "#d9b380") + R(76, 44, 12, 6, "#d9b380");
+      break;
+    case "aden": // Desert, tents, aid boxes, one SMALL sun
+      inner = BG("#f2d8a0")
+        + C(13, 18, 4, "#e07b39")
+        + P([[0, 40], [26, 30], [52, 40], [78, 30], [100, 40], [100, 62], [0, 62]], "#e8c98a")
+        + P([[6, 46], [18, 32], [30, 46]], "#e8e0c8") + R(14, 46, 8, 4, "#8a7a5a")
+        + P([[36, 46], [50, 30], [64, 46]], "#d9cf9f") + R(46, 46, 8, 4, "#8a7a5a")
+        + P([[68, 46], [80, 34], [92, 46]], "#e8e0c8") + R(76, 46, 8, 4, "#8a7a5a")
+        + R(0, 50, 100, 12, "#c8a06a")
+        + R(56, 52, 10, 6, "#fff", `stroke="#999" stroke-width="${f1(0.6 * u)}"`)
+        + R(58, 54, 6, 1.5, "#c0392b");
+      break;
+    case "chess": // Board, two pieces, score line
+      inner = BG("#1f2a3a")
+        + R(6, 8, 40, 40, "#e8e0d0")
+        + R(11, 8, 5, 5, "#8a6f45") + R(21, 8, 5, 5, "#8a6f45") + R(31, 8, 5, 5, "#8a6f45") + R(41, 8, 5, 5, "#8a6f45")
+        + R(6, 13, 5, 5, "#8a6f45") + R(16, 13, 5, 5, "#8a6f45") + R(26, 13, 5, 5, "#8a6f45") + R(36, 13, 5, 5, "#8a6f45")
+        + R(11, 18, 5, 5, "#8a6f45") + R(21, 18, 5, 5, "#8a6f45") + R(31, 18, 5, 5, "#8a6f45") + R(41, 18, 5, 5, "#8a6f45")
+        + R(6, 23, 5, 5, "#8a6f45") + R(16, 23, 5, 5, "#8a6f45") + R(26, 23, 5, 5, "#8a6f45") + R(36, 23, 5, 5, "#8a6f45")
+        + R(11, 28, 5, 5, "#8a6f45") + R(21, 28, 5, 5, "#8a6f45") + R(31, 28, 5, 5, "#8a6f45") + R(41, 28, 5, 5, "#8a6f45")
+        + R(6, 33, 5, 5, "#8a6f45") + R(16, 33, 5, 5, "#8a6f45") + R(26, 33, 5, 5, "#8a6f45") + R(36, 33, 5, 5, "#8a6f45")
+        + R(11, 38, 5, 5, "#8a6f45") + R(21, 38, 5, 5, "#8a6f45") + R(31, 38, 5, 5, "#8a6f45") + R(41, 38, 5, 5, "#8a6f45")
+        + R(6, 43, 5, 5, "#8a6f45") + R(16, 43, 5, 5, "#8a6f45") + R(26, 43, 5, 5, "#8a6f45") + R(36, 43, 5, 5, "#8a6f45")
+        + R(56, 22, 6, 14, "#e8e0d0") + C(59, 20, 3, "#e8e0d0") + R(58, 16, 2, 3, "#e8e0d0")
+        + R(70, 26, 6, 10, "#c9a227") + C(73, 24, 3, "#c9a227")
+        + T(56, 52, 7, "#f5efe8", "5.5 – 3.5");
+      break;
+    default:
+      inner = BG("#cccccc");
+  }
+  SCENE_REPORT.push({ key, objects: count, minMargin: minMargin === Infinity ? null : +minMargin.toFixed(1) });
+  return inner;
+}
+
+
+// ------------------------------------------------------------------- map
+// Coarse continent outlines, hand-drawn for this edition on a plain
+// equirectangular grid (lon/lat). Deliberately simplified — a stylised
+// locator map, not a survey chart. Pins are verified against these
+// polygons (point-in-polygon) so no pin sits in the sea: the check below
+// throws if any pin dot is off land. The outlines include explicit
+// bulges for the coastlines the pins need: Korea (Seoul), the south
+// Arabian coast (Aden), the Hormuz shore (Bandar Abbas), plus separate
+// small polygons for the UK, Japan, Cuba and New Guinea.
+const LAND = [
+  // North America
+  [[-168,66],[-140,70],[-125,72],[-110,73],[-95,80],[-85,80],[-75,72],[-60,60],[-55,47],[-60,45],[-70,42],[-75,35],[-80,32],[-81,26],[-84,30],[-90,29],[-97,26],[-97,16],[-92,15],[-86,12],[-83,9],[-79,9],[-85,11],[-90,14],[-95,16],[-105,20],[-110,23],[-114,28],[-120,34],[-125,40],[-124,48],[-130,55],[-140,60],[-155,58],[-165,60]],
+  // South America
+  [[-79,9],[-77,4],[-80,-3],[-81,-6],[-77,-12],[-72,-18],[-70,-23],[-70,-30],[-72,-37],[-73,-44],[-70,-52],[-66,-55],[-60,-52],[-58,-45],[-57,-38],[-50,-33],[-41,-23],[-35,-9],[-35,-6],[-43,-3],[-50,0],[-55,4],[-60,8],[-68,11],[-72,12],[-77,10]],
+  // Central America bridge (fills the wedge between the two above)
+  [[-90,14],[-85,11],[-83,9],[-79,9],[-77,6],[-79,4],[-82,6],[-86,10],[-88,13]],
+  // Cuba
+  [[-85,22.8],[-82.5,23.3],[-80,23],[-77,21.5],[-74,20.3],[-75,20.8],[-78,21.8],[-81,22.8],[-84,22.5]],
+  // Africa
+  [[-17,15],[-17,21],[-10,31],[-5,35],[0,36],[10,37],[11,34],[20,32],[30,31],[32,31],[34,28],[35,28],[38,22],[40,15],[43,12],[48,11],[51,10],[46,5],[42,0],[40,-5],[40,-12],[36,-18],[33,-26],[28,-33],[20,-35],[17,-32],[15,-27],[12,-18],[9,-1],[9,4],[4,6],[-8,5],[-13,8],[-17,12]],
+  // Eurasia (with Korea bulge, Aden bulge, Hormuz shore)
+  [[-9,37],[-9,43],[-2,44],[-1,46],[-4,48],[0,50],[3,53],[7,54],[8,57],[10,59],[18,56],[21,59],[24,59],[28,60],[30,62],[32,66],[40,68],[55,68],[68,73],[80,73],[95,76],[110,74],[125,73],[140,72],[155,70],[162,66],[170,66],[178,65],[178,62],[170,60],[162,58],[158,52],[142,50],[140,45],[135,43],[130,42],[129,38],[127,36],[126,35],[122,38],[120,32],[121,28],[118,25],[110,20],[108,18],[106,10],[103,8],[100,7],[98,10],[97,15],[94,17],[92,21],[89,22],[87,21],[84,19],[80,15],[80,10],[77,8],[75,12],[73,18],[70,21],[68,23],[66,25],[62,25],[58,26],[57,27],[54,26],[52,27],[50,29],[52,26],[55,25],[57,25],[59,23],[58,20],[55,17],[52,15],[48,14],[45,12.5],[43,13.5],[42,15],[40,18],[39,21],[38,24],[37,27],[36,29],[35,31],[34,31],[33,31],[30,31],[28,31],[25,32],[23,33],[22,36],[21,39],[19,42],[18,44],[15,44],[12,44],[10,44],[8,44],[6,43],[3,43],[0,40],[-1,38],[-2,37],[-6,36]],
+  // United Kingdom
+  [[-5,50],[-3,53],[-5,56],[-3,58],[-1,57],[0,53],[1,51],[-2,50]],
+  // Japan
+  [[130,31],[133,34],[137,35],[140,38],[141,41],[143,43],[145,44],[142,42],[140,39],[137,37],[133,35],[131,33]],
+  // New Guinea
+  [[131,-1],[136,-2],[141,-3],[146,-6],[150,-8],[147,-9],[142,-8],[138,-8],[134,-4],[131,-2]],
+  // Australia
+  [[113,-22],[114,-30],[115,-35],[120,-34],[129,-32],[135,-35],[140,-38],[145,-38],[150,-37],[153,-32],[153,-27],[150,-22],[146,-19],[142,-15],[142,-11],[137,-12],[135,-15],[132,-12],[130,-13],[126,-14],[122,-17],[118,-20]],
+];
+function pointInPoly(lon, lat, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+const onLand = (lon, lat) => LAND.some((p) => pointInPoly(lon, lat, p));
+
+// Map frame (pixels): equirectangular lon -170..190, lat 78..-58.
+const MAP = { x: 16, y: 710, w: 624, h: 112 };
+const projX = (lon) => MAP.x + ((lon + 170) / 360) * MAP.w;
+const projY = (lat) => MAP.y + ((78 - lat) / 136) * MAP.h;
+const unprojLon = (px) => ((px - MAP.x) / MAP.w) * 360 - 170;
+const unprojLat = (py) => 78 - ((py - MAP.y) / MAP.h) * 136;
+const inBounds = (x, y) => x >= MAP.x + 6 && x <= MAP.x + MAP.w - 6
+  && y >= MAP.y + 6 && y <= MAP.y + MAP.h - 6;
+
+// Badge-area gate: a badge is a 15px disc, so test the whole disc —
+// centre + 8 rim points — against land, not just the centre point.
+const BADGE_R = 7.5;
+function badgeOnLand(x, y) {
+  if (!onLand(unprojLon(x), unprojLat(y))) return false;
+  for (let k = 0; k < 8; k++) {
+    const a = (k * Math.PI) / 4;
+    if (!onLand(unprojLon(x + BADGE_R * Math.cos(a)), unprojLat(y + BADGE_R * Math.sin(a)))) return false;
+  }
+  return true;
+}
+// Candidate badge spots around a dot, best-first: short leader first, with
+// a penalty for drifting far in latitude — a badge parked on another
+// continent is worse than a longer leader line.
+function badgeCandidates(s) {
+  const dx = projX(s.lon), dy = projY(s.lat);
+  const list = [];
+  for (let r = 0; r <= 48; r += 2) {
+    const angs = r === 0 ? [0] : Array.from({ length: 16 }, (_, k) => (k * Math.PI) / 8);
+    for (const a of angs) {
+      const x = dx + r * Math.cos(a), y = dy + r * Math.sin(a);
+      if (!inBounds(x, y) || !badgeOnLand(x, y)) continue;
+      const dlat = Math.abs(unprojLat(y) - s.lat);
+      list.push({ x, y, score: r + 4 * Math.max(0, dlat - 12) });
     }
   }
-  const out = Buffer.alloc(dstW * dstH * 4);
-  for (let dy = 0; dy < dstH; dy++) {
-    const y0 = dy * scaleY;
-    const y1 = (dy + 1) * scaleY;
-    const ya = Math.floor(y0);
-    const yb = Math.ceil(y1);
-    for (let dx = 0; dx < dstW; dx++) {
-      let r = 0, g = 0, b = 0, a = 0;
-      for (let y = ya; y < yb; y++) {
-        const w = Math.min(y + 1, y1) - Math.max(y, y0);
-        const o = (y * dstW + dx) * 4;
-        r += tmp[o] * w; g += tmp[o + 1] * w;
-        b += tmp[o + 2] * w; a += tmp[o + 3] * w;
-      }
-      const o = (dy * dstW + dx) * 4;
-      const inv = 1 / scaleY;
-      const clamp = (v) => Math.max(0, Math.min(255, Math.round(v * inv)));
-      out[o] = clamp(r); out[o + 1] = clamp(g);
-      out[o + 2] = clamp(b); out[o + 3] = clamp(a);
-    }
+  list.sort((p, q) => p.score - q.score || p.x - q.x || p.y - q.y);
+  return list;
+}
+function perms(arr) {
+  if (arr.length <= 1) return [arr];
+  const out = [];
+  for (let i = 0; i < arr.length; i++) {
+    const rest = [...arr.slice(0, i), ...arr.slice(i + 1)];
+    for (const p of perms(rest)) out.push([arr[i], ...p]);
   }
   return out;
 }
 
-// Minimal deterministic PNG writer: 8-bit RGBA, filter 0 per row,
-// single IDAT, zlib level 9.
-const CRC = (() => {
-  const table = new Int32Array(256);
-  for (let n = 0; n < 256; n++) {
-    let c = n;
-    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-    table[n] = c;
-  }
-  return table;
-})();
-function crc32(buf) {
-  let c = 0xffffffff;
-  for (let i = 0; i < buf.length; i++) c = CRC[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
-  return (c ^ 0xffffffff) >>> 0;
-}
-function pngChunk(type, data) {
-  const out = Buffer.alloc(12 + data.length);
-  out.writeUInt32BE(data.length, 0);
-  out.write(type, 4, "latin1");
-  data.copy(out, 8);
-  out.writeUInt32BE(crc32(out.subarray(4, 8 + data.length)), 8 + data.length);
-  return out;
-}
-function encodePngRgba(width, height, rgba) {
-  const raw = Buffer.alloc(height * (1 + width * 4));
-  for (let y = 0; y < height; y++) {
-    raw[y * (1 + width * 4)] = 0; // filter: None
-    Buffer.from(rgba.buffer, rgba.byteOffset + y * width * 4, width * 4)
-      .copy(raw, y * (1 + width * 4) + 1);
-  }
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(width, 0);
-  ihdr.writeUInt32BE(height, 4);
-  ihdr[8] = 8; // bit depth
-  ihdr[9] = 6; // color type RGBA
-  ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0; // compression, filter, interlace
-  return Buffer.concat([
-    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-    pngChunk("IHDR", ihdr),
-    pngChunk("IDAT", deflateSync(raw, { level: 9 })),
-    pngChunk("IEND", Buffer.alloc(0)),
-  ]);
-}
-
-function main() {
-  const svg = readFileSync(SVG_PATH, "utf8");
-  // Sanity: the layout must carry the 35 story slots (3 heroes + 10
-  // cards + 22 briefs) and the 6 KPI slots, all filled with real 5 Dec
-  // news in the Fase 2 session — no scaffold placeholder may survive.
-  const heroes = (svg.match(/id="hero-\d+"/g) || []).length;
-  const cards = (svg.match(/id="card-\d+"/g) || []).length;
-  const briefs = (svg.match(/id="brief-\d+"/g) || []).length;
-  const kpis = (svg.match(/id="kpi-\d+"/g) || []).length;
-  if (heroes !== 3 || cards !== 10 || briefs !== 22 || kpis !== 6) {
-    throw new Error(
-      `layout slots wrong: heroes ${heroes}/3, cards ${cards}/10, ` +
-      `briefs ${briefs}/22, KPI ${kpis}/6`,
-    );
-  }
-  for (const marker of ["PLACEHOLDER", "FASE 2", "art-slot"]) {
-    if (svg.includes(marker)) {
-      throw new Error(`layout still contains scaffold marker "${marker}"`);
+// Numbered badges: the dot sits on the exact city; the badge is nudged
+// (relaxation) so no two badges are closer than 20px, and its whole 15px
+// disc must stay on land (badgeOnLand rim test) and inside the map frame.
+// Deterministic: simultaneous updates with damping plus a weak spring
+// back to the dot, so the cluster settles instead of oscillating.
+function layoutPins(pics) {
+  const badges = pics.map((s) => ({ n: s.n, x: projX(s.lon), y: projY(s.lat),
+    dx: projX(s.lon), dy: projY(s.lat) }));
+  const MIN = 20;
+  for (let iter = 0; iter < 2000; iter++) {
+    let worst = Infinity;
+    const fx = new Array(badges.length).fill(0);
+    const fy = new Array(badges.length).fill(0);
+    for (let i = 0; i < badges.length; i++) {
+      for (let j = i + 1; j < badges.length; j++) {
+        const a = badges[i], b = badges[j];
+        const ddx = b.x - a.x, ddy = b.y - a.y;
+        const d = Math.hypot(ddx, ddy);
+        worst = Math.min(worst, d);
+        if (d >= MIN || d === 0) continue;
+        const push = ((MIN - d) / 2) * 0.7;
+        const ux = ddx / d, uy = ddy / d;
+        fx[i] -= ux * push; fy[i] -= uy * push;
+        fx[j] += ux * push; fy[j] += uy * push;
+      }
+    }
+    if (worst >= MIN) break;
+    for (let i = 0; i < badges.length; i++) {
+      const b = badges[i];
+      const nx = b.x + fx[i] + (b.dx - b.x) * 0.005;
+      const ny = b.y + fy[i] + (b.dy - b.y) * 0.005;
+      if (inBounds(nx, ny) && onLand(unprojLon(nx), unprojLat(ny))) { b.x = nx; b.y = ny; }
     }
   }
-  // Every picture story must have its illustration on disk; a missing
-  // file would render as an empty rect instead of failing loudly.
-  const images = [...svg.matchAll(/<image[^>]*href="([^"]+)"[^>]*>/g)].map((m) => m[1]);
-  if (images.length !== 13) {
-    throw new Error(`expected 13 illustration <image> tags, found ${images.length}`);
+  // Nudge pass: any badge whose disc is not fully on land is re-placed
+  // jointly with its cluster (dots < 25px apart). Every order of the
+  // cluster is tried; the placement with the lowest total score wins.
+  // Throws if no placement exists.
+  const byN = new Map(badges.map((b) => [b.n, b]));
+  const dotOf = new Map(pics.map((s) => [s.n, s]));
+  const failing = badges.filter((b) => !badgeOnLand(b.x, b.y)).map((b) => b.n);
+  const adj = new Map(pics.map((s) => [s.n, []]));
+  for (let i = 0; i < pics.length; i++) for (let j = i + 1; j < pics.length; j++) {
+    const a = pics[i], b = pics[j];
+    if (Math.hypot(projX(a.lon) - projX(b.lon), projY(a.lat) - projY(b.lat)) < 25) {
+      adj.get(a.n).push(b.n); adj.get(b.n).push(a.n);
+    }
   }
-  for (const href of images) {
-    const p = join(REPO_ROOT, href);
-    if (!existsSync(p)) throw new Error(`missing illustration file: ${href}`);
+  const seen = new Set();
+  for (const n of failing) {
+    if (seen.has(n)) continue;
+    const cluster = []; const q = [n]; seen.add(n);
+    while (q.length) {
+      const c = q.pop(); cluster.push(c);
+      for (const m of adj.get(c)) if (!seen.has(m)) { seen.add(m); q.push(m); }
+    }
+    const cands = new Map(cluster.map((m) => [m, badgeCandidates(dotOf.get(m))]));
+    const fixed = badges.filter((b) => !cluster.includes(b.n));
+    const orders = cluster.length <= 5 ? perms(cluster) : [cluster];
+    let best = null, bestScore = Infinity;
+    for (const order of orders) {
+      const placed = new Map();
+      let score = 0, ok = true;
+      for (const m of order) {
+        const pick = cands.get(m).find((c) =>
+          fixed.every((b) => Math.hypot(b.x - c.x, b.y - c.y) >= 18) &&
+          [...placed.values()].every((p) => Math.hypot(p.x - c.x, p.y - c.y) >= 18));
+        if (!pick) { ok = false; break; }
+        placed.set(m, pick); score += pick.score;
+      }
+      if (ok && score < bestScore) { bestScore = score; best = placed; }
+    }
+    if (!best) throw new Error(`badges ${cluster.join(",")} cannot all be placed fully on land`);
+    for (const [m, p] of best) { byN.get(m).x = p.x; byN.get(m).y = p.y; }
   }
-  console.log(`layout SVG: ${svg.length} bytes, slots 3 heroes + 10 cards + 22 briefs + 6 KPI, 13 illustrations on disk`);
-
-  const rendered = new Resvg(svg, RESVG_OPTS).render();
-  let pixels;
-  if (rendered.width === RENDER_W && rendered.height === RENDER_W) {
-    pixels = downscaleAreaAverage(rendered.pixels, RENDER_W, RENDER_W, FINAL_W, FINAL_H);
-    console.log(`rendered at ${RENDER_W}x${RENDER_W}, area-averaged down to ${FINAL_W}x${FINAL_H}`);
-  } else if (rendered.width === FINAL_W && rendered.height === FINAL_H) {
-    // resourcesDir quirk (see above): native 1024 render.
-    pixels = Buffer.from(rendered.pixels);
-    console.log(`rendered natively at ${FINAL_W}x${FINAL_H} (resourcesDir quirk)`);
-  } else {
-    throw new Error(`render is ${rendered.width}x${rendered.height}, expected ${RENDER_W}x${RENDER_W} or ${FINAL_W}x${FINAL_H}`);
-  }
-  const png = encodePngRgba(FINAL_W, FINAL_H, pixels);
-  if (png.length > MAX_BYTES) {
-    throw new Error(`entry.png ${png.length} bytes exceeds the 1 MiB cap (${MAX_BYTES})`);
-  }
-  mkdirSync(REPO_ROOT, { recursive: true });
-  writeFileSync(OUT_PATH, png);
-  const sha = createHash("sha256").update(png).digest("hex");
-  console.log(`entry.png: ${png.length} bytes, ${FINAL_W}x${FINAL_H}, sha256 ${sha}`);
+  return badges;
 }
-main();
+
+
+
+// ---------------------------------------------------------------- layout
+// Modern palette (recorded for the build report):
+//   page cream #f5efe8 · navy #15233e · gold #d9a441 · card white #ffffff
+//   card border #ddd5c7 · editorial red #c0392b · ink #1a1a1a · body #333
+//   muted #5a5a5a · source grey #777 · WHY bg #fdf3e3 / text #5a4632
+//   pills: CONFIRMED #2e7d32 · REPORTED #607d8b · CLAIM #e65100
+//   map ground #dbeaf3 · land #e8dcc8 · land stroke #b09a7a · pin #c0392b
+// Band geometry (1024 tall): masthead 0-92 · KPI 94-142 · heroes 146-394
+// · middle 398-558 · bottom 562-690 · map 694-826 · briefs 830-972 ·
+// footer 976-1024.
+const PAPER = "#f5efe8", INK = "#1a1a1a", RED = "#c0392b", NAVY = "#15233e";
+const GOLD = "#d9a441", CARD = "#ffffff", CARDB = "#ddd5c7";
+const BODY = "#333333", MUTED = "#5a5a5a", SRC = "#777777";
+const WHYBG = "#fdf3e3", WHYTX = "#5a4632";
+const PILL = { C: "#2e7d32", R: "#607d8b", L: "#e65100" };
+const TIER_WORD = { C: "CONFIRMED", R: "REPORTED", L: "CLAIM" };
+const W = 1024, H = 1024, MX = 16, CW = 992;
+const S = {
+  mastKick: { family: SANS, size: 12, weight: "bold", style: "normal" },
+  mastDate: { family: SERIF, size: 48, weight: "bold", style: "normal" },
+  mastSub: { family: SANS, size: 13, weight: "normal", style: "normal" },
+  mastMeta: { family: SANS, size: 11, weight: "bold", style: "normal" },
+  kpiHead: { family: SANS, size: 10.5, weight: "bold", style: "normal" },
+  kpiV: { family: SANS, size: 24, weight: "bold", style: "normal" },
+  kpiL: { family: SANS, size: 9, weight: "normal", style: "normal" },
+  kickH: { family: SANS, size: 11, weight: "bold", style: "normal" },
+  kickM: { family: SANS, size: 9.5, weight: "bold", style: "normal" },
+  kickB: { family: SANS, size: 9, weight: "bold", style: "normal" },
+  heroH: { family: SERIF, size: 24, weight: "bold", style: "normal" },
+  midH: { family: SERIF, size: 17, weight: "bold", style: "normal" },
+  botH: { family: SERIF, size: 15.5, weight: "bold", style: "normal" },
+  heroB: { family: SANS, size: 12, weight: "normal", style: "normal" },
+  midB: { family: SANS, size: 10.5, weight: "normal", style: "normal" },
+  botB: { family: SANS, size: 10, weight: "normal", style: "normal" },
+  why: { family: SANS, size: 10, weight: "normal", style: "normal" },
+  whyLab: { family: SANS, size: 10, weight: "bold", style: "normal" },
+  srcH: { family: ITAL, size: 9, weight: "normal", style: "italic" },
+  srcM: { family: ITAL, size: 8, weight: "normal", style: "italic" },
+  pill: { family: SANS, size: 8.5, weight: "bold", style: "normal" },
+  mapH: { family: SANS, size: 11, weight: "bold", style: "normal" },
+  tall: { family: SANS, size: 10, weight: "normal", style: "normal" },
+  brief: { family: SANS, size: 9.5, weight: "normal", style: "normal" },
+  briefB: { family: SANS, size: 9.5, weight: "bold", style: "normal" },
+  foot: { family: SANS, size: 9.5, weight: "normal", style: "normal" },
+  footB: { family: SANS, size: 9.5, weight: "bold", style: "normal" },
+  pin: { family: SANS, size: 10, weight: "bold", style: "normal" },
+};
+function text(x, y, str, s, fill = INK, anchor = "start", extra = "") {
+  return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${s.family}" font-size="${s.size}" font-weight="${s.weight}" font-style="${s.style}" fill="${fill}" text-anchor="${anchor}" ${extra}>${esc(str)}</text>`;
+}
+function hline(x1, x2, y, color = INK, sw = 1) {
+  return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${color}" stroke-width="${sw}"/>`;
+}
+function vline(x, y1, y2, color = INK, sw = 1) {
+  return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${color}" stroke-width="${sw}"/>`;
+}
+function pill(xRight, yBase, word, tier) {
+  const w = measureStr(word, S.pill) + 10;
+  const x = xRight - w, y = yBase - 10;
+  return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="13" rx="6.5" fill="${PILL[tier]}"/>`
+    + text(x + w / 2, yBase, word, S.pill, "#ffffff", "middle");
+}
+
+function buildPage() {
+  const pics = STORIES.filter((s) => s.kind !== "brief");
+  const briefs = STORIES.filter((s) => s.kind === "brief");
+  const regions = {};
+  for (const s of STORIES) regions[s.region] = (regions[s.region] || 0) + 1;
+  const fields = [...new Set(STORIES.map((s) => s.field.toLowerCase()))];
+  const tierTally = {};
+  for (const s of STORIES) if (s.tier) tierTally[s.tier] = (tierTally[s.tier] || 0) + 1;
+  const crops = [];
+  const srcTrunc = [];
+
+  const out = [];
+  out.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="${PAPER}"/>`);
+  // ---- masthead (navy, 0-92): gold kicker, one giant serif date
+  out.push(`<rect x="0" y="0" width="${W}" height="92" fill="${NAVY}"/>`);
+  out.push(text(MX, 22, "THE WORLD IN ONE DAY", S.mastKick, GOLD, "start", `letter-spacing="2"`));
+  out.push(text(MX + CW, 22, "35 STORIES · 6 REGIONS · TIMES UTC", S.mastMeta, "#ffffff", "end"));
+  out.push(text(MX, 62, "Saturday 5 December 2026", S.mastDate, "#ffffff"));
+  out.push(text(MX, 84, "Hormuz jet down · Bitcoin below $45,000 · Papua toll 64 · Gambia votes — each dated 5 Dec", S.mastSub, "#e8e4dc"));
+  // ---- numbers strip (94-142): label cell + 6 stats
+  const kpiY = 94;
+  out.push(text(MX, kpiY + 20, "SATURDAY", S.kpiHead, RED));
+  out.push(text(MX, kpiY + 34, "IN NUMBERS", S.kpiHead, RED));
+  const cellX0 = 146, cellW = (MX + CW - cellX0) / 6;
+  for (let i = 0; i < 6; i++) {
+    const cx = cellX0 + i * cellW;
+    out.push(text(cx + 8, kpiY + 26, KPI[i].v, S.kpiV, KPI[i].red ? RED : NAVY));
+    const ll = wrapText(KPI[i].l, S.kpiL, cellW - 10);
+    if (ll.length > 1) throw new Error(`KPI ${i} label wraps to ${ll.length} lines`);
+    out.push(text(cx + 8, kpiY + 42, ll[0], S.kpiL, MUTED));
+    if (i) out.push(vline(cx, kpiY + 6, kpiY + 42, "#d8d2c8", 0.8));
+  }
+  out.push(hline(MX, MX + CW, kpiY + 48, CARDB, 0.8));
+  // ---- picture cards: identical anatomy x13
+  // picture (clipPath) -> red disc -> red kicker -> serif headline (<=2)
+  // -> body (heroes <=2, middle <=3, bottom <=2) -> WHY IT MATTERS
+  // (heroes, <=2 lines) -> source + status pill
+  const drawCard = (s, x, y, w, h, picH, discR, kickS, headS, bodyS, srcS, hero, bodyMax) => {
+    out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${CARD}" stroke="${CARDB}" stroke-width="0.8"/>`);
+    out.push(`<clipPath id="cp${s.n}"><rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${picH}"/></clipPath>`);
+    out.push(`<g clip-path="url(#cp${s.n})">${sceneInner(s.scene, x + 1, y + 1, w - 2, picH)}</g>`);
+    crops.push({ n: s.n, scene: s.scene, x: x + 1, y: y + 1, w: w - 2, h: picH });
+    out.push(`<circle cx="${x + discR + 6}" cy="${y + discR + 6}" r="${discR}" fill="${RED}" stroke="#fff" stroke-width="1.2"/>`);
+    out.push(text(x + discR + 6, y + discR + 6 + (discR > 9 ? 4 : 3.5), String(s.n), S.pin, "#ffffff", "middle"));
+    const pad = hero ? 8 : 6;
+    const kickY = y + picH + (hero ? 16 : 13);
+    out.push(text(x + pad, kickY, `${s.n}. ${s.place} · ${s.field}`, kickS, RED));
+    const hl = wrapText(s.head, headS, w - pad * 2);
+    if (hl.length > 2) throw new Error(`card ${s.n} headline wraps to ${hl.length} lines: "${s.head}"`);
+    const lhH = headS.size + 2;
+    const headY0 = kickY + lhH;
+    hl.forEach((ln, k) => out.push(text(x + pad, headY0 + k * lhH, ln, headS)));
+    const bl = wrapText(s.body, bodyS, w - pad * 2);
+    if (bl.length > bodyMax) throw new Error(`card ${s.n} body wraps to ${bl.length} lines (max ${bodyMax})`);
+    const lhB = bodyS.size + 2.5;
+    const bodyY0 = headY0 + (hl.length - 1) * lhH + lhB + 2;
+    // vertical-overlap gates: headline descender clears body cap-top;
+    // body descender clears the WHY box (heroes) or the source line.
+    const headLast = headY0 + (hl.length - 1) * lhH;
+    if (headLast + 2.5 >= bodyY0 - bodyS.size * 0.7) throw new Error(`card ${s.n} headline/body overlap`);
+    bl.forEach((ln, k) => out.push(text(x + pad, bodyY0 + k * lhB, ln, bodyS, BODY)));
+    const bodyLast = bodyY0 + (bl.length - 1) * lhB;
+    const srcY = y + h - 4;
+    if (hero) {
+      const whyTop = bodyLast + 6, whyH = 30;
+      if (whyTop + whyH + 2 >= srcY - 5) throw new Error(`card ${s.n} WHY/source overlap`);
+      const whyFull = `WHY IT MATTERS — ${s.why}`;
+      const wl = wrapText(whyFull, S.why, w - pad * 2 - 14);
+      if (wl.length > 2) throw new Error(`card ${s.n} WHY wraps to ${wl.length} lines`);
+      out.push(`<rect x="${x + pad}" y="${whyTop}" width="${w - pad * 2}" height="${whyH}" fill="${WHYBG}"/>`);
+      out.push(`<rect x="${x + pad}" y="${whyTop}" width="3" height="${whyH}" fill="${RED}"/>`);
+      const prefix = "WHY IT MATTERS — ";
+      const first = wl[0];
+      const rest = first.startsWith(prefix) ? first.slice(prefix.length) : first;
+      const tx0 = x + pad + 8;
+      const labW = measureStr(prefix, S.whyLab);
+      out.push(`<text x="${tx0.toFixed(1)}" y="${(whyTop + 12).toFixed(1)}" font-family="${S.whyLab.family}" font-size="${S.whyLab.size}" font-weight="bold" fill="${RED}">${esc(prefix)}</text>`
+        + `<text x="${(tx0 + labW).toFixed(1)}" y="${(whyTop + 12).toFixed(1)}" font-family="${S.why.family}" font-size="${S.why.size}" fill="${WHYTX}">${esc(rest)}</text>`);
+      if (wl[1]) out.push(text(tx0, whyTop + 24, wl[1], S.why, WHYTX));
+    } else {
+      if (bodyLast + 2 >= srcY - 5) throw new Error(`card ${s.n} body/source overlap`);
+    }
+    // Source line is capped to the space left of the pill (never painted
+    // under it): oneLine truncates with an ellipsis if it does not fit.
+    const pillW = measureStr(TIER_WORD[s.tier], S.pill) + 10;
+    const srcLine = oneLine(s.src, srcS, w - pad * 2 - pillW - 4);
+    if (srcLine !== s.src) srcTrunc.push(s.n);
+    out.push(text(x + pad, srcY, srcLine, srcS, SRC));
+    out.push(pill(x + w - pad, srcY, TIER_WORD[s.tier], s.tier));
+  };
+  // heroes (3 large): y146 h248, picture 92
+  const leads = STORIES.filter((s) => s.kind === "lead");
+  leads.forEach((s, i) => {
+    const x = MX + i * (324 + 10);
+    drawCard(s, x, 146, 324, 248, 92, 11, S.kickH, S.heroH, S.heroB, S.srcH, true, 2);
+  });
+  // middle row (5): y398 h160, picture 52
+  const cards = STORIES.filter((s) => s.kind === "card");
+  cards.slice(0, 5).forEach((s, i) => {
+    const x = MX + i * (192 + 8);
+    drawCard(s, x, 398, 192, 160, 52, 9, S.kickM, S.midH, S.midB, S.srcM, false, 3);
+  });
+  // bottom row (5): y562 h128, picture 40
+  cards.slice(5).forEach((s, i) => {
+    const x = MX + i * (192 + 8);
+    drawCard(s, x, 562, 192, 128, 40, 8, S.kickB, S.botH, S.botB, S.srcM, false, 2);
+  });
+  // ---- map band (694-826): map left, REGIONS bars right
+  out.push(text(MX, 706, "WHERE IT HAPPENED · PINS 1–13 · 13 FIELDS", S.mapH, NAVY));
+  const landPath = LAND.map((poly) =>
+    `M${poly.map(([lo, la]) => `${projX(lo).toFixed(1)},${projY(la).toFixed(1)}`).join(" L")} Z`).join(" ");
+  out.push(`<rect x="${MAP.x}" y="${MAP.y}" width="${MAP.w}" height="${MAP.h}" fill="#dbeaf3"/>`);
+  out.push(`<path d="${landPath}" fill="#e8dcc8" stroke="#b09a7a" stroke-width="0.7"/>`);
+  out.push(`<rect x="${MAP.x}" y="${MAP.y}" width="${MAP.w}" height="${MAP.h}" fill="none" stroke="#999" stroke-width="0.7"/>`);
+  for (const s of pics) {
+    if (!onLand(s.lon, s.lat)) throw new Error(`pin ${s.n} ${s.place} is off land (${s.lon},${s.lat})`);
+  }
+  const badges = layoutPins(pics);
+  let minBadge = Infinity;
+  for (let i = 0; i < badges.length; i++) for (let j = i + 1; j < badges.length; j++)
+    minBadge = Math.min(minBadge, Math.hypot(badges[i].x - badges[j].x, badges[i].y - badges[j].y));
+  if (minBadge < 18) throw new Error(`pin badges too close: min ${minBadge.toFixed(1)}px`);
+  for (const b of badges) {
+    if (!badgeOnLand(b.x, b.y)) throw new Error(`badge ${b.n} disc not fully on land`);
+  }
+  for (const s of pics) {
+    const b = badges.find((bb) => bb.n === s.n);
+    const dx = projX(s.lon), dy = projY(s.lat);
+    out.push(`<line x1="${dx.toFixed(1)}" y1="${dy.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="#333" stroke-width="0.8"/>`);
+    out.push(`<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="2.6" fill="#111" stroke="#fff" stroke-width="0.8"/>`);
+    out.push(`<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="7.5" fill="${RED}" stroke="#fff" stroke-width="1"/>`);
+    out.push(text(b.x, b.y + 3.5, String(s.n), S.pin, "#fff", "middle"));
+  }
+  const rx = 656;
+  out.push(text(rx, 706, "REGIONS", S.mapH, NAVY));
+  const order = ["Europe", "Asia-Pacific", "Americas", "Middle East", "Africa", "Global"];
+  order.forEach((r, i) => {
+    const yb = 722 + i * 14;
+    out.push(text(rx, yb, r, S.tall, BODY));
+    out.push(`<rect x="${rx + 92}" y="${yb - 8}" width="${(regions[r] || 0) * 16}" height="8" fill="${NAVY}"/>`);
+    out.push(text(rx + 92 + (regions[r] || 0) * 16 + 5, yb, String(regions[r] || 0), S.tall, BODY));
+  });
+  out.push(text(rx, 818, "Badges nudged on land; the dot marks the exact city.", S.kpiL, MUTED));
+  // ---- briefs (830-972): 2 columns x 11
+  out.push(text(MX, 842, "THE REST OF THE DAY — 22 BRIEFS", S.mapH, NAVY));
+  out.push(hline(MX, MX + CW, 848, "#999", 0.7));
+  const colW = (CW - 16) / 2;
+  let trunc = 0;
+  const truncNums = [];
+  briefs.forEach((s, i) => {
+    const col = Math.floor(i / 11), row = i % 11;
+    const x = MX + col * (colW + 16), y = 860 + row * 10.8;
+    const lead = `${s.n}. ${s.place} — `;
+    const full = lead + s.head;
+    const line = oneLine(full, S.brief, colW);
+    if (line !== full) { trunc++; truncNums.push(s.n); }
+    const leadW = measureStr(lead, S.briefB);
+    out.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${S.briefB.family}" font-size="${S.briefB.size}" font-weight="bold" fill="${RED}">${esc(lead)}</text>`
+      + `<text x="${(x + leadW).toFixed(1)}" y="${y.toFixed(1)}" font-family="${S.brief.family}" font-size="${S.brief.size}" fill="#222222">${esc(line.slice(lead.length))}</text>`);
+  });
+  if (trunc > 3) throw new Error(`${trunc} briefs truncated: ${truncNums.join(",")}`);
+  // ---- footer (navy, 976-1024): DATE CHECK + legend + honesty window
+  out.push(`<rect x="0" y="976" width="${W}" height="48" fill="${NAVY}"/>`);
+  const footLines = [
+    ["DATE CHECK — ", DATE_CHECK.out],
+    ["NOT YET — ", DATE_CHECK.notYet],
+    ["PROOF — ", "CONFIRMED 2+ outlets · REPORTED single wire · CLAIM one side, unverified."],
+    ["", DATE_CHECK.honest],
+  ];
+  footLines.forEach(([lab, txt], i) => {
+    const y = 987 + i * 11;
+    const full = lab + txt;
+    const fl = wrapText(full, S.foot, MX + CW - MX);
+    if (fl.length > 1) throw new Error(`footer line ${i + 1} wraps to ${fl.length} lines`);
+    const labW = lab ? measureStr(lab, S.footB) : 0;
+    if (lab) out.push(text(MX, y, lab, S.footB, GOLD));
+    out.push(text(MX + labW, y, txt, S.foot, "#ffffff"));
+  });
+  out.push(text(MX + CW, 1020, "THE WORLD IN ONE DAY · 5 DECEMBER 2026 · 35 STORIES", S.footB, GOLD, "end"));
+  return {
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${out.join("")}</svg>`,
+    regions, fields: fields.length, tierTally, minBadge, trunc, truncNums, srcTrunc, crops,
+  };
+}
+
+// ------------------------------------------------------------------ gates
+function fail(msg) { console.error(`GATE FAIL: ${msg}`); process.exit(1); }
+const leads = STORIES.filter((s) => s.kind === "lead");
+const cards = STORIES.filter((s) => s.kind === "card");
+const briefs = STORIES.filter((s) => s.kind === "brief");
+if (STORIES.length !== 35) fail(`total ${STORIES.length} != 35`);
+if (leads.length !== 3 || cards.length !== 10 || briefs.length !== 22)
+  fail(`split ${leads.length}/${cards.length}/${briefs.length} != 3/10/22`);
+STORIES.forEach((s, i) => { if (s.n !== i + 1) fail(`num gap at ${s.n}`); if (!s.src) fail(`story ${s.n} has no source`); });
+for (const k of KPI) {
+  const needle = k.match || k.v;
+  const hit = STORIES.some((s) => `${s.head} ${s.body || ""}`.includes(needle));
+  if (!hit) fail(`KPI "${k.v}" appears in no story`);
+}
+const EXPECT_REGIONS = { Europe: 10, "Asia-Pacific": 5, Americas: 10, "Middle East": 7, Africa: 2, Global: 1 };
+const page = buildPage();
+for (const [r, c] of Object.entries(EXPECT_REGIONS)) {
+  if (page.regions[r] !== c) fail(`region ${r}: ${page.regions[r]} != ${c}`);
+}
+const regionTotal = Object.values(page.regions).reduce((a, b) => a + b, 0);
+if (regionTotal !== 35) fail(`region total ${regionTotal} != 35`);
+// Scene overflow report: every scene's gated objects must clear the box
+// edge by >= 1px (gate() inside sceneInner already throws on any
+// violation; this asserts the report itself is complete and clean).
+for (const rep of SCENE_REPORT) {
+  if (rep.minMargin === null || rep.minMargin < 1) fail(`scene ${rep.key}: min margin ${rep.minMargin}`);
+}
+
+const svg = page.svg;
+mkdirSync(OUT, { recursive: true });
+writeFileSync(join(OUT, "page.svg"), svg);
+writeFileSync(join(OUT, "scene-report.json"), JSON.stringify(SCENE_REPORT, null, 2));
+writeFileSync(join(OUT, "crops.json"), JSON.stringify(page.crops, null, 2));
+const png = new Resvg(svg, {
+  font: FONT_OPTS,
+  fitTo: { mode: "width", value: 1024 },
+}).render().asPng();
+writeFileSync(join(ROOT, "entry.png"), png);
+const sha = createHash("sha256").update(png).digest("hex");
+console.log(`entry.png ${png.length} bytes sha256 ${sha}`);
+console.log(`regions ${JSON.stringify(page.regions)} fields ${page.fields} tiers ${JSON.stringify(page.tierTally)}`);
+console.log(`min badge distance ${page.minBadge.toFixed(1)}px, briefs truncated ${page.trunc}${page.trunc ? ` (${page.truncNums.join(",")})` : ""}, sources truncated ${page.srcTrunc.join(",") || "none"}`);
+if (page.srcTrunc.length > 2) fail(`sources truncated: ${page.srcTrunc.join(",")}`);
+console.log(`scenes: ${SCENE_REPORT.map((r) => `${r.key}:${r.minMargin}px/${r.objects}obj`).join(" ")}`);
+if (png.length > 1048576) fail(`entry.png ${png.length} bytes exceeds 1 MiB`);
