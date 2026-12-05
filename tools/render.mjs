@@ -49,7 +49,7 @@ const ITAL = "Liberation Sans";
 
 // ------------------------------------------------------------------ data
 // kind: lead (3) | card (10) | brief (22). num 1..35 continuous.
-// tier: C CONFIRMED / R REPORTED / L CLAIM. Proof tags per the research
+// tier: C CONFIRMED / R REPORTED / L CLAIM / T TODAY. Proof tags per the research
 // file: CONFIRMED where 2+ outlets or a primary source states the fact
 // directly; REPORTED where single-wire / unconfirmed link; CLAIM only
 // for the single-source private-remarks brief (#33).
@@ -74,9 +74,9 @@ const STORIES = [
     src: "AP · Reuters · The Guardian", scene: "wamena", lon: 138.94, lat: -4.10 },
   { n: 4, kind: "card", region: "Europe", place: "KYIV", field: "CONFLICT", tier: "R",
     head: "Kyiv mourns as Russia's strikes kill 11 in a day",
-    body: "Kyiv mourned 11 killed, 77 hurt in the 2–3 Dec strikes; Russia deported 38,601 children.",
+    body: "Kyiv mourned 2–3 Dec; 11 killed, 77 hurt past day; up to 38,601 children deported.",
     src: "Kyiv Independent · ISW · AP", scene: "kyiv", lon: 30.52, lat: 50.45 },
-  { n: 5, kind: "card", region: "Africa", place: "BANJUL", field: "ELECTION", tier: "C",
+  { n: 5, kind: "card", region: "Africa", place: "BANJUL", field: "ELECTION", tier: "T",
     head: "Gambia votes as Barrow chases a third term",
     body: "Gambia votes today; Barrow seeks a third term; 1.14m voters, 1,773 stations, marbles.",
     src: "CDD-West Africa · IEC", scene: "banjul", lon: -16.58, lat: 13.45 },
@@ -86,31 +86,31 @@ const STORIES = [
     src: "Reuters · AP", scene: "london", lon: -0.13, lat: 51.51 },
   { n: 7, kind: "card", region: "Europe", place: "SAROV", field: "DISASTER", tier: "R",
     head: "Blast at Russia's nuclear centre kills five",
-    body: "Five died in a fire at Russia's nuclear centre in Sarov; Rosatom says the area was non-nuclear.",
+    body: "Five died in a fire at Russia's nuclear centre in Sarov (3 Dec); Rosatom: non-nuclear area.",
     src: "AP · DW · Rosatom", scene: "sarov", lon: 43.33, lat: 54.93 },
   { n: 8, kind: "card", region: "Asia-Pacific", place: "MUMBAI", field: "ECONOMY", tier: "C",
     head: "India's central bank lifts rates to 6%",
-    body: "India's central bank raised its repo rate 50 bps to 6% and lifted FY27 growth forecast to 7.5%.",
+    body: "India's central bank raised its repo rate 50 bps to 6% and lifted the FY27 forecast to 7.5%.",
     src: "Education Times · RBI", scene: "mumbai", lon: 72.88, lat: 19.08 },
   { n: 9, kind: "card", region: "Americas", place: "WASHINGTON", field: "ECONOMY", tier: "C",
     head: "America sheds 6,000 jobs in November",
-    body: "Employers cut 6,000 US jobs in November; jobless rate 4.0%.",
+    body: "Employers cut 6,000 jobs; jobless rate 4.0%.",
     src: "BLS via CBS · AP · PBS", scene: "jobs", lon: -77.04, lat: 38.90 },
   { n: 10, kind: "card", region: "Asia-Pacific", place: "SEOUL", field: "DEFENCE", tier: "C",
-    head: "N. Korea nuclear sub nears completion",
-    body: "North Korea's 8,700-ton nuclear sub is nearly built, Seoul says.",
+    head: "N. Korea's nuclear sub exterior nearly done",
+    body: "North Korea's 8,700-ton nuclear sub is nearly built.",
     src: "Reuters · Yonhap", scene: "submarine", lon: 126.98, lat: 37.57 },
   { n: 11, kind: "card", region: "Americas", place: "HAVANA", field: "POLITICS", tier: "C",
     head: "Mystery planes rain leaflets over Havana",
-    body: "Two planes dropped leaflets over Havana demanding free elections.",
+    body: "Leaflets over Havana demanded free elections.",
     src: "AP · Reuters", scene: "havana", lon: -82.37, lat: 23.11 },
   { n: 12, kind: "card", region: "Middle East", place: "ADEN", field: "HUMANITARIAN", tier: "R",
     head: "Yemen slides toward catastrophe, UN warns",
-    body: "UN: Yemen's crisis worsens fast; 18 million face acute hunger.",
+    body: "More than 18 million face acute hunger in Yemen.",
     src: "The New Humanitarian · UN", scene: "aden", lon: 45.04, lat: 12.79 },
   { n: 13, kind: "card", region: "Europe", place: "GENEVA", field: "SPORT", tier: "C",
     head: "Gukesh trails Sindarov in world chess final",
-    body: "Gukesh drew Game 9 in Geneva; Sindarov leads the match 5.5–3.5.",
+    body: "Gukesh drew Game 9; Sindarov leads 5.5–3.5.",
     src: "The Hindu · Asgard News", scene: "chess", lon: 6.14, lat: 46.20 },
   { n: 14, kind: "brief", region: "Middle East", place: "TEHRAN", field: "diplomacy",
     head: "Iran's president says Tehran is ready for dialogue with the US. (UPDATE: 4 Dec)", src: "SimpleLife.news · AP" },
@@ -133,7 +133,7 @@ const STORIES = [
   { n: 23, kind: "brief", region: "Middle East", place: "BEIRUT", field: "conflict",
     head: "Grenade attack injures three Lebanese soldiers amid Hezbollah protests.", src: "Al Jazeera" },
   { n: 24, kind: "brief", region: "Americas", place: "DALLAS", field: "weather",
-    head: "Level 3 tornado risk for Dallas–Fort Worth Sat night; 10m people in zone. (FORECAST)", src: "National Weather Service" },
+    head: "Level 3 tornado risk Dallas–Fort Worth Sat night; Denver 6–12 in snow. (FORECAST)", src: "National Weather Service" },
   { n: 25, kind: "brief", region: "Americas", place: "WASHINGTON", field: "law",
     head: "John Bolton sentenced to six months in prison, $2.25m fine. (UPDATE: 4 Dec)", src: "BBC · AP · Fox News" },
   { n: 26, kind: "brief", region: "Americas", place: "PHOENIX", field: "economy",
@@ -151,7 +151,7 @@ const STORIES = [
   { n: 32, kind: "brief", region: "Americas", place: "NEW YORK", field: "diplomacy",
     head: "UN still has no deal on its next secretary-general as 31 Dec nears. (UPDATE: 4 Dec)", src: "AP" },
   { n: 33, kind: "brief", region: "Europe", place: "BRUSSELS", field: "diplomacy",
-    head: "Rubio privately tells NATO diplomats Russia is not serious about peace. (CLAIM, WSJ)", src: "WSJ via MeidasPlus" },
+    head: "Rubio tells NATO Russia is not serious about peace. (UPDATE: 4 Dec) (CLAIM, WSJ)", src: "WSJ via MeidasPlus" },
   { n: 34, kind: "brief", region: "Asia-Pacific", place: "SHANGHAI", field: "technology",
     head: "China's MiniMax releases its M4 model on Huawei chips; shares jump 17.19%.", src: "KIMKJ AI Daily Briefing" },
   { n: 35, kind: "brief", region: "Asia-Pacific", place: "ISLAMABAD", field: "defence",
@@ -168,7 +168,7 @@ const KPI = [
 ];
 
 const DATE_CHECK = {
-  out: "Left out — not 5 Dec: Buffett died 1 Dec · Caine died 1 Dec · MLB lockout began 2 Dec · Kim–Xi talks 1 Dec · Epstein bill passed Senate 2 Dec · Nobel ceremony 10 Dec · Fed decision 9 Dec.",
+  out: "Left out — not 5 Dec: Buffett/Caine d. 1 Dec · MLB lockout 2 Dec · Kim–Xi 1 Dec · Epstein bill 2 Dec · Ebola vax 30 Nov · Calif. storm 1–2 Dec · Gaza floods 2 Dec · Nobel 10 Dec · Fed 9 Dec.",
   notYet: "Not yet on 5 Dec morning: Gambia results (expected from 6 Dec) · Dallas tornadoes / Denver snow (forecast Sat night) · Fort Hood execution outcome (scheduled Sat).",
   honest: "Most items are 4 Dec events first reported 5 Dec in Asian time zones; Gambia vote, Bitcoin slide, Cloudflare/MiniMax are genuinely 5 Dec.",
 };
@@ -220,7 +220,7 @@ function oneLine(text, s, maxW) {
 // The background fill is ungated (it IS the box); everything drawn on
 // top of it is gated. Each picture band also gets a clipPath backstop.
 const SCENE_REPORT = [];
-function sceneInner(key, x, y, w, h) {
+function sceneInner(key, x, y, w, h, disc = null) {
   // The 100x62 grid maps into the picture rect inset by 2px on every
   // side, so even a full-width band keeps >= 2px clearance from the edge.
   const u = (w - 4) / 100, v = (h - 4) / 62;
@@ -235,26 +235,67 @@ function sceneInner(key, x, y, w, h) {
     minMargin = Math.min(minMargin, bx0 - box.x0, by0 - box.y0, box.x1 - bx1, box.y1 - by1);
   };
   const f1 = (n) => n.toFixed(1);
+  // Numbered-disc gate (R9): no discrete scene object may intersect the
+  // red number disc drawn over the picture's top-left corner (disc
+  // circle expanded by 2px). Full-width backdrop bands are exempt — the
+  // disc sits on them by design. Distances are exact geometry per
+  // primitive type (circle-circle, rect closest point, polygon edge
+  // distance, segment distance, text bbox), not bbox-vs-circle: a bbox
+  // test false-positives on clean scenes (the Wamena hill triangle's
+  // bbox covers the disc area while the triangle itself sits ~15px
+  // below it; the Kyiv building top is 0.7px below the disc edge).
+  const distToSeg = (px, py, ax, ay, bx, by) => {
+    const dx = bx - ax, dy = by - ay;
+    const l2 = dx * dx + dy * dy;
+    let t = l2 ? ((px - ax) * dx + (py - ay) * dy) / l2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  };
+  const bandW = 0.85 * (w - 4);
+  const discClear = (d, what) => {
+    if (disc && d <= disc.r + 2) throw new Error(`SCENE DISC-OVERLAP box ${key}: ${what} comes within ${d.toFixed(1)}px of the number disc (centre ${disc.cx.toFixed(1)},${disc.cy.toFixed(1)} r=${disc.r})`);
+  };
   const BG = (fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`;
   const R = (rx, ry, rw, rh, fill, extra = "") => {
-    gate(X(rx), Y(ry), X(rx + rw), Y(ry + rh), `rect ${rx},${ry} ${rw}x${rh}`);
+    const rx0 = X(rx), ry0 = Y(ry), rx1 = X(rx + rw), ry1 = Y(ry + rh);
+    gate(rx0, ry0, rx1, ry1, `rect ${rx},${ry} ${rw}x${rh}`);
+    if (disc && rx1 - rx0 < bandW) {
+      const cx = Math.max(rx0, Math.min(disc.cx, rx1));
+      const cy = Math.max(ry0, Math.min(disc.cy, ry1));
+      discClear(Math.hypot(disc.cx - cx, disc.cy - cy), `rect ${rx},${ry} ${rw}x${rh}`);
+    }
     return `<rect x="${f1(X(rx))}" y="${f1(Y(ry))}" width="${f1(rw * u)}" height="${f1(rh * v)}" fill="${fill}" ${extra}/>`;
   };
   const C = (cx, cy, r, fill, extra = "") => {
     if (r > 6.5) throw new Error(`SCENE ROUND-OBJECT box ${key}: circle r=${r} exceeds the 6.5-unit cap (draw sky objects SMALL)`);
     const rr = r * u;
     gate(X(cx) - rr, Y(cy) - rr, X(cx) + rr, Y(cy) + rr, `circle ${cx},${cy} r=${r}`);
+    if (disc) discClear(Math.hypot(X(cx) - disc.cx, Y(cy) - disc.cy) - rr, `circle ${cx},${cy} r=${r}`);
     return `<circle cx="${f1(X(cx))}" cy="${f1(Y(cy))}" r="${f1(rr)}" fill="${fill}" ${extra}/>`;
   };
   const P = (pts, fill, extra = "") => {
     const xs = pts.map(([px]) => X(px)), ys = pts.map(([, py]) => Y(py));
     gate(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), `polygon ${pts.length} pts`);
+    if (disc && Math.max(...xs) - Math.min(...xs) < bandW) {
+      const pp = pts.map(([px, py]) => [X(px), Y(py)]);
+      let d;
+      if (pointInPoly(disc.cx, disc.cy, pp)) d = 0;
+      else {
+        d = Infinity;
+        for (let i = 0; i < pp.length; i++) {
+          const a = pp[i], b = pp[(i + 1) % pp.length];
+          d = Math.min(d, distToSeg(disc.cx, disc.cy, a[0], a[1], b[0], b[1]));
+        }
+      }
+      discClear(d, `polygon ${pts.length} pts`);
+    }
     return `<polygon points="${pts.map(([px, py]) => `${f1(X(px))},${f1(Y(py))}`).join(" ")}" fill="${fill}" ${extra}/>`;
   };
   const L = (x1, y1, x2, y2, stroke, sw = 1) => {
     const hw = (sw * u) / 2;
     gate(Math.min(X(x1), X(x2)) - hw, Math.min(Y(y1), Y(y2)) - hw,
       Math.max(X(x1), X(x2)) + hw, Math.max(Y(y1), Y(y2)) + hw, `line ${x1},${y1}-${x2},${y2}`);
+    if (disc) discClear(distToSeg(disc.cx, disc.cy, X(x1), Y(y1), X(x2), Y(y2)) - hw, `line ${x1},${y1}-${x2},${y2}`);
     return `<line x1="${f1(X(x1))}" y1="${f1(Y(y1))}" x2="${f1(X(x2))}" y2="${f1(Y(y2))}" stroke="${stroke}" stroke-width="${f1(sw * u)}"/>`;
   };
   const T = (tx, ty, size, fill, str, weight = "bold") => {
@@ -262,22 +303,34 @@ function sceneInner(key, x, y, w, h) {
     const s = { family: SANS, size: px, weight, style: "normal" };
     const tw = measureStr(str, s);
     gate(X(tx), Y(ty) - px * 0.85, X(tx) + tw, Y(ty) + px * 0.2, `text "${str}"`);
+    if (disc) {
+      const bx0 = X(tx), by0 = Y(ty) - px * 0.85, bx1 = X(tx) + tw, by1 = Y(ty) + px * 0.2;
+      const cx = Math.max(bx0, Math.min(disc.cx, bx1));
+      const cy = Math.max(by0, Math.min(disc.cy, by1));
+      discClear(Math.hypot(disc.cx - cx, disc.cy - cy), `text "${str}"`);
+    }
     return `<text x="${f1(X(tx))}" y="${f1(Y(ty))}" font-family="${SANS}" font-size="${f1(px)}" font-weight="${weight}" fill="${fill}">${esc(str)}</text>`;
   };
   let inner = "";
   switch (key) {
     case "hormuz": // Strait at dusk: tanker, small jet, uncrewed rescue boat
-      inner = BG("#1d2f45")
-        + R(0, 0, 100, 26, "#2e4a66")
-        + P([[0, 30], [18, 24], [36, 30], [54, 24], [72, 30], [88, 24], [100, 30], [100, 62], [0, 62]], "#16324a")
-        + P([[0, 44], [20, 38], [40, 44], [60, 38], [80, 44], [100, 38], [100, 62], [0, 62]], "#0f2536")
-        + R(8, 36, 34, 7, "#0a1826") + R(12, 30, 6, 6, "#31445c") + R(22, 32, 4, 4, "#31445c")
-        + R(30, 32, 4, 4, "#31445c") + R(36, 30, 6, 6, "#c0392b")
-        + P([[58, 14], [70, 14], [66, 18], [60, 18]], "#c8d2dc")
-        + P([[64, 14], [68, 10], [70, 14]], "#c8d2dc")
-        + L(56, 20, 72, 20, "#e8eef4", 0.9)
-        + R(76, 46, 14, 4, "#8a94a6") + R(79, 42, 4, 4, "#5b6b7a")
-        + C(50, 50, 3, "#7fa8c9", `opacity="0.7"`) + C(50, 50, 4.5, "#7fa8c9", `opacity="0.35"`);
+      inner = BG("#274b63")
+        + R(0, 0, 100, 26, "#4a6b8a")
+        + L(2, 26, 98, 26, "#bcd6ea", 1)
+        + P([[0, 30], [18, 24], [36, 30], [54, 24], [72, 30], [88, 24], [100, 30], [100, 62], [0, 62]], "#2a4a66")
+        + P([[0, 44], [20, 38], [40, 44], [60, 38], [80, 44], [100, 38], [100, 62], [0, 62]], "#1e3a52")
+        + L(2, 41, 8, 41, "#e8eef4", 1.2)
+        + R(8, 36, 34, 7, "#d9dee6", `stroke="#15233e" stroke-width="${f1(0.8 * u)}"`)
+        + R(12, 30, 6, 6, "#e8eef4") + R(22, 32, 4, 4, "#e8eef4")
+        + R(30, 32, 4, 4, "#e8eef4") + R(36, 30, 6, 6, "#c0392b")
+        + P([[56, 13], [74, 13], [72, 17], [58, 17]], "#e8eef4")
+        + P([[62, 17], [68, 17], [63, 24], [60, 22]], "#c8d2dc")
+        + P([[56, 13], [61, 13], [59, 6], [56, 8]], "#c8d2dc")
+        + C(71, 14.5, 1.2, "#15233e")
+        + L(42, 15, 54, 15, "#ffffff", 1)
+        + R(76, 46, 14, 4, "#e8eef4", `stroke="#15233e" stroke-width="${f1(0.8 * u)}"`) + R(79, 42, 4, 4, "#5b6b7a")
+        + C(50, 49, 3, "none", `stroke="#bcd6ea" stroke-width="${f1(1.5 * u)}"`)
+        + C(50, 49, 5, "none", `stroke="#bcd6ea" stroke-width="${f1(1.5 * u)}"`);
       break;
     case "bitcoin": // Night skyline, falling red chart, one SMALL gold coin
       inner = BG("#141c2e")
@@ -303,7 +356,7 @@ function sceneInner(key, x, y, w, h) {
       break;
     case "kyiv": // City at dusk, candles of mourning
       inner = BG("#232a3d")
-        + R(8, 28, 12, 20, "#3d4a63") + R(24, 20, 12, 28, "#46587a") + R(42, 30, 10, 18, "#3d4a63")
+        + R(8, 30, 12, 18, "#3d4a63") + R(24, 20, 12, 28, "#46587a") + R(42, 30, 10, 18, "#3d4a63")
         + R(58, 24, 12, 24, "#46587a") + R(76, 30, 10, 18, "#3d4a63")
         + R(27, 24, 3, 3, "#f5c542") + R(33, 24, 3, 3, "#f5c542") + R(61, 28, 3, 3, "#f5c542")
         + R(0, 48, 100, 14, "#161c29")
@@ -326,7 +379,7 @@ function sceneInner(key, x, y, w, h) {
       break;
     case "london": // Palace facade, small crown, "10 RULES" tablet
       inner = BG("#e8e0d0")
-        + R(10, 30, 80, 18, "#c8b18a") + R(8, 26, 84, 4, "#a68d5f")
+        + R(10, 30, 80, 18, "#c8b18a") + R(12, 26, 80, 4, "#a68d5f")
         + C(50, 22, 6, "#b98a3e") + R(49, 14, 2, 4, "#b98a3e")
         + P([[44, 12], [47, 8], [50, 11], [53, 8], [56, 12], [53, 14], [47, 14]], "#c9a227")
         + R(18, 34, 4, 14, "#8a6f45") + R(30, 34, 4, 14, "#8a6f45") + R(42, 34, 4, 14, "#8a6f45")
@@ -336,8 +389,8 @@ function sceneInner(key, x, y, w, h) {
       break;
     case "sarov": // Industrial site, small flame, warning triangle
       inner = BG("#dfe5ec")
-        + R(8, 26, 44, 22, "#8a94a6") + R(12, 18, 6, 8, "#6b7a8a") + R(24, 14, 6, 12, "#6b7a8a")
-        + R(12, 32, 8, 6, "#f5c542") + R(26, 32, 8, 6, "#7fb3d5") + R(40, 32, 8, 6, "#f5c542")
+        + R(10, 28, 44, 20, "#8a94a6") + R(14, 20, 6, 8, "#6b7a8a") + R(26, 16, 6, 12, "#6b7a8a")
+        + R(14, 34, 8, 6, "#f5c542") + R(28, 34, 8, 6, "#7fb3d5") + R(42, 34, 8, 6, "#f5c542")
         + P([[60, 34], [68, 20], [76, 34]], "#e25822") + P([[64, 30], [68, 24], [72, 30]], "#f5a623")
         + P([[64, 26], [68, 18], [72, 26], [68, 26]], "#9aa3ab")
         + P([[84, 46], [90, 34], [96, 46]], "#e8a33d")
@@ -346,10 +399,10 @@ function sceneInner(key, x, y, w, h) {
       break;
     case "mumbai": // Central bank colonnade + green 6% figure
       inner = BG("#f3e9d2")
-        + R(6, 30, 34, 18, "#c8b18a") + R(4, 26, 38, 4, "#a68d5f")
-        + C(23, 22, 5, "#b98a3e")
-        + R(10, 34, 3, 14, "#8a6f45") + R(18, 34, 3, 14, "#8a6f45") + R(26, 34, 3, 14, "#8a6f45")
-        + R(34, 34, 3, 14, "#8a6f45")
+        + R(14, 30, 34, 18, "#c8b18a") + R(12, 26, 38, 4, "#a68d5f")
+        + C(31, 22, 5, "#b98a3e")
+        + R(18, 34, 3, 14, "#8a6f45") + R(26, 34, 3, 14, "#8a6f45") + R(34, 34, 3, 14, "#8a6f45")
+        + R(42, 34, 3, 14, "#8a6f45")
         + R(0, 48, 100, 14, "#7a9a5b")
         + T(50, 34, 16, "#2e7d32", "6%")
         + P([[82, 34], [88, 22], [94, 34]], "#2e7d32")
@@ -357,7 +410,7 @@ function sceneInner(key, x, y, w, h) {
       break;
     case "jobs": // Capitol dome + jobs bars, last bar down
       inner = BG("#dcebf5")
-        + R(8, 34, 30, 14, "#c8b18a") + C(23, 30, 6, "#e8e0d0")
+        + R(10, 36, 28, 12, "#c8b18a") + C(23, 30, 6, "#e8e0d0")
         + R(22, 22, 2, 4, "#e8e0d0")
         + R(12, 38, 3, 10, "#8a6f45") + R(20, 38, 3, 10, "#8a6f45") + R(28, 38, 3, 10, "#8a6f45")
         + R(0, 48, 100, 14, "#5b7a4a")
@@ -390,7 +443,7 @@ function sceneInner(key, x, y, w, h) {
       break;
     case "aden": // Desert, tents, aid boxes, one SMALL sun
       inner = BG("#f2d8a0")
-        + C(13, 18, 4, "#e07b39")
+        + C(32, 16, 4, "#e07b39")
         + P([[0, 40], [26, 30], [52, 40], [78, 30], [100, 40], [100, 62], [0, 62]], "#e8c98a")
         + P([[6, 46], [18, 32], [30, 46]], "#e8e0c8") + R(14, 46, 8, 4, "#8a7a5a")
         + P([[36, 46], [50, 30], [64, 46]], "#d9cf9f") + R(46, 46, 8, 4, "#8a7a5a")
@@ -401,15 +454,15 @@ function sceneInner(key, x, y, w, h) {
       break;
     case "chess": // Board, two pieces, score line
       inner = BG("#1f2a3a")
-        + R(6, 8, 40, 40, "#e8e0d0")
-        + R(11, 8, 5, 5, "#8a6f45") + R(21, 8, 5, 5, "#8a6f45") + R(31, 8, 5, 5, "#8a6f45") + R(41, 8, 5, 5, "#8a6f45")
-        + R(6, 13, 5, 5, "#8a6f45") + R(16, 13, 5, 5, "#8a6f45") + R(26, 13, 5, 5, "#8a6f45") + R(36, 13, 5, 5, "#8a6f45")
-        + R(11, 18, 5, 5, "#8a6f45") + R(21, 18, 5, 5, "#8a6f45") + R(31, 18, 5, 5, "#8a6f45") + R(41, 18, 5, 5, "#8a6f45")
-        + R(6, 23, 5, 5, "#8a6f45") + R(16, 23, 5, 5, "#8a6f45") + R(26, 23, 5, 5, "#8a6f45") + R(36, 23, 5, 5, "#8a6f45")
-        + R(11, 28, 5, 5, "#8a6f45") + R(21, 28, 5, 5, "#8a6f45") + R(31, 28, 5, 5, "#8a6f45") + R(41, 28, 5, 5, "#8a6f45")
-        + R(6, 33, 5, 5, "#8a6f45") + R(16, 33, 5, 5, "#8a6f45") + R(26, 33, 5, 5, "#8a6f45") + R(36, 33, 5, 5, "#8a6f45")
-        + R(11, 38, 5, 5, "#8a6f45") + R(21, 38, 5, 5, "#8a6f45") + R(31, 38, 5, 5, "#8a6f45") + R(41, 38, 5, 5, "#8a6f45")
-        + R(6, 43, 5, 5, "#8a6f45") + R(16, 43, 5, 5, "#8a6f45") + R(26, 43, 5, 5, "#8a6f45") + R(36, 43, 5, 5, "#8a6f45")
+        + R(12, 14, 40, 40, "#e8e0d0")
+        + R(17, 14, 5, 5, "#8a6f45") + R(27, 14, 5, 5, "#8a6f45") + R(37, 14, 5, 5, "#8a6f45") + R(47, 14, 5, 5, "#8a6f45")
+        + R(12, 19, 5, 5, "#8a6f45") + R(22, 19, 5, 5, "#8a6f45") + R(32, 19, 5, 5, "#8a6f45") + R(42, 19, 5, 5, "#8a6f45")
+        + R(17, 24, 5, 5, "#8a6f45") + R(27, 24, 5, 5, "#8a6f45") + R(37, 24, 5, 5, "#8a6f45") + R(47, 24, 5, 5, "#8a6f45")
+        + R(12, 29, 5, 5, "#8a6f45") + R(22, 29, 5, 5, "#8a6f45") + R(32, 29, 5, 5, "#8a6f45") + R(42, 29, 5, 5, "#8a6f45")
+        + R(17, 34, 5, 5, "#8a6f45") + R(27, 34, 5, 5, "#8a6f45") + R(37, 34, 5, 5, "#8a6f45") + R(47, 34, 5, 5, "#8a6f45")
+        + R(12, 39, 5, 5, "#8a6f45") + R(22, 39, 5, 5, "#8a6f45") + R(32, 39, 5, 5, "#8a6f45") + R(42, 39, 5, 5, "#8a6f45")
+        + R(17, 44, 5, 5, "#8a6f45") + R(27, 44, 5, 5, "#8a6f45") + R(37, 44, 5, 5, "#8a6f45") + R(47, 44, 5, 5, "#8a6f45")
+        + R(12, 49, 5, 5, "#8a6f45") + R(22, 49, 5, 5, "#8a6f45") + R(32, 49, 5, 5, "#8a6f45") + R(42, 49, 5, 5, "#8a6f45")
         + R(56, 22, 6, 14, "#e8e0d0") + C(59, 20, 3, "#e8e0d0") + R(58, 16, 2, 3, "#e8e0d0")
         + R(70, 26, 6, 10, "#c9a227") + C(73, 24, 3, "#c9a227")
         + T(56, 52, 7, "#f5efe8", "5.5 – 3.5");
@@ -430,10 +483,13 @@ function sceneInner(key, x, y, w, h) {
 // throws if any pin dot is off land. The outlines include explicit
 // bulges for the coastlines the pins need: Korea (Seoul), the south
 // Arabian coast (Aden), the Hormuz shore (Bandar Abbas), plus separate
-// small polygons for the UK, Japan, Cuba and New Guinea.
+// small polygons for the UK, Japan, Cuba, New Guinea and Greenland.
+const NEW_GUINEA = [[131,-1],[136,-2],[141,-3],[146,-6],[150,-8],[147,-10],[142,-9],[138,-9],[134,-4],[131,-2]];
 const LAND = [
   // North America
-  [[-168,66],[-140,70],[-125,72],[-110,73],[-95,80],[-85,80],[-75,72],[-60,60],[-55,47],[-60,45],[-70,42],[-75,35],[-80,32],[-81,26],[-84,30],[-90,29],[-97,26],[-97,16],[-92,15],[-86,12],[-83,9],[-79,9],[-85,11],[-90,14],[-95,16],[-105,20],[-110,23],[-114,28],[-120,34],[-125,40],[-124,48],[-130,55],[-140,60],[-155,58],[-165,60]],
+  [[-168,66],[-160,68],[-150,70],[-140,70],[-130,71],[-120,72],[-110,73],[-100,76],[-95,80],[-92,73],[-88,67],[-85,62],[-82,57],[-78,59],[-75,63],[-70,61],[-60,60],[-55,47],[-60,45],[-70,42],[-75,35],[-80,32],[-81,26],[-82,28],[-84,30],[-90,29],[-97,26],[-97,16],[-92,15],[-86,12],[-83,9],[-79,9],[-85,11],[-90,14],[-95,16],[-105,20],[-110,23],[-114,28],[-120,34],[-125,40],[-124,48],[-130,55],[-140,60],[-155,58],[-165,60]],
+  // Greenland
+  [[-58,64],[-45,60],[-32,68],[-22,70],[-28,76],[-42,80],[-55,76],[-60,70]],
   // South America
   [[-79,9],[-77,4],[-80,-3],[-81,-6],[-77,-12],[-72,-18],[-70,-23],[-70,-30],[-72,-37],[-73,-44],[-70,-52],[-66,-55],[-60,-52],[-58,-45],[-57,-38],[-50,-33],[-41,-23],[-35,-9],[-35,-6],[-43,-3],[-50,0],[-55,4],[-60,8],[-68,11],[-72,12],[-77,10]],
   // Central America bridge (fills the wedge between the two above)
@@ -445,11 +501,12 @@ const LAND = [
   // Eurasia (with Korea bulge, Aden bulge, Hormuz shore)
   [[-9,37],[-9,43],[-2,44],[-1,46],[-4,48],[0,50],[3,53],[7,54],[8,57],[10,59],[18,56],[21,59],[24,59],[28,60],[30,62],[32,66],[40,68],[55,68],[68,73],[80,73],[95,76],[110,74],[125,73],[140,72],[155,70],[162,66],[170,66],[178,65],[178,62],[170,60],[162,58],[158,52],[142,50],[140,45],[135,43],[130,42],[129,38],[127,36],[126,35],[122,38],[120,32],[121,28],[118,25],[110,20],[108,18],[106,10],[103,8],[100,7],[98,10],[97,15],[94,17],[92,21],[89,22],[87,21],[84,19],[80,15],[80,10],[77,8],[75,12],[73,18],[70,21],[68,23],[66,25],[62,25],[58,26],[57,27],[54,26],[52,27],[50,29],[52,26],[55,25],[57,25],[59,23],[58,20],[55,17],[52,15],[48,14],[45,12.5],[43,13.5],[42,15],[40,18],[39,21],[38,24],[37,27],[36,29],[35,31],[34,31],[33,31],[30,31],[28,31],[25,32],[23,33],[22,36],[21,39],[19,42],[18,44],[15,44],[12,44],[10,44],[8,44],[6,43],[3,43],[0,40],[-1,38],[-2,37],[-6,36]],
   // United Kingdom
-  [[-5,50],[-3,53],[-5,56],[-3,58],[-1,57],[0,53],[1,51],[-2,50]],
+  [[-6,50],[-4,53],[-6,56],[-4,59],[-1,58],[0,54],[2,51],[-2,50]],
   // Japan
-  [[130,31],[133,34],[137,35],[140,38],[141,41],[143,43],[145,44],[142,42],[140,39],[137,37],[133,35],[131,33]],
-  // New Guinea
-  [[131,-1],[136,-2],[141,-3],[146,-6],[150,-8],[147,-9],[142,-8],[138,-8],[134,-4],[131,-2]],
+  [[129,31],[132,34],[136,35],[139,38],[140,41],[143,43],[146,44],[143,42],[140,39],[137,37],[133,35],[130,33]],
+  // New Guinea (own const so it can be stroked pale blue, drawing the
+  // sea gap to Australia; still part of LAND for the onLand checks)
+  NEW_GUINEA,
   // Australia
   [[113,-22],[114,-30],[115,-35],[120,-34],[129,-32],[135,-35],[140,-38],[145,-38],[150,-37],[153,-32],[153,-27],[150,-22],[146,-19],[142,-15],[142,-11],[137,-12],[135,-15],[132,-12],[130,-13],[126,-14],[122,-17],[118,-20]],
 ];
@@ -463,25 +520,26 @@ function pointInPoly(lon, lat, poly) {
 }
 const onLand = (lon, lat) => LAND.some((p) => pointInPoly(lon, lat, p));
 
-// Map frame (pixels): equirectangular lon -170..190, lat 78..-58.
-const MAP = { x: 16, y: 710, w: 624, h: 112 };
+// Map frame (pixels): equirectangular lon -170..190, lat 82..-58.
+const MAP = { x: 16, y: 702, w: 624, h: 128 };
 const projX = (lon) => MAP.x + ((lon + 170) / 360) * MAP.w;
-const projY = (lat) => MAP.y + ((78 - lat) / 136) * MAP.h;
+const projY = (lat) => MAP.y + ((82 - lat) / 140) * MAP.h;
 const unprojLon = (px) => ((px - MAP.x) / MAP.w) * 360 - 170;
-const unprojLat = (py) => 78 - ((py - MAP.y) / MAP.h) * 136;
+const unprojLat = (py) => 82 - ((py - MAP.y) / MAP.h) * 140;
 const inBounds = (x, y) => x >= MAP.x + 6 && x <= MAP.x + MAP.w - 6
   && y >= MAP.y + 6 && y <= MAP.y + MAP.h - 6;
 
-// Badge-area gate: a badge is a 15px disc, so test the whole disc —
-// centre + 8 rim points — against land, not just the centre point.
+// Badge gate (R3): the badge CENTRE must be on land (point-in-polygon
+// against the corrected outlines) and the whole 15px disc inside the map
+// frame. The old whole-disc rim test parked badges off their pins (New
+// Guinea is ~7px tall at this scale; Banjul sits on a narrow coastal
+// tip), so a disc rim may overlap sea for coastal/island pins — a badge
+// whose centre is on land cannot read as sitting in the sea.
 const BADGE_R = 7.5;
 function badgeOnLand(x, y) {
   if (!onLand(unprojLon(x), unprojLat(y))) return false;
-  for (let k = 0; k < 8; k++) {
-    const a = (k * Math.PI) / 4;
-    if (!onLand(unprojLon(x + BADGE_R * Math.cos(a)), unprojLat(y + BADGE_R * Math.sin(a)))) return false;
-  }
-  return true;
+  return x - BADGE_R >= MAP.x && x + BADGE_R <= MAP.x + MAP.w
+    && y - BADGE_R >= MAP.y && y + BADGE_R <= MAP.y + MAP.h;
 }
 // Candidate badge spots around a dot, best-first: short leader first, with
 // a penalty for drifting far in latitude — a badge parked on another
@@ -512,14 +570,31 @@ function perms(arr) {
 }
 
 // Numbered badges: the dot sits on the exact city; the badge is nudged
-// (relaxation) so no two badges are closer than 20px, and its whole 15px
-// disc must stay on land (badgeOnLand rim test) and inside the map frame.
+// (relaxation) so no two badges are closer than 24px, and its centre
+// must stay on land (badgeOnLand centre test) and inside the map frame.
 // Deterministic: simultaneous updates with damping plus a weak spring
 // back to the dot, so the cluster settles instead of oscillating.
+// Manual overrides (R3): the 9/11/2 cluster and the coastal pins get
+// fixed badge spots on real land before relaxation. Override badges have
+// no spring (they must not drift back toward their dots), and a
+// repulsion push against a fixed badge is absorbed in full by the
+// other badge.
+const OVERRIDES = {
+  1: [57, 28], // Hormuz: Iranian coast near Bandar Abbas, not inland Iraq
+  2: [-102, 63], // New York: inland Canada (Nunavut), NW of the dot
+  3: [138.94, -4.10], // Wamena: centre ON New Guinea at the dot
+  5: [-12, 13.5], // Banjul: inland West Africa EAST of the dot (Guinea)
+  9: [-96, 36], // Washington: US Midwest (Kansas), west of the dot
+  11: [-80, 22.8], // Havana: on Cuba itself
+};
 function layoutPins(pics) {
-  const badges = pics.map((s) => ({ n: s.n, x: projX(s.lon), y: projY(s.lat),
-    dx: projX(s.lon), dy: projY(s.lat) }));
-  const MIN = 20;
+  const badges = pics.map((s) => {
+    const o = OVERRIDES[s.n];
+    return { n: s.n,
+      x: o ? projX(o[0]) : projX(s.lon), y: o ? projY(o[1]) : projY(s.lat),
+      dx: projX(s.lon), dy: projY(s.lat), fixed: !!o };
+  });
+  const MIN = 24;
   for (let iter = 0; iter < 2000; iter++) {
     let worst = Infinity;
     const fx = new Array(badges.length).fill(0);
@@ -531,18 +606,54 @@ function layoutPins(pics) {
         const d = Math.hypot(ddx, ddy);
         worst = Math.min(worst, d);
         if (d >= MIN || d === 0) continue;
-        const push = ((MIN - d) / 2) * 0.7;
         const ux = ddx / d, uy = ddy / d;
-        fx[i] -= ux * push; fy[i] -= uy * push;
-        fx[j] += ux * push; fy[j] += uy * push;
+        // A fixed (override) badge does not move: its partner absorbs
+        // the full push. Two fixed badges are placed >= MIN apart by
+        // construction, so they never meet here.
+        const share = ((MIN - d) * 0.7) / 2;
+        if (!badges[i].fixed) { fx[i] -= ux * share; fy[i] -= uy * share; }
+        if (!badges[j].fixed) { fx[j] += ux * share; fy[j] += uy * share; }
+        if (badges[i].fixed && !badges[j].fixed) { fx[j] += ux * share; fy[j] += uy * share; }
+        if (badges[j].fixed && !badges[i].fixed) { fx[i] -= ux * share; fy[i] -= uy * share; }
       }
     }
     if (worst >= MIN) break;
     for (let i = 0; i < badges.length; i++) {
       const b = badges[i];
-      const nx = b.x + fx[i] + (b.dx - b.x) * 0.005;
-      const ny = b.y + fy[i] + (b.dy - b.y) * 0.005;
+      const nx = b.x + fx[i] + (b.fixed ? 0 : (b.dx - b.x) * 0.005);
+      const ny = b.y + fy[i] + (b.fixed ? 0 : (b.dy - b.y) * 0.005);
       if (inBounds(nx, ny) && onLand(unprojLon(nx), unprojLat(ny))) { b.x = nx; b.y = ny; }
+    }
+  }
+  // Final snap: the relaxation equilibrates a hair below MIN (the weak
+  // spring counteracts the last push), so enforce MIN exactly. Move the
+  // closest pair apart along its separation axis, one pair per pass; a
+  // fixed badge never moves, its partner absorbs the full push.
+  for (let pass = 0; pass < 200; pass++) {
+    let worst = Infinity, wi = -1, wj = -1;
+    for (let i = 0; i < badges.length; i++) for (let j = i + 1; j < badges.length; j++) {
+      const d = Math.hypot(badges[i].x - badges[j].x, badges[i].y - badges[j].y);
+      if (d < worst) { worst = d; wi = i; wj = j; }
+    }
+    if (worst >= MIN) break;
+    const a = badges[wi], b = badges[wj];
+    const ddx = b.x - a.x, ddy = b.y - a.y, d = Math.hypot(ddx, ddy) || 1;
+    const ux = ddx / d, uy = ddy / d;
+    const need = (MIN - worst) / 2 + 0.05;
+    const tryMove = (bb, mx, my) => {
+      const nx = bb.x + mx, ny = bb.y + my;
+      if (inBounds(nx, ny) && onLand(unprojLon(nx), unprojLat(ny))) { bb.x = nx; bb.y = ny; return true; }
+      return false;
+    };
+    if (!a.fixed && !b.fixed) {
+      if (!tryMove(a, -ux * need, -uy * need)) tryMove(b, ux * need * 2, uy * need * 2);
+      else tryMove(b, ux * need, uy * need);
+    } else if (a.fixed && !b.fixed) {
+      if (!tryMove(b, ux * need * 2, uy * need * 2)) throw new Error(`badge ${b.n} cannot be snapped clear of fixed badge ${a.n}`);
+    } else if (b.fixed && !a.fixed) {
+      if (!tryMove(a, -ux * need * 2, -uy * need * 2)) throw new Error(`badge ${a.n} cannot be snapped clear of fixed badge ${b.n}`);
+    } else {
+      throw new Error(`fixed badges ${a.n} and ${b.n} are ${worst.toFixed(1)}px apart (< ${MIN}px)`);
     }
   }
   // Nudge pass: any badge whose disc is not fully on land is re-placed
@@ -576,14 +687,14 @@ function layoutPins(pics) {
       let score = 0, ok = true;
       for (const m of order) {
         const pick = cands.get(m).find((c) =>
-          fixed.every((b) => Math.hypot(b.x - c.x, b.y - c.y) >= 18) &&
-          [...placed.values()].every((p) => Math.hypot(p.x - c.x, p.y - c.y) >= 18));
+          fixed.every((b) => Math.hypot(b.x - c.x, b.y - c.y) >= 24) &&
+          [...placed.values()].every((p) => Math.hypot(p.x - c.x, p.y - c.y) >= 24));
         if (!pick) { ok = false; break; }
         placed.set(m, pick); score += pick.score;
       }
       if (ok && score < bestScore) { bestScore = score; best = placed; }
     }
-    if (!best) throw new Error(`badges ${cluster.join(",")} cannot all be placed fully on land`);
+    if (!best) throw new Error(`badges ${cluster.join(",")} cannot all be placed with centres on land`);
     for (const [m, p] of best) { byN.get(m).x = p.x; byN.get(m).y = p.y; }
   }
   return badges;
@@ -596,17 +707,17 @@ function layoutPins(pics) {
 //   page cream #f5efe8 · navy #15233e · gold #d9a441 · card white #ffffff
 //   card border #ddd5c7 · editorial red #c0392b · ink #1a1a1a · body #333
 //   muted #5a5a5a · source grey #777 · WHY bg #fdf3e3 / text #5a4632
-//   pills: CONFIRMED #2e7d32 · REPORTED #607d8b · CLAIM #e65100
+//   pills: CONFIRMED #2e7d32 · REPORTED #607d8b · CLAIM #e65100 · TODAY #7b1fa2
 //   map ground #dbeaf3 · land #e8dcc8 · land stroke #b09a7a · pin #c0392b
 // Band geometry (1024 tall): masthead 0-92 · KPI 94-142 · heroes 146-394
-// · middle 398-558 · bottom 562-690 · map 694-826 · briefs 830-972 ·
+// · middle 398-558 · bottom 562-690 · map 694-830 · briefs 842-974 ·
 // footer 976-1024.
 const PAPER = "#f5efe8", INK = "#1a1a1a", RED = "#c0392b", NAVY = "#15233e";
 const GOLD = "#d9a441", CARD = "#ffffff", CARDB = "#ddd5c7";
 const BODY = "#333333", MUTED = "#5a5a5a", SRC = "#777777";
 const WHYBG = "#fdf3e3", WHYTX = "#5a4632";
-const PILL = { C: "#2e7d32", R: "#607d8b", L: "#e65100" };
-const TIER_WORD = { C: "CONFIRMED", R: "REPORTED", L: "CLAIM" };
+const PILL = { C: "#2e7d32", R: "#607d8b", L: "#e65100", T: "#7b1fa2" };
+const TIER_WORD = { C: "CONFIRMED", R: "REPORTED", L: "CLAIM", T: "TODAY" };
 const W = 1024, H = 1024, MX = 16, CW = 992;
 const S = {
   mastKick: { family: SANS, size: 12, weight: "bold", style: "normal" },
@@ -672,7 +783,7 @@ function buildPage() {
   out.push(text(MX, 22, "THE WORLD IN ONE DAY", S.mastKick, GOLD, "start", `letter-spacing="2"`));
   out.push(text(MX + CW, 22, "35 STORIES · 6 REGIONS · TIMES UTC", S.mastMeta, "#ffffff", "end"));
   out.push(text(MX, 62, "Saturday 5 December 2026", S.mastDate, "#ffffff"));
-  out.push(text(MX, 84, "Hormuz jet down · Bitcoin below $45,000 · Papua toll 64 · Gambia votes — each dated 5 Dec", S.mastSub, "#e8e4dc"));
+  out.push(text(MX, 84, "Hormuz jet down · Bitcoin below $45,000 · Papua toll 64 · Gambia votes — reported 5 Dec", S.mastSub, "#e8e4dc"));
   // ---- numbers strip (94-142): label cell + 6 stats
   const kpiY = 94;
   out.push(text(MX, kpiY + 20, "SATURDAY", S.kpiHead, RED));
@@ -694,21 +805,22 @@ function buildPage() {
   const drawCard = (s, x, y, w, h, picH, discR, kickS, headS, bodyS, srcS, hero, bodyMax) => {
     out.push(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${CARD}" stroke="${CARDB}" stroke-width="0.8"/>`);
     out.push(`<clipPath id="cp${s.n}"><rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${picH}"/></clipPath>`);
-    out.push(`<g clip-path="url(#cp${s.n})">${sceneInner(s.scene, x + 1, y + 1, w - 2, picH)}</g>`);
+    out.push(`<g clip-path="url(#cp${s.n})">${sceneInner(s.scene, x + 1, y + 1, w - 2, picH, { cx: x + discR + 6, cy: y + discR + 6, r: discR })}</g>`);
     crops.push({ n: s.n, scene: s.scene, x: x + 1, y: y + 1, w: w - 2, h: picH });
     out.push(`<circle cx="${x + discR + 6}" cy="${y + discR + 6}" r="${discR}" fill="${RED}" stroke="#fff" stroke-width="1.2"/>`);
     out.push(text(x + discR + 6, y + discR + 6 + (discR > 9 ? 4 : 3.5), String(s.n), S.pin, "#ffffff", "middle"));
     const pad = hero ? 8 : 6;
-    const kickY = y + picH + (hero ? 16 : 13);
+    const bottom = !hero && picH === 40;
+    const kickY = y + picH + (hero ? 16 : bottom ? 11 : 13);
     out.push(text(x + pad, kickY, `${s.n}. ${s.place} · ${s.field}`, kickS, RED));
     const hl = wrapText(s.head, headS, w - pad * 2);
     if (hl.length > 2) throw new Error(`card ${s.n} headline wraps to ${hl.length} lines: "${s.head}"`);
-    const lhH = headS.size + 2;
+    const lhH = headS.size + (bottom ? 0.5 : 2);
     const headY0 = kickY + lhH;
     hl.forEach((ln, k) => out.push(text(x + pad, headY0 + k * lhH, ln, headS)));
     const bl = wrapText(s.body, bodyS, w - pad * 2);
     if (bl.length > bodyMax) throw new Error(`card ${s.n} body wraps to ${bl.length} lines (max ${bodyMax})`);
-    const lhB = bodyS.size + 2.5;
+    const lhB = bodyS.size + (bottom ? 1 : 2.5);
     const bodyY0 = headY0 + (hl.length - 1) * lhH + lhB + 2;
     // vertical-overlap gates: headline descender clears body cap-top;
     // body descender clears the WHY box (heroes) or the source line.
@@ -740,6 +852,21 @@ function buildPage() {
     // under it): oneLine truncates with an ellipsis if it does not fit.
     const pillW = measureStr(TIER_WORD[s.tier], S.pill) + 10;
     const srcLine = oneLine(s.src, srcS, w - pad * 2 - pillW - 4);
+    // Body-vs-pill gate (R1): no body line may intersect the status pill
+    // rect. A line's vertical span runs from its cap-top to its baseline
+    // plus a descender allowance only when it has a descender letter.
+    {
+      const xPill = x + w - pad - pillW;
+      const yPillTop = srcY - 10, yPillBot = srcY + 3;
+      bl.forEach((ln, k) => {
+        const base = bodyY0 + k * lhB;
+        const top = base - bodyS.size * 0.75;
+        const bot = base + (/[gjpqy]/.test(ln) ? bodyS.size * 0.25 : 0);
+        const right = x + pad + measureStr(ln, bodyS);
+        if (top < yPillBot && bot > yPillTop && right > xPill)
+          throw new Error(`card ${s.n} body line ${k + 1} intersects the status pill`);
+      });
+    }
     if (srcLine !== s.src) srcTrunc.push(s.n);
     out.push(text(x + pad, srcY, srcLine, srcS, SRC));
     out.push(pill(x + w - pad, srcY, TIER_WORD[s.tier], s.tier));
@@ -761,12 +888,14 @@ function buildPage() {
     const x = MX + i * (192 + 8);
     drawCard(s, x, 562, 192, 128, 40, 8, S.kickB, S.botH, S.botB, S.srcM, false, 2);
   });
-  // ---- map band (694-826): map left, REGIONS bars right
-  out.push(text(MX, 706, "WHERE IT HAPPENED · PINS 1–13 · 13 FIELDS", S.mapH, NAVY));
-  const landPath = LAND.map((poly) =>
-    `M${poly.map(([lo, la]) => `${projX(lo).toFixed(1)},${projY(la).toFixed(1)}`).join(" L")} Z`).join(" ");
+  // ---- map band (694-830): map left, REGIONS bars right
+  out.push(text(MX, 698, "WHERE IT HAPPENED · PINS 1–13 · 13 FIELDS", S.mapH, NAVY));
+  const pathOf = (poly) =>
+    `M${poly.map(([lo, la]) => `${projX(lo).toFixed(1)},${projY(la).toFixed(1)}`).join(" L")} Z`;
+  const landPath = LAND.filter((p) => p !== NEW_GUINEA).map(pathOf).join(" ");
   out.push(`<rect x="${MAP.x}" y="${MAP.y}" width="${MAP.w}" height="${MAP.h}" fill="#dbeaf3"/>`);
   out.push(`<path d="${landPath}" fill="#e8dcc8" stroke="#b09a7a" stroke-width="0.7"/>`);
+  out.push(`<path d="${pathOf(NEW_GUINEA)}" fill="#e8dcc8" stroke="#7fa8c9" stroke-width="1.5"/>`);
   out.push(`<rect x="${MAP.x}" y="${MAP.y}" width="${MAP.w}" height="${MAP.h}" fill="none" stroke="#999" stroke-width="0.7"/>`);
   for (const s of pics) {
     if (!onLand(s.lon, s.lat)) throw new Error(`pin ${s.n} ${s.place} is off land (${s.lon},${s.lat})`);
@@ -775,9 +904,9 @@ function buildPage() {
   let minBadge = Infinity;
   for (let i = 0; i < badges.length; i++) for (let j = i + 1; j < badges.length; j++)
     minBadge = Math.min(minBadge, Math.hypot(badges[i].x - badges[j].x, badges[i].y - badges[j].y));
-  if (minBadge < 18) throw new Error(`pin badges too close: min ${minBadge.toFixed(1)}px`);
+  if (minBadge < 24) throw new Error(`pin badges too close: min ${minBadge.toFixed(1)}px`);
   for (const b of badges) {
-    if (!badgeOnLand(b.x, b.y)) throw new Error(`badge ${b.n} disc not fully on land`);
+    if (!badgeOnLand(b.x, b.y)) throw new Error(`badge ${b.n} centre not on land`);
   }
   for (const s of pics) {
     const b = badges.find((bb) => bb.n === s.n);
@@ -797,15 +926,15 @@ function buildPage() {
     out.push(text(rx + 92 + (regions[r] || 0) * 16 + 5, yb, String(regions[r] || 0), S.tall, BODY));
   });
   out.push(text(rx, 818, "Badges nudged on land; the dot marks the exact city.", S.kpiL, MUTED));
-  // ---- briefs (830-972): 2 columns x 11
-  out.push(text(MX, 842, "THE REST OF THE DAY — 22 BRIEFS", S.mapH, NAVY));
-  out.push(hline(MX, MX + CW, 848, "#999", 0.7));
+  // ---- briefs (842-974): 2 columns x 11
+  out.push(text(MX, 858, "THE REST OF THE DAY — 22 BRIEFS", S.mapH, NAVY));
+  out.push(hline(MX, MX + CW, 864, "#999", 0.7));
   const colW = (CW - 16) / 2;
   let trunc = 0;
   const truncNums = [];
   briefs.forEach((s, i) => {
     const col = Math.floor(i / 11), row = i % 11;
-    const x = MX + col * (colW + 16), y = 860 + row * 10.8;
+    const x = MX + col * (colW + 16), y = 874 + row * 9.8;
     const lead = `${s.n}. ${s.place} — `;
     const full = lead + s.head;
     const line = oneLine(full, S.brief, colW);
@@ -820,7 +949,7 @@ function buildPage() {
   const footLines = [
     ["DATE CHECK — ", DATE_CHECK.out],
     ["NOT YET — ", DATE_CHECK.notYet],
-    ["PROOF — ", "CONFIRMED 2+ outlets · REPORTED single wire · CLAIM one side, unverified."],
+    ["PROOF — ", "CONFIRMED 2+ outlets · REPORTED single wire · CLAIM one side, unverified · TODAY happening today."],
     ["", DATE_CHECK.honest],
   ];
   footLines.forEach(([lab, txt], i) => {
