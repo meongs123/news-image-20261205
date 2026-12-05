@@ -11,7 +11,11 @@
 //   2. file size at most 1 MiB (1,048,576 bytes)
 //   3. first chunk is a 13-byte IHDR
 //   4. IHDR dimensions at most 1024 x 1024
-//   5. file ends with an IEND chunk (the literal "IEND" sits 8 bytes
+//   5. IHDR bit depth 8 and colour type 6 (RGBA) — exactly what this
+//      repo's deterministic writer produces, so a foreign or
+//      re-encoded PNG is caught instead of silently copied
+//   6. the file contains an IDAT chunk (real pixel data, not a stub)
+//   7. file ends with an IEND chunk (the literal "IEND" sits 8 bytes
 //      before the end of the file)
 // Any failure aborts with a message and a non-zero exit; nothing is
 // copied. On success the copy is verified by size and the run is logged.
@@ -49,6 +53,24 @@ const width = png.readUInt32BE(16);
 const height = png.readUInt32BE(20);
 if (width === 0 || height === 0 || width > MAX_SIDE || height > MAX_SIDE) {
   abort(`dimensions ${width}x${height} are outside 1..1024`);
+}
+const bitDepth = png[24];
+const colourType = png[25];
+if (bitDepth !== 8 || colourType !== 6) {
+  abort(`IHDR bit depth ${bitDepth} / colour type ${colourType}, expected 8 / 6 (RGBA)`);
+}
+// Walk the chunk list once: there must be at least one IDAT chunk.
+let offset = 8;
+let sawIdat = false;
+while (offset + 8 <= png.length) {
+  const len = png.readUInt32BE(offset);
+  const type = png.toString("latin1", offset + 4, offset + 8);
+  if (type === "IDAT") sawIdat = true;
+  if (type === "IEND") break;
+  offset += 12 + len;
+}
+if (!sawIdat) {
+  abort("no IDAT chunk found");
 }
 if (png.toString("latin1", png.length - 8, png.length - 4) !== "IEND") {
   abort("missing IEND trailer");

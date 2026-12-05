@@ -36,7 +36,7 @@
 // Usage (node 22):
 //   node tools/render.mjs        # writes entry.png at repo root
 import { createHash } from "node:crypto";
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { deflateSync } from "node:zlib";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -175,8 +175,8 @@ function encodePngRgba(width, height, rgba) {
 function main() {
   const svg = readFileSync(SVG_PATH, "utf8");
   // Sanity: the layout must carry the 35 story slots (3 heroes + 10
-  // cards + 22 briefs) and the 6 KPI slots, all marked PLACEHOLDER
-  // until Fase 2 fills them with real 5 Dec news.
+  // cards + 22 briefs) and the 6 KPI slots, all filled with real 5 Dec
+  // news in the Fase 2 session — no scaffold placeholder may survive.
   const heroes = (svg.match(/id="hero-\d+"/g) || []).length;
   const cards = (svg.match(/id="card-\d+"/g) || []).length;
   const briefs = (svg.match(/id="brief-\d+"/g) || []).length;
@@ -187,7 +187,22 @@ function main() {
       `briefs ${briefs}/22, KPI ${kpis}/6`,
     );
   }
-  console.log(`layout SVG: ${svg.length} bytes, slots 3 heroes + 10 cards + 22 briefs + 6 KPI`);
+  for (const marker of ["PLACEHOLDER", "FASE 2", "art-slot"]) {
+    if (svg.includes(marker)) {
+      throw new Error(`layout still contains scaffold marker "${marker}"`);
+    }
+  }
+  // Every picture story must have its illustration on disk; a missing
+  // file would render as an empty rect instead of failing loudly.
+  const images = [...svg.matchAll(/<image[^>]*href="([^"]+)"[^>]*>/g)].map((m) => m[1]);
+  if (images.length !== 13) {
+    throw new Error(`expected 13 illustration <image> tags, found ${images.length}`);
+  }
+  for (const href of images) {
+    const p = join(REPO_ROOT, href);
+    if (!existsSync(p)) throw new Error(`missing illustration file: ${href}`);
+  }
+  console.log(`layout SVG: ${svg.length} bytes, slots 3 heroes + 10 cards + 22 briefs + 6 KPI, 13 illustrations on disk`);
 
   const rendered = new Resvg(svg, RESVG_OPTS).render();
   let pixels;
