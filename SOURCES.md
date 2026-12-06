@@ -15,9 +15,9 @@ primary source states the fact directly), R = REPORTED (single wire or
 a developing story with disputed numbers), T = TODAY (verified as
 scheduled for 5 Dec; outcome pending at the research cut), F =
 FORECAST (official outlook for 5 Dec, not observed). Tally for this
-page: 8 CONFIRMED · 1 REPORTED · 1 TODAY · 1 FORECAST on the picture
+page: 9 CONFIRMED · 1 REPORTED · 0 TODAY · 1 FORECAST on the picture
 stories (counted from the page; late refresh 5 Dec ~22:15 UTC, SEC
-re-frozen by the fixer ~22:23 UTC). Briefs are 5 Dec-dated items; briefs
+re-frozen by the fixer ~22:23 UTC; SEC final refresh 6 Dec ~00:59 UTC). Briefs are 5 Dec-dated items; briefs
 #21–23 and #26 rest on a single Dec-5 morning-headlines digest and are
 the first candidates to swap if a second source fails. Nothing is
 inflated to CONFIRMED.
