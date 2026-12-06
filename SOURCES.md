@@ -75,15 +75,14 @@ inflated to CONFIRMED.
    Denver 3–6 in. FORECAST (outlooks issued 3–4 Dec), not observed
    weather — no tornado or snowfall total is presented as having
    happened. Tier F.
-9. ATLANTA — SI / Georgia On SI (live updates) / theScore (live box
-   score) / Sportradar (live). SEC Championship: No. 1 Georgia (11–1)
+9. ATLANTA — ESPN box score / SI / theScore. SEC Championship: No. 1 Georgia (11–1)
    vs No. 3 Texas (10–2), Mercedes-Benz Stadium, 4:00 p.m. ET
-   (21:00 UTC), ABC; the 35th and final SEC title game. LIVE at the
-   fixer re-freeze ~22:23 UTC, 5 Dec: Georgia leads 24–3 in the 2nd
-   quarter — Q1 ended 10–3 (White 56-yd punt-return TD 8:52 Q1;
+   (21:00 UTC), ABC; the 35th and final SEC title game. FINAL:
+   Georgia 34–17 Texas — Q1 10–3, Q2 14–7 (half 24–10), Q3 0–0,
+   Q4 10–7. Q1 ended 10–3 (White 56-yd punt-return TD 8:52 Q1;
    Woodring FG; Spetic FG for Texas), then Stockton 4-yd rush TD
-   (11:37 Q2) and a Stockton-to-Barbour 6-yd TD pass (10:51 Q2).
-   No final score is claimed. Tier T.
+   (11:37 Q2) and a Stockton-to-Barbour 6-yd TD pass (10:51 Q2) —
+   both still consistent with the verified quarter scores. Tier C.
 10. BANGKOK — awarenessdays.com (Thailand National Day 2026) / Bank
     of Thailand. Thailand National Day, Sat 5 December: birthday
     anniversary of the late King Bhumibol Adulyadej, also observed as

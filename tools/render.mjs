@@ -92,10 +92,10 @@ const STORIES = [
     head: "Tornado watch in Texas, blizzard watch in the Rockies",
     body: "Dallas–Fort Worth faces a Level 3 storm risk tonight; Colorado expects 6–12 in of snow.",
     src: "National Weather Service", scene: "weather", lon: -96.8, lat: 32.78, badge: "6–12 IN SNOW" },
-  { n: 9, kind: "card", region: "Americas", place: "ATLANTA", field: "FOOTBALL", tier: "T",
-    head: "Georgia pulls away in the last SEC crown",
-    body: "Georgia leads Texas 24–3 in the 2nd quarter after two more touchdowns.",
-    src: "SI live · theScore", scene: "sec", lon: -84.39, lat: 33.75, badge: "LIVE 24–3" },
+  { n: 9, kind: "card", region: "Americas", place: "ATLANTA", field: "FOOTBALL", tier: "C",
+    head: "Georgia beats Texas 34–17 in the last SEC crown",
+    body: "Georgia closes the 35th and final SEC title game with a 34–17 win over Texas.",
+    src: "ESPN box score · SI", scene: "sec", lon: -84.39, lat: 33.75, badge: "FINAL 34–17" },
   { n: 10, kind: "card", region: "Asia-Pacific", place: "BANGKOK", field: "NATIONAL DAY", tier: "C",
     head: "Thailand marks its king's birthday and fathers' day",
     body: "National Day marks the late King Bhumibol's birthday; also observed as Father's Day.",
@@ -150,9 +150,9 @@ const KPI = [
 const DATE_CHECK = {
   out: "Left out (4 Dec, NOT 5 Dec): Hormuz jet crash · Papua toll 64 · Kyiv strikes · AI summit · Sarov fire · RBI rate · US payrolls · NK submarine · Havana leaflets · Yemen ·",
   out2: "EU €1.79bn · Beirut grenade · Cloudflare · MiniMax M4 · Putin–Modi summit · Trump TSMC $365bn · Wall St slide · Copernicus +2.05°C · Yoon cut · Gaza floods · Brent $91.63 · Chess Game 9 (4 Dec).",
-  notYet: "Not yet: Gambia results (Sun 6 Dec) · SEC championship (live: Georgia 24–3, 2nd qtr) · SWAC result · Dallas tornadoes / Denver snow (tonight).",
+  notYet: "Not yet: Gambia results (Sun 6 Dec) · SWAC result · Dallas tornadoes / Denver snow (tonight).",
   honest: "27/27 dated Sat 5 Dec 2026 (UTC). Reko Diq straddles overnight 4→5 Dec (local Saturday); Chess rest day is the 5 Dec fact; SpiceJet grounding takes effect today (announced 4 Dec).",
-  proof: "CONFIRMED 2+ outlets · REPORTED single wire · TODAY scheduled today, result pending · FORECAST official outlook for today. Picture tally: 8 CONFIRMED · 1 REPORTED · 1 TODAY · 1 FORECAST.",
+  proof: "CONFIRMED 2+ outlets · REPORTED single wire · TODAY scheduled today, result pending · FORECAST official outlook for today. Picture tally: 9 CONFIRMED · 1 REPORTED · 0 TODAY · 1 FORECAST.",
 };
 
 // --------------------------------------------------------------- measure
@@ -582,10 +582,11 @@ function sceneInner(key, x, y, w, h, disc = null) {
         + R(42, 48, 4, 7, "#ffffff") + C(44, 46, 1.5, "#e8c39e")
         // F4: scoreboard moved left of the "21:00 UTC" badge (was at
         // 72,6, mostly hidden behind it, leaving a black sliver).
-        // FIXER (late refresh): narrowed 24→20 so the wider "LIVE 24–3"
-        // badge (right edge x+172.7) clears the scoreboard (right edge
-        // x+164.2) by ~8.5 px instead of overlapping ~1 px.
-        + R(48, 6, 20, 12, "#111111")
+        // FIXER (SEC final refresh): narrowed 20→14 so the wider
+        // "FINAL 34–17" badge (bw 76.3, left edge x+159.7) clears the
+        // scoreboard (right edge x+149.3) by ~10.4 px; at width 20 the
+        // badge would overlap it by ~3.7 px.
+        + R(48, 6, 14, 12, "#111111")
         + T(50, 16, 4, "#ffffff", "SEC");
       break;
     case "thailand": // Golden temple spires, flag, lotus, small sun

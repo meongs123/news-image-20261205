@@ -21,7 +21,7 @@ Liverpool 3–0, and SpaceX launches NROL-132 — all in UTC, all dated
 - **8 picture cards** — Chelsea 3–0 Liverpool; Hadjar's first F1 pole;
   Bitcoin's floor gives way ($44,556, −14%); SpaceX NROL-132 launched,
   booster landed; tornado watch in Texas, blizzard watch in the Rockies;
-  the last SEC crown (Georgia 24–3, 2nd qtr, live); Thailand's National
+  the last SEC crown (Georgia 34–17 Texas, FINAL); Thailand's National
   Day; Hanukkah's first full day
 - **16 briefs, 11 px, 2 lines max** — ACC / MAC / SWAC title games,
   the Premier League slate, chess rest day, Volunteer Day, World Soil
@@ -38,8 +38,8 @@ Liverpool 3–0, and SpaceX launches NROL-132 — all in UTC, all dated
 - **Key numbers strip:** 1.1M+ Gambia voters · −14% Bitcoin in 24
   hours · 6–12 in Colorado snow · 1,773 Gambia polling stations ·
   73°F Nashville record warmth · 125 yrs since Walt Disney's birth
-- **Proof tags:** 8 CONFIRMED · 1 REPORTED · 1 TODAY · 1 FORECAST on
-  the picture stories (counted from the page; late refresh 5 Dec ~22:15 UTC)
+- **Proof tags:** 9 CONFIRMED · 1 REPORTED · 0 TODAY · 1 FORECAST on
+  the picture stories (counted from the page; SEC final refresh 6 Dec ~00:55 UTC)
 
 ## Layout
 
@@ -99,10 +99,10 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 27/27 items are dated Saturday 5 December 2026 (UTC). Nine results
 were still pending at the ~05:00 UTC research cut (Fort Hood outcome,
 Chelsea–Liverpool, F1 qualifying, SpaceX, SEC/ACC/MAC/SWAC, Premier
-League slate); seven were refreshed with verified results at the
+League slate); eight were refreshed with verified results at the
 ~22:05 UTC late refresh (Fort Hood, Chelsea, F1 quali, SpaceX, ACC,
-MAC, Premier League). The SEC is live on the page (Georgia 24–3, 2nd
-quarter, re-frozen ~22:23 UTC — no final claimed) and the SWAC result is still pending with
+MAC, Premier League), and the SEC final was refreshed later (Georgia
+34–17 Texas, FINAL). The SWAC result is still pending with
 no score claimed. Reko Diq straddles overnight 4→5 Dec (local
 Saturday) and is flagged on the page; the Chess rest day is the 5 Dec
 fact (Game 9 was 4 Dec); SpiceJet's grounding takes effect today
